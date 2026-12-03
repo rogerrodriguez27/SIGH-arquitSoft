@@ -101,6 +101,7 @@ Las credenciales (token de APIPERU, claves VAPID, etc.) **nunca se suben al repo
 - [003 · Historias clínicas](specs/003-hce/spec.md) ([plan](specs/003-hce/plan.md), [tareas](specs/003-hce/tasks.md))
 - [004 · Admisión y Triaje](specs/004-admision-triaje/spec.md) ([plan](specs/004-admision-triaje/plan.md), [tareas](specs/004-admision-triaje/tasks.md))
 - [005 · Farmacia y Laboratorio](specs/005-farmacia-laboratorio/spec.md) ([plan](specs/005-farmacia-laboratorio/plan.md), [tareas](specs/005-farmacia-laboratorio/tasks.md))
+- [006 · Notificaciones](specs/006-notificaciones/spec.md) ([plan](specs/006-notificaciones/plan.md), [tareas](specs/006-notificaciones/tasks.md))
 
 ### Otras carpetas
 - `img/`: diagramas exportados (PNG) y sus fuentes editables en `img/fuentes-svg/`.

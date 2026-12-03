@@ -20,6 +20,8 @@ using Sigh.Farmacia.Dominio.Contratos;
 using Sigh.Farmacia.Infraestructura.Persistencia;
 using Sigh.Hce.Dominio.Contratos;
 using Sigh.Hce.Infraestructura.Persistencia;
+using Sigh.Notificaciones.Dominio.Contratos;
+using Sigh.Notificaciones.Infraestructura.Persistencia;
 
 namespace Sigh.Api.Tests.Soporte;
 
@@ -43,6 +45,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioIngresosEnMemoria Ingresos { get; } = new();
     public AdaptadorIdentidadSimulado Identidad { get; } = new();
     public RepositorioInventarioEnMemoria Inventario { get; } = new();
+    public RepositorioNotificacionesEnMemoria Notificaciones { get; } = new();
+    public string TokenInterno { get; } = Guid.NewGuid().ToString("N");
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -58,6 +62,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
                 ["ConnectionStrings:SighOltp"] = "Host=localhost;Database=sin_uso_en_pruebas",
                 ["BaseDatos:AplicarMigraciones"] = "false",
                 ["Catalogos:CargaInicial"] = "false",
+                ["Notificaciones:EnviarPush"] = "false",
+                ["Interno:Token"] = TokenInterno,
                 ["Farmacia:RevisarVencimientos"] = "false",
                 ["ConnectionStrings:Redis"] = null,
                 ["AdminInicial:Usuario"] = null,
@@ -92,6 +98,10 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IServicioIdentidad>(Identidad);
             services.RemoveAll<IRepositorioInventario>();
             services.AddSingleton<IRepositorioInventario>(Inventario);
+            services.RemoveAll<IRepositorioNotificaciones>();
+            services.AddSingleton<IRepositorioNotificaciones>(Notificaciones);
+            services.RemoveAll<IRepositorioSuscripciones>();
+            services.AddSingleton<IRepositorioSuscripciones>(Notificaciones);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }

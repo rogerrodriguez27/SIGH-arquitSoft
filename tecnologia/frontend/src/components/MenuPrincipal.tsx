@@ -22,6 +22,7 @@ const OPCIONES: OpcionMenu[] = [
   { ruta: '/matriz-permisos', etiqueta: 'Matriz de permisos', permiso: 'usuarios.gestionar' },
   { ruta: '/catalogos', etiqueta: 'Catálogos', permiso: 'catalogos.gestionar' },
   { ruta: '/bitacora', etiqueta: 'Bitácora', permiso: 'bitacora.consultar' },
+  { ruta: '/notificaciones', etiqueta: 'Notificaciones', permiso: 'notificaciones.recibir' },
 ];
 
 export function MenuPrincipal() {

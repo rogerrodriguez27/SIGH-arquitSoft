@@ -46,6 +46,10 @@ services:
       Cors__OrigenPermitido: ${Cors__OrigenPermitido:-http://localhost:5173}
       ApiPeru__BaseUrl: ${ApiPeru__BaseUrl:-}
       ApiPeru__Token: ${ApiPeru__Token:-}
+      WebPush__PublicKey: ${WebPush__PublicKey:-}
+      WebPush__PrivateKey: ${WebPush__PrivateKey:-}
+      WebPush__Subject: ${WebPush__Subject:-}
+      Interno__Token: ${Interno__Token:-}
       AdminInicial__Usuario: ${AdminInicial__Usuario:-}
       AdminInicial__NombreCompleto: ${AdminInicial__NombreCompleto:-}
       AdminInicial__Contrasena: ${AdminInicial__Contrasena:-}

@@ -176,3 +176,18 @@ article.panel {
 .prioridad-III {
   background: #7a6000;
 }
+
+.bandeja {
+  padding: 0;
+  list-style: none;
+}
+
+.bandeja li {
+  margin: 0.5rem 0;
+}
+
+.sin-leer {
+  padding-left: 0.75rem;
+  font-weight: bold;
+  border-left: 3px solid #0b5394;
+}

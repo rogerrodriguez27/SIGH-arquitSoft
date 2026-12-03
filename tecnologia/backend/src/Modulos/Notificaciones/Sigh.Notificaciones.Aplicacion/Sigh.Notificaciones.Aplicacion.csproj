@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Notificaciones.Dominio\Sigh.Notificaciones.Dominio.csproj" />
+    <!-- Solo se usan los eventos públicos de cada módulo (principio II, ADR-014) -->
+    <ProjectReference Include="..\..\Hce\Sigh.Hce.Aplicacion\Sigh.Hce.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\Admision\Sigh.Admision.Aplicacion\Sigh.Admision.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\Farmacia\Sigh.Farmacia.Aplicacion\Sigh.Farmacia.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\Laboratorio\Sigh.Laboratorio.Aplicacion\Sigh.Laboratorio.Aplicacion.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Notificaciones.Tests" />
+    <InternalsVisibleTo Include="Sigh.Notificaciones.Integracion.Tests" />
+    <InternalsVisibleTo Include="Sigh.Notificaciones.Infraestructura" />
+  </ItemGroup>
+</Project>

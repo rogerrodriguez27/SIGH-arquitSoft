@@ -8,6 +8,7 @@ using Npgsql;
 using Sigh.Administracion.Aplicacion.Bitacora;
 using Sigh.Administracion.Aplicacion.Catalogos;
 using Sigh.Administracion.Aplicacion.Publico;
+using Sigh.Administracion.Aplicacion.Usuarios;
 using Sigh.Administracion.Dominio.Contratos;
 using Sigh.Administracion.Infraestructura.Catalogos;
 using Sigh.Administracion.Infraestructura.Persistencia;
@@ -49,6 +50,7 @@ public static class DependencyInjection
 
         // Contrato público para los demás módulos (FR-018, contracts/servicio-bitacora.md)
         services.AddScoped<IServicioBitacora, ServicioBitacora>();
+        services.AddScoped<IServicioUsuarios, ServicioUsuarios>();
 
         // Catálogos clínicos y su contrato público (spec 002)
         services.AddScoped<IRepositorioCatalogos, RepositorioCatalogosEfCore>();

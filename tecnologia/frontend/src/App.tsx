@@ -11,6 +11,7 @@ import { Inicio } from './pages/Inicio';
 import { Inventario } from './pages/Inventario';
 import { Laboratorio } from './pages/Laboratorio';
 import { MatrizPermisos } from './pages/MatrizPermisos';
+import { Notificaciones } from './pages/Notificaciones';
 import { Pacientes } from './pages/Pacientes';
 import { Recetas } from './pages/Recetas';
 import { Triaje } from './pages/Triaje';
@@ -116,6 +117,14 @@ export function App() {
           element={
             <RutaProtegida permiso="laboratorio.resultados">
               <Laboratorio />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/notificaciones"
+          element={
+            <RutaProtegida permiso="notificaciones.recibir">
+              <Notificaciones />
             </RutaProtegida>
           }
         />
