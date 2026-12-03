@@ -22,6 +22,8 @@ using Sigh.Hce.Dominio.Contratos;
 using Sigh.Hce.Infraestructura.Persistencia;
 using Sigh.Notificaciones.Dominio.Contratos;
 using Sigh.Notificaciones.Infraestructura.Persistencia;
+using Sigh.Reportes.Dominio.Contratos;
+using Sigh.Reportes.Infraestructura.Persistencia;
 
 namespace Sigh.Api.Tests.Soporte;
 
@@ -47,6 +49,7 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioInventarioEnMemoria Inventario { get; } = new();
     public RepositorioNotificacionesEnMemoria Notificaciones { get; } = new();
     public string TokenInterno { get; } = Guid.NewGuid().ToString("N");
+    public ReportesEnMemoria Reportes { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -102,6 +105,10 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioNotificaciones>(Notificaciones);
             services.RemoveAll<IRepositorioSuscripciones>();
             services.AddSingleton<IRepositorioSuscripciones>(Notificaciones);
+            services.RemoveAll<IConsultasDatamart>();
+            services.AddSingleton<IConsultasDatamart>(Reportes);
+            services.RemoveAll<IRepositorioRevisiones>();
+            services.AddSingleton<IRepositorioRevisiones>(Reportes);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }

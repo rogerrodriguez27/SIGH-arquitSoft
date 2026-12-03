@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Reportes.Dominio\Sigh.Reportes.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Reportes.Infraestructura" />
+    <InternalsVisibleTo Include="Sigh.Reportes.Tests" />
+  </ItemGroup>
+</Project>

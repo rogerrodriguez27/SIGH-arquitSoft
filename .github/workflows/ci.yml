@@ -106,6 +106,28 @@ jobs:
           name: cobertura-frontend
           path: tecnologia/frontend/coverage/
 
+  analitica:
+    name: Analítica (Python) – ETL y alerta
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tecnologia/analitica
+    steps:
+      - uses: actions/checkout@v4
+
+      # El esquema de sigh_oltp sale de las migraciones reales de la API.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet tool restore && dotnet restore
+        working-directory: tecnologia/backend
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest pruebas -q
+
   secretos:
     name: Búsqueda de secretos en el historial (EQ-11)
     runs-on: ubuntu-latest

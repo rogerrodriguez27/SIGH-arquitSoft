@@ -1,4 +1,4 @@
-// Genera las claves VAPID y el token interno, y los agrega a .env solo si están vacíos (ADR-012).
+// Genera las claves VAPID, el token interno y las contraseñas de la analítica, y los agrega a .env solo si están vacíos (ADR-012).
 //   node tecnologia/scripts/generar-secretos.mjs
 // No muestra los valores: quedan únicamente en .env, que Git ignora.
 import { createECDH, randomBytes } from 'node:crypto';
@@ -28,5 +28,8 @@ if (!valorDe('WebPush__PublicKey') !== !valorDe('WebPush__PrivateKey')) {
 }
 definir('WebPush__PublicKey', ecdh.getPublicKey().toString('base64url'));
 definir('WebPush__PrivateKey', privada.toString('base64url'));
-definir('Interno__Token', randomBytes(32).toString('base64url'));
+for (const nombre of ['Interno__Token', 'OLAP_ADMIN_PASSWORD', 'ETL_PASSWORD', 'CARGA_PASSWORD', 'ALERTA_PASSWORD',
+  'LECTURA_PASSWORD', 'METABASE_DB_PASSWORD', 'METABASE_ADMIN_PASSWORD']) {
+  definir(nombre, randomBytes(32).toString('base64url'));
+}
 writeFileSync(archivo, contenido);

@@ -20,6 +20,8 @@
     <ProjectReference Include="..\Modulos\Laboratorio\Sigh.Laboratorio.Api\Sigh.Laboratorio.Api.csproj" />
     <ProjectReference Include="..\Modulos\Notificaciones\Sigh.Notificaciones.Infraestructura\Sigh.Notificaciones.Infraestructura.csproj" />
     <ProjectReference Include="..\Modulos\Notificaciones\Sigh.Notificaciones.Api\Sigh.Notificaciones.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Reportes\Sigh.Reportes.Infraestructura\Sigh.Reportes.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Reportes\Sigh.Reportes.Api\Sigh.Reportes.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Api.Tests" />

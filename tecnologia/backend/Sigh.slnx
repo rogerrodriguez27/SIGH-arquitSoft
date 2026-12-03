@@ -41,6 +41,12 @@
     <Project Path="src/Modulos/Notificaciones/Sigh.Notificaciones.Dominio/Sigh.Notificaciones.Dominio.csproj" />
     <Project Path="src/Modulos/Notificaciones/Sigh.Notificaciones.Infraestructura/Sigh.Notificaciones.Infraestructura.csproj" />
   </Folder>
+  <Folder Name="/src/Modulos/Reportes/">
+    <Project Path="src/Modulos/Reportes/Sigh.Reportes.Api/Sigh.Reportes.Api.csproj" />
+    <Project Path="src/Modulos/Reportes/Sigh.Reportes.Aplicacion/Sigh.Reportes.Aplicacion.csproj" />
+    <Project Path="src/Modulos/Reportes/Sigh.Reportes.Dominio/Sigh.Reportes.Dominio.csproj" />
+    <Project Path="src/Modulos/Reportes/Sigh.Reportes.Infraestructura/Sigh.Reportes.Infraestructura.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Sigh.Administracion.Aplicacion.Tests/Sigh.Administracion.Aplicacion.Tests.csproj" />
     <Project Path="tests/Sigh.Administracion.Dominio.Tests/Sigh.Administracion.Dominio.Tests.csproj" />
@@ -54,5 +60,6 @@
     <Project Path="tests/Sigh.Hce.Dominio.Tests/Sigh.Hce.Dominio.Tests.csproj" />
     <Project Path="tests/Sigh.Hce.Integracion.Tests/Sigh.Hce.Integracion.Tests.csproj" />
     <Project Path="tests/Sigh.Notificaciones.Tests/Sigh.Notificaciones.Tests.csproj" />
+    <Project Path="tests/Sigh.Reportes.Tests/Sigh.Reportes.Tests.csproj" />
   </Folder>
 </Solution>

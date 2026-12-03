@@ -33,6 +33,7 @@ using Sigh.Hce.Aplicacion.RegistrarAtencion;
 using Sigh.Hce.Infraestructura;
 using Sigh.Laboratorio.Aplicacion;
 using Sigh.Notificaciones.Infraestructura;
+using Sigh.Reportes.Infraestructura;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -66,6 +67,7 @@ builder.Services.AgregarModuloAdmision(builder.Configuration);         // módul
 builder.Services.AgregarModuloFarmacia(builder.Configuration);         // módulo Farmacia
 builder.Services.AddScoped<OrdenesCasoUso>();                          // módulo Laboratorio: no tiene adaptadores propios
 builder.Services.AgregarModuloNotificaciones(builder.Configuration);   // módulo Notificaciones (Observer, Web Push)
+builder.Services.AgregarModuloReportes();                              // módulo Reportes y Alertas (sigh_olap)
 
 // Seguridad: JWT sin estado y una política por permiso (ADR-007, DA07)
 builder.Services.AgregarAutenticacionJwt(builder.Configuration);
@@ -93,6 +95,7 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(Sigh.Farmacia.Api.Controladores.RecetasController).Assembly)
     .AddApplicationPart(typeof(Sigh.Laboratorio.Api.Controladores.LaboratorioController).Assembly)
     .AddApplicationPart(typeof(Sigh.Notificaciones.Api.Controladores.NotificacionesController).Assembly)
+    .AddApplicationPart(typeof(Sigh.Reportes.Api.Controladores.ReportesController).Assembly)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddHealthChecks().AddCheck<VerificacionBaseDatos>("base-datos");

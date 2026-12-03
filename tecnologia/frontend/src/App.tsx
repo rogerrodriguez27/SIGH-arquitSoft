@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { RUTA_CAMBIAR_CONTRASENA, RUTA_INICIAR_SESION, RutaProtegida } from './auth/RutaProtegida';
 import { MenuPrincipal } from './components/MenuPrincipal';
+import { Alertas } from './pages/Alertas';
 import { Bitacora } from './pages/Bitacora';
 import { CambiarContrasena } from './pages/CambiarContrasena';
 import { Catalogos } from './pages/Catalogos';
@@ -14,6 +15,7 @@ import { MatrizPermisos } from './pages/MatrizPermisos';
 import { Notificaciones } from './pages/Notificaciones';
 import { Pacientes } from './pages/Pacientes';
 import { Recetas } from './pages/Recetas';
+import { Reportes } from './pages/Reportes';
 import { Triaje } from './pages/Triaje';
 import { Usuarios } from './pages/Usuarios';
 
@@ -125,6 +127,22 @@ export function App() {
           element={
             <RutaProtegida permiso="notificaciones.recibir">
               <Notificaciones />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/reportes"
+          element={
+            <RutaProtegida permiso="epidemiologia.reportes">
+              <Reportes />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/alertas"
+          element={
+            <RutaProtegida permiso="epidemiologia.reportes">
+              <Alertas />
             </RutaProtegida>
           }
         />
