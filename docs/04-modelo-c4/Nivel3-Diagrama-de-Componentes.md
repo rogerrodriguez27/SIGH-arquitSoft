@@ -25,8 +25,8 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 
 > Archivo editable: `img/fuentes-svg/nivel3-componentes.drawio`
 >
-> **Cambio del Sprint 3:** la implementación agregó la relación *Farmacia y Laboratorio → Admisión y Triaje*
-> (`IPacientesFachada`), que figura en la tabla de la sección 4 y todavía no en la imagen.
+> **Cambio del Sprint 3 (v1.2):** la imagen incluye la relación *Farmacia y Laboratorio → Admisión y Triaje*
+> (`IPacientesFachada`) que agregó la implementación.
 
 ---
 
@@ -56,6 +56,7 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 | Farmacia | HCE | Lee las recetas emitidas | Llamada en memoria (fachada `IHceFachada`) |
 | Laboratorio | HCE | Lee las órdenes de examen y vincula los resultados | Llamada en memoria (fachada `IHceFachada`) |
 | HCE | Administración | Registra cada acceso en la bitácora | Llamada en memoria (`IBitacoraAuditoria`) |
+| Admisión, HCE, Farmacia y Notificaciones | Administración | Usan sus servicios públicos: bitácora (Admisión y HCE), catálogos (HCE y Farmacia) y usuarios (Notificaciones) | Llamada en memoria (`IServicioBitacora`, `IServicioCatalogos`, `IServicioUsuarios`) |
 | Admisión, HCE, Farmacia y Laboratorio | Notificaciones | Publican eventos de dominio (por ejemplo, `ResultadoLaboratorioRegistrado`) | Eventos en memoria (Observer) |
 
 ---

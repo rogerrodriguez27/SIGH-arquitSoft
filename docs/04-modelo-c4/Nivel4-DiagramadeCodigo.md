@@ -24,6 +24,9 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 ![Diagrama de clases del módulo HCE](../../img/clases-modulo-hce.png)
 
 > Archivo editable: `img/fuentes-svg/clases-modulo-hce.svg`
+>
+> **Cambio del Sprint 3:** los dos diagramas usan los nombres y tipos del código. Para que se lean mejor, omiten las
+> dependencias técnicas `IUnidadDeTrabajo` e `IReloj`, el `CancellationToken` y los métodos ajenos a este flujo.
 
 ### 2.1 Capas de Clean Architecture
 
@@ -40,15 +43,15 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 
 | Clase | Tipo | Capa | Responsabilidad |
 |---|---|---|---|
-| `AtencionesController` | Controlador | Presentación | Recibe `POST /api/v1/pacientes/{id}/atenciones` y responde al cliente |
+| `HistoriasController` | Controlador | Presentación | Recibe `POST /api/v1/pacientes/{id}/atenciones` y responde al cliente |
 | `RegistrarAtencionSolicitud` | DTO | Presentación | Cuerpo JSON de la petición |
 | `RegistrarAtencionCasoUso` | Caso de uso | Aplicación | Valida la historia y los diagnósticos, registra y firma la atención, la guarda y la registra en la bitácora |
-| `RegistrarAtencionComando` | DTO | Aplicación | Datos de entrada del caso de uso, incluido el `medicoId` obtenido del token |
+| `RegistrarAtencionComando` | DTO | Aplicación | Datos de entrada del caso de uso, incluido el médico (`Profesional`) obtenido del token |
 | `HistoriaClinica` | Entidad (raíz) | Dominio | Agrupa las atenciones del paciente y es el único punto para crear una atención (RN-01) |
 | `Atencion` | Entidad | Dominio | Registra evolución y diagnósticos, se firma y no se modifica después (RN-02, RN-04, RN-05) |
 | `Diagnostico` | Objeto de valor | Dominio | Código CIE-10 y descripción |
 | `NotaCorreccion` | Entidad | Dominio | Corrección vinculada a una atención firmada, con autor y fecha |
-| `EstadoAtencion` | Enumeración | Dominio | BORRADOR, FIRMADA |
+| `EstadoAtencion` | Enumeración | Dominio | Borrador, Firmada |
 | `IRepositorioHistorias` | Interfaz | Dominio | Contrato para consultar historias y guardar atenciones |
 | `ICatalogoCie10` | Interfaz | Dominio | Contrato para validar códigos CIE-10 |
 | `IBitacoraAuditoria` | Interfaz | Dominio | Puerto de la HCE para registrar accesos a la historia clínica (RN-06); la bitácora pertenece al módulo Administración |
@@ -71,7 +74,7 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 | Símbolo | Significado | Ejemplo |
 |---|---|---|
 | Línea continua con flecha abierta | Asociación: la clase tiene una referencia a la otra | `RegistrarAtencionCasoUso` → `IRepositorioHistorias` |
-| Línea discontinua con flecha abierta | Dependencia: la usa o la crea | `AtencionesController` «crea» `RegistrarAtencionComando` |
+| Línea discontinua con flecha abierta | Dependencia: la usa o la crea | `HistoriasController` «crea» `RegistrarAtencionComando` |
 | Línea discontinua con triángulo hueco | Realización: implementa una interfaz | `RepositorioHistoriasEfCore` ▷ `IRepositorioHistorias` |
 | Rombo relleno | Composición: la parte no existe sin el todo | `HistoriaClinica` ◆ `Atencion` |
 | Nombre en cursiva con «interfaz» | Interfaz | `ICatalogoCie10` |
@@ -88,15 +91,15 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 
 | Paso | Origen → destino | Acción |
 |---|---|---|
-| 1 | Cliente web → `AtencionesController` | Envía `POST /api/v1/pacientes/{id}/atenciones` con la evolución, los códigos CIE-10, el tratamiento y el JWT (rol Médico, RN-03) |
-| 2 | `AtencionesController` → `RegistrarAtencionCasoUso` | Ejecuta el caso de uso |
+| 1 | Cliente web → `HistoriasController` | Envía `POST /api/v1/pacientes/{id}/atenciones` con la evolución, los códigos CIE-10, el tratamiento y el JWT (rol Médico, RN-03) |
+| 2 | `HistoriasController` → `RegistrarAtencionCasoUso` | Ejecuta el caso de uso |
 | 3 | `RegistrarAtencionCasoUso` → `IRepositorioHistorias` | Obtiene la historia clínica del paciente (RN-01) |
 | 4 | `RegistrarAtencionCasoUso` → `ICatalogoCie10` | Valida cada código CIE-10, primero en Redis y luego en PostgreSQL (RN-02) |
-| 5 | `RegistrarAtencionCasoUso` → `HistoriaClinica` | Registra la atención en estado BORRADOR |
+| 5 | `RegistrarAtencionCasoUso` → `HistoriaClinica` | Registra la atención en estado Borrador |
 | 6 | `RegistrarAtencionCasoUso` → `Atencion` | Firma la atención; desde ese momento no se modifica (RN-04) |
 | 7–8 | `RegistrarAtencionCasoUso` → `IRepositorioHistorias` | Guarda la atención y sus diagnósticos en PostgreSQL |
 | 9–10 | `RegistrarAtencionCasoUso` → `IBitacoraAuditoria` | Registra el acceso en la bitácora del módulo Administración, en la misma transacción que la atención (RN-06, FR-022) |
-| 11 | `AtencionesController` → Cliente web | Responde `201 Created` con el identificador de la atención |
+| 11 | `HistoriasController` → Cliente web | Responde `201 Created` con el identificador de la atención |
 | 12–13 | Alternativa | Si la historia no existe o un código no es válido, la atención no se guarda y se responde `404 Not Found` o `422 Unprocessable Entity` |
 
 ---
