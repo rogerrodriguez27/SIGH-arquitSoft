@@ -49,6 +49,7 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 | Aplicación web | API REST | Llama a la API | HTTPS/JSON |
 | API REST | Módulos de negocio | Invoca los casos de uso | Llamada en memoria |
 | Admisión y Triaje | HCE | Abre la historia clínica del paciente nuevo y vincula el ingreso | Llamada en memoria (fachada `IHceFachada`) |
+| Farmacia y Laboratorio | Admisión y Triaje | Obtienen la identificación del paciente para la entrega de medicamentos y las muestras | Llamada en memoria (`IPacientesFachada`) |
 | Farmacia | HCE | Lee las recetas emitidas | Llamada en memoria (fachada `IHceFachada`) |
 | Laboratorio | HCE | Lee las órdenes de examen y vincula los resultados | Llamada en memoria (fachada `IHceFachada`) |
 | HCE | Administración | Registra cada acceso en la bitácora | Llamada en memoria (`IBitacoraAuditoria`) |

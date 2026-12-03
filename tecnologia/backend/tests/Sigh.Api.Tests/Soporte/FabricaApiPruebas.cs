@@ -7,6 +7,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
+using Sigh.Admision.Dominio.Contratos;
+using Sigh.Admision.Infraestructura.Identidad;
+using Sigh.Admision.Infraestructura.Persistencia;
 using Sigh.Administracion.Dominio.Contratos;
 using Sigh.Administracion.Dominio.Roles;
 using Sigh.Administracion.Dominio.Usuarios;
@@ -34,6 +37,9 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioCatalogosEnMemoria Catalogos { get; } = new();
     public RepositorioHistoriasEnMemoria Historias { get; } = new();
     public RepositorioIndicacionesEnMemoria Indicaciones { get; } = new();
+    public RepositorioPacientesEnMemoria Pacientes { get; } = new();
+    public RepositorioIngresosEnMemoria Ingresos { get; } = new();
+    public AdaptadorIdentidadSimulado Identidad { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -74,6 +80,12 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioIndicaciones>(Indicaciones);
             services.RemoveAll<IUnidadDeTrabajo>();
             services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajoPrueba>();
+            services.RemoveAll<IRepositorioPacientes>();
+            services.AddSingleton<IRepositorioPacientes>(Pacientes);
+            services.RemoveAll<IRepositorioIngresos>();
+            services.AddSingleton<IRepositorioIngresos>(Ingresos);
+            services.RemoveAll<IServicioIdentidad>();
+            services.AddSingleton<IServicioIdentidad>(Identidad);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }

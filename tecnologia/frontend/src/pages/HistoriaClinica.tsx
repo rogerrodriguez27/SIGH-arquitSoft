@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useParams } from 'react-router';
+import { PRIORIDADES, consultarTriajes, obtenerPaciente, type Paciente, type Triaje } from '../api/admision';
 import type { ElementoCatalogo, TipoCatalogo } from '../api/catalogos';
 import {
   agregarAntecedente,
@@ -14,6 +15,7 @@ import {
 } from '../api/historias';
 import { useSesion } from '../auth/ContextoSesion';
 import { BuscadorCatalogo, mensajeDe } from '../components/BuscadorCatalogo';
+import { Formulario } from '../components/Formulario';
 
 const fecha = (iso: string) => new Date(iso).toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -22,6 +24,8 @@ export function HistoriaClinica() {
   const { pacienteId = '' } = useParams();
   const { sesion } = useSesion();
   const [historia, setHistoria] = useState<Historia | null>(null);
+  const [paciente, setPaciente] = useState<Paciente | null>(null);
+  const [triajes, setTriajes] = useState<Triaje[]>([]);
   const [formulario, setFormulario] = useState<string | null>(null);
   const [mensaje, setMensaje] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -38,6 +42,12 @@ export function HistoriaClinica() {
   useEffect(() => {
     void cargar();
   }, [cargar]);
+
+  // La identificación y el triaje son de Admisión: si fallan, la historia se muestra igual.
+  useEffect(() => {
+    obtenerPaciente(pacienteId).then(setPaciente, () => setPaciente(null));
+    consultarTriajes(pacienteId).then(setTriajes, () => setTriajes([]));
+  }, [pacienteId]);
 
   const guardar = async (operacion: Promise<unknown>, aviso: string) => {
     await operacion;
@@ -59,7 +69,11 @@ export function HistoriaClinica() {
   return (
     <main className="contenido">
       <h1>Historia clínica {historia.numero}</h1>
-      <p>Abierta el {fecha(historia.abiertaEn)}</p>
+      <p>
+        {paciente && <><strong>{paciente.nombreCompleto}</strong> · {paciente.sexo}{paciente.fechaNacimiento && ` · Nacimiento: ${paciente.fechaNacimiento}`} · </>}
+        Abierta el {fecha(historia.abiertaEn)}
+      </p>
+      {triajes[0] && <UltimoTriaje triaje={triajes[0]} />}
       {mensaje && <p role="status" className="aviso">{mensaje}</p>}
       {error && <p role="alert" className="error">{error}</p>}
       <div className="acciones">
@@ -123,6 +137,26 @@ export function HistoriaClinica() {
   );
 }
 
+function UltimoTriaje({ triaje: t }: { triaje: Triaje }) {
+  const s = t.signos;
+  const signos = [
+    s.temperatura != null && `T ${s.temperatura} °C`,
+    s.frecuenciaCardiaca != null && `FC ${s.frecuenciaCardiaca}`,
+    s.frecuenciaRespiratoria != null && `FR ${s.frecuenciaRespiratoria}`,
+    s.presionSistolica != null && `PA ${s.presionSistolica}/${s.presionDiastolica}`,
+    s.saturacionOxigeno != null && `SatO₂ ${s.saturacionOxigeno} %`,
+    s.peso != null && `${s.peso} kg`,
+    s.talla != null && `${s.talla} cm`,
+  ].filter(Boolean);
+  return (
+    <section className="panel" aria-label="Último triaje">
+      <h2>Último triaje · {fecha(t.registradoEn)}</h2>
+      <p><strong>Prioridad {PRIORIDADES[t.prioridad]}</strong> · {t.motivo}</p>
+      <p>{signos.join(' · ')}</p>
+    </section>
+  );
+}
+
 function TarjetaAtencion({ atencion: a, children }: { atencion: Atencion; children: ReactNode }) {
   return (
     <article className="panel" aria-label={`Atención del ${fecha(a.fechaFirma)}`}>
@@ -169,40 +203,6 @@ function TarjetaAtencion({ atencion: a, children }: { atencion: Atencion; childr
 interface PropsFormulario<T> {
   alGuardar: (datos: T) => Promise<void>;
   alCancelar: () => void;
-}
-
-/** Envía una sola vez aunque se haga doble clic: una atención duplicada no podría eliminarse (RN-04). */
-function Formulario({ titulo, boton = 'Guardar', alEnviar, alCancelar, children }: {
-  titulo: string;
-  boton?: string;
-  alEnviar: () => Promise<void>;
-  alCancelar: () => void;
-  children: ReactNode;
-}) {
-  const [error, setError] = useState<string | null>(null);
-  const [enviando, setEnviando] = useState(false);
-  const enviar = async (evento: FormEvent) => {
-    evento.preventDefault();
-    setEnviando(true);
-    setError(null);
-    try {
-      await alEnviar();
-    } catch (e) {
-      setError(mensajeDe(e));
-      setEnviando(false);
-    }
-  };
-  return (
-    <form onSubmit={enviar} className="panel" aria-label={titulo}>
-      <h2>{titulo}</h2>
-      {children}
-      {error && <p role="alert" className="error">{error}</p>}
-      <div className="acciones">
-        <button type="submit" disabled={enviando}>{boton}</button>
-        <button type="button" onClick={alCancelar}>Cancelar</button>
-      </div>
-    </form>
-  );
 }
 
 function FormularioTexto({ titulo, etiqueta, maximo, alGuardar, alCancelar }: PropsFormulario<string> & {

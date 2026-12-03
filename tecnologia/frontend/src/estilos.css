@@ -157,3 +157,22 @@ article.panel {
 .buscador li {
   margin-bottom: 0.25rem;
 }
+
+.prioridad {
+  padding: 0.15rem 0.5rem;
+  color: #fff;
+  background: #2e7d32;
+  border-radius: 4px;
+}
+
+.prioridad-I {
+  background: #b00020;
+}
+
+.prioridad-II {
+  background: #b45309;
+}
+
+.prioridad-III {
+  background: #7a6000;
+}

@@ -4,10 +4,13 @@ import { MenuPrincipal } from './components/MenuPrincipal';
 import { Bitacora } from './pages/Bitacora';
 import { CambiarContrasena } from './pages/CambiarContrasena';
 import { Catalogos } from './pages/Catalogos';
+import { ColaAtencion } from './pages/ColaAtencion';
 import { HistoriaClinica } from './pages/HistoriaClinica';
 import { IniciarSesion } from './pages/IniciarSesion';
 import { Inicio } from './pages/Inicio';
 import { MatrizPermisos } from './pages/MatrizPermisos';
+import { Pacientes } from './pages/Pacientes';
+import { Triaje } from './pages/Triaje';
 import { Usuarios } from './pages/Usuarios';
 
 function Plantilla() {
@@ -54,6 +57,30 @@ export function App() {
           element={
             <RutaProtegida permiso="catalogos.gestionar">
               <Catalogos />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/pacientes"
+          element={
+            <RutaProtegida permiso={['pacientes.registrar', 'hce.consultar']}>
+              <Pacientes />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/triaje"
+          element={
+            <RutaProtegida permiso="pacientes.registrar">
+              <Triaje />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/cola"
+          element={
+            <RutaProtegida permiso={['triaje.registrar', 'hce.consultar']}>
+              <ColaAtencion />
             </RutaProtegida>
           }
         />

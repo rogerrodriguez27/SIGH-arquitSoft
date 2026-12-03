@@ -30,7 +30,11 @@ function simularApi() {
     if (url.includes('/catalogos/medicamentos')) {
       return respuestaJson(200, { elementos: [{ codigo: 'MED-001', descripcion: 'Paracetamol', activo: true }], pagina: 1, tamano: 8, total: 1 });
     }
-    return respuestaJson(200, historia);
+    if (url.endsWith('/triajes')) {
+      return respuestaJson(200, [{ ingresoId: 'i1', tipo: 'Emergencia', prioridad: 'II', motivo: 'Fiebre alta', signos: { temperatura: 39 }, enfermero: 'enf01', registradoEn: '2026-12-02T09:00:00Z' }]);
+    }
+    if (url.endsWith('/historia')) return respuestaJson(200, historia);
+    return respuestaJson(200, { nombreCompleto: 'FICTICIA PRUEBA ANA', sexo: 'Femenino', fechaNacimiento: null });
   }));
   return envios;
 }
@@ -47,6 +51,8 @@ describe('Historia clínica', () => {
     renderizarApp(RUTA);
 
     expect(await screen.findByRole('heading', { name: 'Historia clínica HC-00000007' })).toBeInTheDocument();
+    expect(await screen.findByText('FICTICIA PRUEBA ANA')).toBeInTheDocument();
+    expect(await screen.findByText(/Fiebre alta/)).toBeInTheDocument();
     expect(screen.getByText(/J18.9 Neumonía/)).toBeInTheDocument();
     expect(screen.getByText(/Inició hace 3 días/)).toBeInTheDocument();
     expect(screen.getByText(/13.5 g\/dL \(referencia: 12-16\)/)).toBeInTheDocument();

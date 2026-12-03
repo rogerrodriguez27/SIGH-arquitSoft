@@ -44,6 +44,8 @@ services:
       Jwt__Emisor: ${Jwt__Emisor:-sigh-api}
       Jwt__Audiencia: ${Jwt__Audiencia:-sigh-web}
       Cors__OrigenPermitido: ${Cors__OrigenPermitido:-http://localhost:5173}
+      ApiPeru__BaseUrl: ${ApiPeru__BaseUrl:-}
+      ApiPeru__Token: ${ApiPeru__Token:-}
       AdminInicial__Usuario: ${AdminInicial__Usuario:-}
       AdminInicial__NombreCompleto: ${AdminInicial__NombreCompleto:-}
       AdminInicial__Contrasena: ${AdminInicial__Contrasena:-}

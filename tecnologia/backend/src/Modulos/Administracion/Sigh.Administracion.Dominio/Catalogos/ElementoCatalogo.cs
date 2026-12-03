@@ -1,5 +1,6 @@
 using System.Text.RegularExpressions;
 using Sigh.Compartido.Errores;
+using Sigh.Compartido.Textos;
 
 namespace Sigh.Administracion.Dominio.Catalogos;
 
@@ -75,16 +76,8 @@ public sealed partial class ElementoCatalogo
 
     public static string NormalizarCodigo(string? codigo) => (codigo ?? string.Empty).Trim().ToUpperInvariant();
 
-    /// <summary>
-    /// Minúsculas y sin tildes: "Infección" → "infeccion". Usa un mapa propio porque la aplicación corre con
-    /// InvariantGlobalization, donde Normalize() no descompone las tildes.
-    /// </summary>
-    public static string NormalizarTexto(string? texto) =>
-        string.Concat((texto ?? string.Empty).Trim().ToLowerInvariant().Select(c =>
-            ConTilde.IndexOf(c) is var i and >= 0 ? SinTilde[i] : c));
-
-    private const string ConTilde = "áéíóúüñàèìòùâêîôû";
-    private const string SinTilde = "aeiouunaeiouaeiou";
+    /// <summary>Minúsculas y sin tildes, para buscar.</summary>
+    public static string NormalizarTexto(string? texto) => TextoNormalizado.De(texto);
 
     private static string? Limpiar(string? texto, int maximo)
     {

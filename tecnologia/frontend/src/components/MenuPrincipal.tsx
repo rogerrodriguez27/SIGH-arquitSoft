@@ -6,12 +6,15 @@ interface OpcionMenu {
   ruta: string;
   etiqueta: string;
   /** Permiso necesario para ver la opción; sin permiso, la ven todos los usuarios con sesión. */
-  permiso?: string;
+  permiso?: string | string[];
 }
 
 /** Opciones del menú. Cada historia agrega aquí sus pantallas con su permiso. */
 const OPCIONES: OpcionMenu[] = [
   { ruta: '/', etiqueta: 'Inicio' },
+  { ruta: '/pacientes', etiqueta: 'Pacientes', permiso: ['pacientes.registrar', 'hce.consultar'] },
+  { ruta: '/triaje', etiqueta: 'Triaje', permiso: 'pacientes.registrar' },
+  { ruta: '/cola', etiqueta: 'Cola de atención', permiso: ['triaje.registrar', 'hce.consultar'] },
   { ruta: '/usuarios', etiqueta: 'Usuarios', permiso: 'usuarios.gestionar' },
   { ruta: '/matriz-permisos', etiqueta: 'Matriz de permisos', permiso: 'usuarios.gestionar' },
   { ruta: '/catalogos', etiqueta: 'Catálogos', permiso: 'catalogos.gestionar' },

@@ -18,6 +18,7 @@ using Sigh.Administracion.Aplicacion.Usuarios.ListarUsuarios;
 using Sigh.Administracion.Aplicacion.Usuarios.ReactivarUsuario;
 using Sigh.Administracion.Aplicacion.Usuarios.RestablecerContrasena;
 using Sigh.Administracion.Infraestructura;
+using Sigh.Admision.Infraestructura;
 using Sigh.Api.Arranque;
 using Sigh.Api.Autorizacion;
 using Sigh.Api.Configuracion;
@@ -58,6 +59,7 @@ builder.Services.AddScoped<EmitirRecetaCasoUso>();
 builder.Services.AddScoped<SolicitarExamenesCasoUso>();
 builder.Services.AddScoped<ConsultarHistoriaCasoUso>();
 builder.Services.AddScoped<RegistrarRechazoCasoUso>();
+builder.Services.AgregarModuloAdmision(builder.Configuration);         // módulo Admisión y Triaje, con APIPERU
 
 // Seguridad: JWT sin estado y una política por permiso (ADR-007, DA07)
 builder.Services.AgregarAutenticacionJwt(builder.Configuration);
@@ -81,6 +83,7 @@ builder.Services.AddCors(opciones => opciones.AddPolicy(PoliticaCors, politica =
 builder.Services.AddControllers()
     .AddApplicationPart(typeof(Sigh.Administracion.Api.Controladores.AutenticacionController).Assembly)
     .AddApplicationPart(typeof(Sigh.Hce.Api.Controladores.HistoriasController).Assembly)
+    .AddApplicationPart(typeof(Sigh.Admision.Api.Controladores.PacientesController).Assembly)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddHealthChecks().AddCheck<VerificacionBaseDatos>("base-datos");

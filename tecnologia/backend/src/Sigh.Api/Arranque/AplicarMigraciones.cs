@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Sigh.Administracion.Infraestructura.Persistencia;
+using Sigh.Admision.Infraestructura.Persistencia;
 using Sigh.Hce.Infraestructura.Persistencia;
 
 namespace Sigh.Api.Arranque;
@@ -12,5 +13,6 @@ public static class AplicarMigraciones
         await using var ambito = app.Services.CreateAsyncScope();
         await ambito.ServiceProvider.GetRequiredService<AdministracionDbContext>().Database.MigrateAsync();
         await ambito.ServiceProvider.GetRequiredService<HceDbContext>().Database.MigrateAsync();
+        await ambito.ServiceProvider.GetRequiredService<AdmisionDbContext>().Database.MigrateAsync();
     }
 }
