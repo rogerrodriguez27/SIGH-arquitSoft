@@ -1,6 +1,8 @@
 #!/bin/bash
 # EQ-06: compara el p95 de las operaciones clínicas sin y con el ETL en marcha, en un proyecto aislado (unos 15 minutos).
 #   bash tecnologia/operacion/simulacros/aislamiento.sh
+# PAUSA_ETL: segundos entre cargas (0, sin parar). RONDAS: cuántas veces se repite la secuencia (1).
+# El ETL programado corre cada 15 minutos.
 # Tras un calentamiento alterna sin, con, con, sin: el crecimiento de los datos afecta por igual a los dos casos.
 carpeta="$(cd "$(dirname "$0")" && pwd)"
 . "$carpeta/comun.sh"
@@ -10,9 +12,11 @@ preparar_admin
 dc --profile demo run --rm semilla-demo | tail -1
 dc stop etl >/dev/null 2>&1                    # el ETL programado no interfiere en las pasadas "sin"
 
-for caso in calentamiento sin con con sin; do
+casos=calentamiento
+for _ in $(seq "${RONDAS:-1}"); do casos="$casos sin con con sin"; done
+for caso in $casos; do
     if [ "$caso" = con ]; then
-        dc run -d --no-deps --name sigh-etl-continuo --entrypoint sh etl -c 'n=0; while python etl.py >/dev/null; do n=$((n+1)); echo $n > /tmp/cargas; done' >/dev/null 2>&1
+        dc run -d --no-deps -e PAUSA="${PAUSA_ETL:-0}" --name sigh-etl-continuo --entrypoint sh etl -c 'n=0; while python etl.py >/dev/null; do n=$((n+1)); echo $n > /tmp/cargas; sleep $PAUSA; done' >/dev/null 2>&1
     fi
     salida=$(ejecutar_k6 eq01-clinico http://api:8080)
     cargas=0
