@@ -64,7 +64,7 @@ Core. Redis no se usa en esta funcionalidad: los catálogos llegan en una funcio
 
 **Metas de rendimiento**:
 
-- 95 % de los inicios de sesión en 2 s o menos con 100 usuarios simultáneos (SC-007, EQ-01).
+- 95 % de los inicios de sesión en 10 s o menos con 100 usuarios simultáneos (SC-007, cambiado el 03/12/2026).
 - 95 % de las consultas a la bitácora en 2 s o menos con 100 000 entradas (SC-006).
 
 **Restricciones**:

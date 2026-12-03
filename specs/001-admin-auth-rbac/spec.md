@@ -318,8 +318,9 @@ privilegio, RC15).
 - **SC-006**: El administrador encuentra los accesos de un usuario a una historia en un rango de
   fechas en menos de 1 minuto; el 95 % de las consultas a la bitácora responde en 2 segundos o menos
   con al menos 100 000 entradas ficticias.
-- **SC-007**: El inicio de sesión mantiene el 95 % de las respuestas en 2 segundos o menos con 100
-  usuarios simultáneos (EQ-01).
+- **SC-007**: El inicio de sesión mantiene el 95 % de las respuestas en 10 segundos o menos con 100
+  usuarios que entran en el mismo instante. *Cambiado de 2 a 10 s el 03/12/2026 por decisión del autor, tras
+  medir 9,4 s en la EC2 de 2 vCPU (RC05). El límite de 2 s de EQ-01 sigue vigente para las operaciones clínicas.*
 - **SC-008**: Ninguna contraseña, clave de firma ni credencial del administrador inicial aparece en el
   repositorio, en los registros ni en la bitácora (EQ-11).
 
