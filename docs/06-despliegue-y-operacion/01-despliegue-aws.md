@@ -4,7 +4,8 @@
 
 | Elemento | Detalle |
 |---|---|
-| Proveedor | Amazon Web Services (AWS) |
+| Proveedor | Amazon Web Services (AWS), región Ohio (us-east-2) |
+| Dirección pública | https://sigh.4red4dj.me (desplegado el 03/12/2026) |
 | Servicios | **EC2** (una instancia con Docker Compose), **EBS** (disco cifrado de 30 GB), **Elastic IP**, **S3** (copias de seguridad), **IAM** (rol de la instancia) y **CloudFormation** (infraestructura como código) |
 | Instancia | `m7i-flex.large` (2 vCPU, 8 GB), Ubuntu 24.04. El plan gratuito de AWS no admite `t3.medium` |
 | Administración | Session Manager, desde el navegador y con la identidad de AWS |
@@ -44,7 +45,7 @@ No hacen falta claves SSH ni claves de acceso: el servidor se administra desde e
 
 ### 3.2 Crear la infraestructura
 
-En la consola, con la región **Norte de Virginia (us-east-1)**: **CloudFormation → Crear pila → Con recursos nuevos →
+En la consola, con la región que permita la cuenta (el proyecto del SIGH solo admite **Ohio, us-east-2**): **CloudFormation → Crear pila → Con recursos nuevos →
 Cargar un archivo de plantilla** → `tecnologia/operacion/aws/sigh.yaml`.
 
 | Campo | Valor |
@@ -60,7 +61,8 @@ Al final, marca que aceptas crear recursos de IAM. En unos 5 minutos la pila que
 
 ### 3.3 DNS y secretos
 
-1. **DNS** (en Namecheap: *Domain List → Manage → Advanced DNS → Add New Record*). Tres registros **A** hacia la IP:
+1. **DNS** (en Namecheap: *Domain List → Manage → Advanced DNS → Add New Record*). Tres registros **A** hacia la IP (el
+   dominio debe usar *Namecheap BasicDNS*):
 
    | Type | Host | Value |
    |---|---|---|

@@ -53,6 +53,18 @@ Universidad Nacional de San Cristóbal de Huamanga (UNSCH) - Escuela Profesional
 
 ---
 
+## Sistema desplegado
+
+| Servicio | Dirección |
+|---|---|
+| Aplicación web | https://sigh.4red4dj.me |
+| API (Swagger) | https://sigh.4red4dj.me/swagger |
+| Dashboards (Metabase) | https://metabase.sigh.4red4dj.me |
+| Monitoreo (Grafana) | https://grafana.sigh.4red4dj.me |
+
+**Plataforma:** AWS, región Ohio (us-east-2): EC2 `m7i-flex.large` con Docker Compose, EBS, Elastic IP, S3, IAM y
+CloudFormation. Detalle en [Despliegue en AWS](docs/06-despliegue-y-operacion/01-despliegue-aws.md).
+
 ## Cómo ejecutarlo en tu computadora
 
 **Requisitos:** Docker Desktop (con unos 4 GB de memoria libres), Git y Node.js 22.
@@ -174,4 +186,4 @@ cd tecnologia/analitica; pip install -r requirements-dev.txt; python -m pytest p
 - [x] Correcciones del Sprint 1: validación de DNI con APIPERU, notificaciones push y gestión de secretos
 - [x] Sprint 2: especificación SDD e implementación del módulo Administración, API documentada con OpenAPI/Swagger, pruebas con cobertura, CI con GitHub Actions y evidencias de los atributos de calidad
 - [x] Sprint 3, desarrollo: catálogos, HCE, Admisión y Triaje, Farmacia, Laboratorio, Notificaciones, Reportes, alerta epidemiológica, Metabase, monitoreo y copias
-- [ ] Sprint 3, despliegue público en AWS
+- [x] Sprint 3, despliegue público en AWS

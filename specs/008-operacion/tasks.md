@@ -5,4 +5,4 @@
 - [X] T003 [US2] PostgreSQL con pgBackRest y simulacro de restauración medido (EQ-07)
 - [X] T004 [US3] Caddy, `docker-compose.produccion.yml` y Fail2ban
 - [X] T005 [US3] CloudFormation, guion de instalación y procedimiento de despliegue
-- [ ] T006 [US3] Despliegue en AWS con los datos del usuario
+- [X] T006 [US3] Despliegue en AWS con los datos del usuario

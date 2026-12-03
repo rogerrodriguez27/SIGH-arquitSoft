@@ -1,7 +1,7 @@
 # Evidencias del Sprint 3
 
 Resultados medidos el 02/12/2026 con el sistema completo en Docker Compose (Windows 11, Docker Desktop con 16 CPU y
-7,4 GiB). Son mediciones **locales**: en la instancia de AWS (2 vCPU) hay que repetirlas. Solo se usaron datos ficticios.
+7,4 GiB). Son mediciones **locales**; las de AWS están en la sección siguiente a este resumen. Solo se usaron datos ficticios.
 
 ## Resumen
 
@@ -22,6 +22,25 @@ Resultados medidos el 02/12/2026 con el sistema completo en Docker Compose (Wind
 
 Los guiones están en [tecnologia/operacion/simulacros](../../tecnologia/operacion/simulacros). Crean un proyecto Docker
 propio y lo eliminan al terminar. Salida de k6: [resultados/eq01-eq06-eq10-clinico.txt](resultados/eq01-eq06-eq10-clinico.txt).
+
+## Mediciones en AWS (03/12/2026)
+
+En la instancia `m7i-flex.large` (2 vCPU, 8 GB), en un proyecto Docker aislado, **con el sistema público encendido, el ETL
+sin parar y k6 en la misma máquina**: es un caso más exigente que el uso real.
+
+| Escenario | Límite | Resultado | Estado |
+|---|---|---|---|
+| EQ-01, 100 médicos con operaciones clínicas | p95 <= 2 s y < 1 % de errores | p95 = **303 ms** y 0 % de errores (búsqueda 306 ms, historia 338 ms, receta 146 ms, atención 190 ms) | ✅ |
+| EQ-01, 100 usuarios con operaciones de Administración | p95 <= 2 s | p95 = **90 ms** y 0 % de errores | ✅ |
+| SC-007, 100 inicios de sesión en el mismo instante | p95 <= 2 s | p95 = **9,4 s** | ❌ No cumple |
+| EQ-06, ETL durante la operación | Se mantiene el tiempo | 469 cargas durante la prueba de los 303 ms | ✅ |
+| EQ-10, avisos | 100 % en bandeja y 95 % en 10 s | 777 de 777; p95 = 1,91 s hasta tomarlos para enviar | ✅ Parcial |
+| EQ-07, copias | Copia en S3 | Primera copia completa guardada, con estado `ok` | ✅ Falta el simulacro de restauración desde S3 |
+| TLS y exposición | Solo HTTPS público | Let's Encrypt válido, HTTP redirige, `/interno` y `/metrics` dan 404, y los puertos 22, 3000, 3001, 3100, 5432, 6379, 8080 y 9090 están cerrados | ✅ |
+
+**SC-007 no cumple en esta instancia.** PBKDF2 es lento a propósito y con 2 procesadores los 100 cálculos hacen cola. Todos
+los inicios terminan bien, pero tardan. Cumplirlo pide más procesadores, por encima del presupuesto (RC05), o debilitar el
+cifrado de las contraseñas, que se descarta. El ingreso escalonado, que es lo habitual, no se ve afectado.
 
 ## Notas
 
