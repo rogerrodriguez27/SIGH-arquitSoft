@@ -35,7 +35,7 @@ sin parar y k6 en la misma máquina**: es un caso más exigente que el uso real.
 | SC-007, 100 inicios de sesión en el mismo instante | p95 <= 10 s (antes 2 s) | p95 = **9,4 s** | ✅ Con poco margen; no cumplía el límite original de 2 s |
 | EQ-06, ETL durante la operación | p95 bajo 2 s y sin subir más de 20 % | 303 ms con 469 cargas. Falta medir sin ETL para calcular el aumento | ✅ Parcial |
 | EQ-10, avisos | 100 % en bandeja y 95 % en 10 s | 777 de 777; p95 = 1,91 s hasta tomarlos para enviar | ✅ Parcial |
-| EQ-07, copias | Copia en S3 | Primera copia completa guardada, con estado `ok` | ✅ Falta el simulacro de restauración desde S3 |
+| EQ-07, restauración desde S3 | RTO <= 4 h | Base recuperada en **40 s** (36 s de descarga). Coinciden 151 pacientes, 509 atenciones, 305 recetas, 377 elementos de catálogo y 8 usuarios | ✅ RTO; el RPO se midió solo en local (`restauracion-s3.sh`) |
 | TLS y exposición | Solo HTTPS público | Let's Encrypt válido, HTTP redirige, `/interno` y `/metrics` dan 404, y los puertos 22, 3000, 3001, 3100, 5432, 6379, 8080 y 9090 están cerrados | ✅ |
 
 **SC-007: cambio del límite de 2 a 10 s (decisión del autor, 03/12/2026).** PBKDF2 es lento a propósito y con 2
@@ -52,10 +52,13 @@ compartidas), también en `main` sin ningún cambio: entre 2,0 y 4,9 s. Cumple e
 se comprueba en el despliegue. El cifrado y la firma VAPID se prueban contra un servicio simulado.
 
 **EQ-07, RPO.** Se apagó PostgreSQL sin aviso. El peor caso es el `archive_timeout` de 5 minutos. El RTO crece con el
-tamaño de la base y con la descarga desde S3; se midió con el repositorio local.
+tamaño de la base y con la descarga desde S3. En AWS (03/12/2026) se restauró la última copia de S3 en un contenedor
+aislado del mismo servidor, sin interrumpir producción. La copia completa era de las 05:17 UTC y el último cambio
+recuperado, de las 09:32 UTC: la diferencia salió del WAL archivado. Ese simulacro no incluye crear un servidor nuevo.
 
 **APIPERU real.** Las pruebas usan un servidor falso con el formato de su documentación. La consulta con el token real
-todavía no se ha hecho (constitución, IX).
+se hizo a mano en AWS el 03/12/2026: los logs registran 3 respuestas 200. Las pruebas automáticas no usan el plan real
+(constitución, IX).
 
 ## Problemas encontrados al medir, y corregidos
 

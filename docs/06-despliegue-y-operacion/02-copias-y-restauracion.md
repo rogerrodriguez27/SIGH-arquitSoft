@@ -64,5 +64,14 @@ bash tecnologia/operacion/simulacros/restauracion.sh
 ```
 
 Crea un proyecto Docker aparte, escribe un registro por segundo, apaga PostgreSQL de golpe, borra sus datos, restaura y
-compara. Nunca toca los datos del entorno normal. El resultado medido está en
+compara. Nunca toca los datos del entorno normal.
+
+En el servidor, este otro restaura la última copia de S3 en un contenedor temporal y compara sus datos con los reales. No
+interrumpe producción ni escribe en el bucket. Si se registra algo mientras corre, puede informar diferencias: repítelo.
+
+```bash
+sudo -iu ubuntu bash /opt/sigh/tecnologia/operacion/simulacros/restauracion-s3.sh
+```
+
+El resultado medido está en
 [05-evidencias-sprint-3.md](../05-validacion-y-evidencias/05-evidencias-sprint-3.md).
