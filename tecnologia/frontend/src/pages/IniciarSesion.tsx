@@ -38,10 +38,16 @@ export function IniciarSesion() {
   };
 
   return (
-    <main className="tarjeta">
-      <h1>Iniciar sesión</h1>
-      <p>Sistema Integral de Gestión Hospitalaria</p>
+    <main className="acceso">
+      <section className="presentacion">
+        <img src="/icono-192.png" alt="" width="72" height="72" />
+        <p className="nombre">SIGH</p>
+        <p className="lema">Sistema Integral de Gestión Hospitalaria</p>
+        <p>Una sola historia clínica para admisión, triaje, consulta, farmacia, laboratorio y epidemiología.</p>
+      </section>
       <form onSubmit={enviar}>
+        <h1>Iniciar sesión</h1>
+        <p>Use la cuenta que le entregó el administrador. Cada acceso a una historia clínica queda registrado.</p>
         <label>
           Usuario
           <input

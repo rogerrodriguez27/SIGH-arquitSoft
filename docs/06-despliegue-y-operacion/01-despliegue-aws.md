@@ -81,6 +81,12 @@ Al final, marca que aceptas crear recursos de IAM. En unos 5 minutos la pila que
    Pide el dominio, un correo, el primer administrador y el token de APIPERU. La contraseña y el token no se ven al
    escribir. Las demás claves se generan en el servidor, en `/opt/sigh/.env`, y no se muestran.
 
+   Si después cambia el token de APIPERU, este programa lo prueba, lo guarda y reinicia la API:
+
+   ```bash
+   sudo -iu ubuntu bash /opt/sigh/tecnologia/operacion/aws/cambiar-token-apiperu.sh
+   ```
+
 ### 3.4 Desplegar o actualizar
 
 ```bash

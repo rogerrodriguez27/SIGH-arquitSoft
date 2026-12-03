@@ -111,8 +111,9 @@ funcionando y con la caché caída.
   fuente de verdad: si falla, el sistema sigue funcionando (ADR-006, principio IV).
 - **FR-010**: Un cambio en un catálogo DEBE reflejarse en las consultas siguientes, sin esperar a que
   venza la caché.
-- **FR-011**: El sistema DEBE cargar una vez un conjunto inicial representativo: al menos 60
-  diagnósticos CIE-10 frecuentes, 30 medicamentos y 25 exámenes.
+- **FR-011**: El sistema DEBE cargar un conjunto inicial representativo: al menos 300 diagnósticos
+  CIE-10 frecuentes, 30 medicamentos y 25 exámenes. Al arrancar agrega solo los que falten y NO DEBE
+  cambiar los existentes.
 
 ### Entidades clave
 
@@ -138,6 +139,11 @@ funcionando y con la caché caída.
   `ICatalogoCie10` y el decorador de caché, y su adaptador delega en el servicio público. Es el mismo
   criterio aplicado a la bitácora (commit cdfb459).
 - La matriz de la spec 001 no tenía un permiso para HU15. → Se agrega `catalogos.gestionar`.
+
+### Sesión 2026-12-03 (decisión del autor tras el ensayo)
+
+- El médico no encontraba diagnósticos comunes. → La carga inicial pasa de 60 a 300 diagnósticos como
+  mínimo (antes se cargaba una sola vez) y la búsqueda encuentra todas las palabras en cualquier orden.
 
 ## Supuestos
 

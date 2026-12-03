@@ -77,7 +77,7 @@ export function Notificaciones() {
           </li>
         ))}
       </ul>
-      {lista.length === 0 && <p>No tiene avisos en los últimos 30 días.</p>}
+      {lista.length === 0 && <p className="vacio">No tiene avisos en los últimos 30 días.</p>}
     </main>
   );
 }

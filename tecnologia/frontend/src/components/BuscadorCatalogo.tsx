@@ -19,7 +19,7 @@ export function BuscadorCatalogo({ tipo, etiqueta, alElegir }: Props) {
 
   const buscar = async () => {
     try {
-      setOpciones((await buscarCatalogo(tipo, texto, { tamano: 8 })).elementos);
+      setOpciones((await buscarCatalogo(tipo, texto, { tamano: 20 })).elementos);
       setError(null);
     } catch (e) {
       setError(mensajeDe(e));
@@ -40,7 +40,10 @@ export function BuscadorCatalogo({ tipo, etiqueta, alElegir }: Props) {
           placeholder="Código o descripción"
           value={texto}
           maxLength={100}
-          onChange={(e) => setTexto(e.target.value)}
+          onChange={(e) => {
+            setTexto(e.target.value);
+            setOpciones(null);                         // los resultados eran del texto anterior
+          }}
           onKeyDown={(e) => {
             if (e.key !== 'Enter') return;
             e.preventDefault();                       // Enter busca; no envía el formulario que lo contiene
@@ -59,7 +62,7 @@ export function BuscadorCatalogo({ tipo, etiqueta, alElegir }: Props) {
               </button>
             </li>
           ))}
-          {opciones.length === 0 && <li>Sin coincidencias.</li>}
+          {opciones.length === 0 && <li>Sin coincidencias. Pruebe con menos letras o con otra palabra.</li>}
         </ul>
       )}
     </div>

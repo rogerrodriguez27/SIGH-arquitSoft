@@ -26,7 +26,7 @@ export function Alertas() {
     <main className="contenido">
       <h1>Alertas epidemiológicas</h1>
       {error && <p role="alert" className="error">{error}</p>}
-      {lista.length === 0 && !error && <p>No hay alertas registradas.</p>}
+      {lista.length === 0 && !error && <p className="vacio">No hay alertas registradas.</p>}
       {lista.map((a) => (
         <article key={a.id} className="panel" aria-label={`Alerta de ${a.diagnostico} en ${a.distrito}`}>
           <h2>{a.codigoCie10} {a.diagnostico} · {a.distrito}</h2>

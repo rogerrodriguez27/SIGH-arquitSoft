@@ -4,20 +4,20 @@ using Sigh.Administracion.Dominio.Contratos;
 namespace Sigh.Administracion.Infraestructura.Catalogos;
 
 /// <summary>
-/// Carga una sola vez los catálogos iniciales, si la tabla está vacía (spec 002, FR-011). Formato de cada
-/// línea del recurso: tipo|código|descripción|presentación o unidad|concentración o valores de referencia.
+/// Agrega los elementos iniciales que falten, sin tocar los existentes: conserva lo que el administrador
+/// editó o desactivó (spec 002, FR-011). Formato de cada línea del recurso: tipo|código|descripción|presentación o unidad|concentración o valores de referencia.
 /// </summary>
 public sealed class CargaInicialCatalogos(IRepositorioCatalogos catalogos)
 {
     private const string Recurso = "Sigh.Administracion.Infraestructura.Catalogos.catalogos-iniciales.txt";
 
-    /// <returns>Cantidad de elementos cargados; 0 si ya había datos.</returns>
+    /// <returns>Cantidad de elementos cargados; 0 si no faltaba ninguno.</returns>
     public async Task<int> EjecutarAsync(CancellationToken ct = default)
     {
-        if (!await catalogos.EstaVacioAsync(ct))
-            return 0;
-        var elementos = Leer();
-        await catalogos.AgregarAsync(elementos, ct);
+        var existentes = await catalogos.ListarClavesAsync(ct);
+        var elementos = Leer().Where(e => !existentes.Contains((e.Tipo, e.Codigo))).ToList();
+        if (elementos.Count > 0)
+            await catalogos.AgregarAsync(elementos, ct);
         return elementos.Count;
     }
 

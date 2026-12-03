@@ -14,6 +14,26 @@ cambiada**, y las pestañas abiertas. Para ver un aviso push en vivo, activa las
 | 4:00 – 4:30 | **Operación** | Grafana con todos los servicios activos. *Bitácora* con los accesos a la historia |
 | 4:30 – 5:00 | **Repositorio** | GitHub: `tecnologia/`, `specs/`, `docs/` y la CI en verde |
 
+## Diagnósticos para la prueba
+
+Busca una parte de la palabra y **haz clic en el resultado**. No importan las tildes, las mayúsculas ni el orden de las
+palabras. El catálogo tiene 315 diagnósticos frecuentes, no el CIE-10 completo (más de 14 000 códigos).
+
+| Caso | Escribe | Elige |
+|---|---|---|
+| Tos, fiebre y dificultad para respirar (prioridad I o II) | `neumon` | J18.9 Neumonía, no especificada |
+| Gripe | `gripe` | J10.1 Influenza [gripe]… virus identificado |
+| Resfriado | `resfriado` | J00 Rinofaringitis aguda (resfriado común) |
+| Diarrea | `diarrea` | A09 Diarrea y gastroenteritis… |
+| Dolor abdominal | `apendicitis` | K35.8 Otras apendicitis agudas… |
+| Presión alta | `hipertension` | I10 Hipertensión esencial (primaria) |
+| Azúcar alta | `diabetes` | E11.9 Diabetes mellitus no insulinodependiente… |
+| Malestar por la altura | `altitud` | T70.2 Otros efectos… de la gran altitud |
+| Ardor al orinar | `vias urinarias` | N39.0 Infección de vías urinarias… |
+| Fiebre por dengue | `dengue` | A90 Fiebre del dengue |
+| Ansiedad | `ansiedad` | F41.1 Trastorno de ansiedad generalizada |
+| Esguince | `esguince` | S93.4 Esguinces y torceduras del tobillo |
+
 **Usa solo datos ficticios.** No escribas el DNI de una persona real ante el público: la consulta a APIPERU mostraría sus
 datos.
 

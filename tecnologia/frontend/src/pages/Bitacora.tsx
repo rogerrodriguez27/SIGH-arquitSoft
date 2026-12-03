@@ -123,6 +123,7 @@ export function Bitacora() {
         </p>
       )}
 
+      {!pagina && !error && <p className="vacio">Elija el rango de fechas y pulse Buscar para ver los accesos.</p>}
       {pagina && (
         <>
           <table>
@@ -151,7 +152,7 @@ export function Bitacora() {
               ))}
             </tbody>
           </table>
-          {pagina.total === 0 && <p>No hay accesos con esos filtros.</p>}
+          {pagina.total === 0 && <p className="vacio">No hay accesos con esos filtros.</p>}
           {pagina.total > 0 && (
             <nav aria-label="Paginación" className="paginacion">
               <button type="button" disabled={pagina.pagina <= 1 || cargando} onClick={() => irA(pagina.pagina - 1)}>

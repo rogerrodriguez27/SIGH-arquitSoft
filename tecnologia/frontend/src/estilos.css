@@ -1,50 +1,315 @@
+/* Estilos del SIGH. El azul es el del ícono; los colores fuertes se reservan para la prioridad del triaje. */
 :root {
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
-  color: #1f2933;
-  background: #f4f6f8;
+  --tinta: #14273a;
+  --suave: #52657a;
+  --marca: #0b5394;
+  --marca-oscura: #083a68;
+  --fondo: #edf1f5;
+  --linea: #cfd8e1;
+  --rojo: #b00020;
+  --ambar: #7a4f01;
+  --prioridad-1: #b00020;
+  --prioridad-2: #b45309;
+  --prioridad-3: #7a6000;
+  --prioridad-4: #2e7d32;
+
+  font-family: 'Segoe UI', system-ui, Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--marca);
+}
+
+:focus-visible {
+  outline: 3px solid #f0a202;
+  outline-offset: 2px;
+}
+
+/* Estructura: menú lateral y contenido a todo el ancho */
+.aplicacion {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+
 .barra {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  color: #fff;
+  background: var(--marca-oscura);
+}
+
+.marca {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1.5rem;
-  background: #0b5394;
-  color: #fff;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  font-size: 1.35rem;
+}
+
+.marca img {
+  border-radius: 6px;
 }
 
 .barra nav {
-  display: flex;
-  gap: 1rem;
   flex: 1;
+  overflow-y: auto;
+}
+
+.grupo {
+  display: grid;
+  margin-bottom: 1rem;
+}
+
+.grupo span {
+  padding: 0.25rem 1.25rem;
+  font-size: 0.85rem;
+  color: #a9c4de;
 }
 
 .barra a {
+  padding: 0.5rem 1.25rem;
   color: #fff;
   text-decoration: none;
+  border-left: 4px solid transparent;
+}
+
+.barra a:hover {
+  background: rgb(255 255 255 / 8%);
 }
 
 .barra a.active {
-  text-decoration: underline;
+  font-weight: 600;
+  background: var(--marca);
+  border-left-color: #fff;
 }
 
-.tarjeta {
-  max-width: 24rem;
-  margin: 4rem auto;
-  padding: 2rem;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+.sesion {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.sesion button {
+  color: #fff;
+  background: transparent;
+  border-color: rgb(255 255 255 / 50%);
 }
 
 .contenido {
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 2rem 2.5rem 3rem;
+  overflow-x: auto;
 }
 
+article.panel > button,
+.contenido > button {
+  justify-self: start;
+}
+
+.contenido > button {
+  align-self: start;
+}
+
+/* Inicio */
+.saludo p {
+  margin-top: 0.25rem;
+  color: var(--suave);
+}
+
+/* Con flex, la última fila también ocupa todo el ancho aunque tenga menos paneles. */
+.tablero {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.modulo {
+  display: flex;
+  flex: 1 1 19rem;
+  min-height: 13rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.modulo ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modulo li {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--fondo);
+}
+
+.modulo li.franja {
+  padding-left: 0.75rem;
+}
+
+.modulo small {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+.cifra {
+  color: var(--suave);
+}
+
+.cifra strong {
+  margin-right: 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.suave {
+  color: var(--suave);
+}
+
+.enlace-boton {
+  align-self: start;
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.recorrido {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.recorrido ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recorrido li {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding-top: 0.75rem;
+  border-top: 4px solid var(--linea);
+}
+
+.recorrido li span {
+  font-size: 0.95rem;
+  color: var(--suave);
+}
+
+.recorrido li em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--marca);
+}
+
+.recorrido li[aria-current] {
+  border-top-color: var(--marca);
+}
+
+/* Inicio de sesión */
+.acceso {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: #fff;
+}
+
+.presentacion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding: 3rem clamp(2rem, 7vw, 7rem);
+  font-size: 1.1rem;
+  color: #fff;
+  background: var(--marca);
+}
+
+/* El ícono tiene un margen azul propio: así la cruz queda alineada con el texto. */
+.presentacion img {
+  margin-left: -16px;
+}
+
+.presentacion .nombre {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.presentacion .lema {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.acceso form {
+  align-content: center;
+  width: min(100%, 30rem);
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* Formularios */
 form {
   display: grid;
   gap: 1rem;
@@ -52,21 +317,66 @@ form {
 
 label {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.3rem;
+  align-content: start;
   font-weight: 600;
 }
 
-input {
-  padding: 0.5rem;
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
   font: inherit;
-  border: 1px solid #9aa5b1;
+  font-weight: 400;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #8496a8;
   border-radius: 4px;
 }
 
+input[readonly] {
+  background: var(--fondo);
+}
+
+input[type='checkbox'] {
+  width: 1.1rem;
+  min-height: 1.1rem;
+}
+
 button {
-  padding: 0.5rem 1rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 1rem;
   font: inherit;
+  font-weight: 600;
+  color: var(--marca);
   cursor: pointer;
+  background: #fff;
+  border: 1px solid var(--marca);
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #e3edf7;
+}
+
+.sesion button:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+button[type='submit'] {
+  color: #fff;
+  background: var(--marca);
+}
+
+button[type='submit']:hover {
+  background: var(--marca-oscura);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .filtros {
@@ -74,28 +384,75 @@ button {
   flex-wrap: wrap;
   align-items: end;
   gap: 1rem;
-  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+.filtros label {
+  flex: 1 1 11rem;
+}
+
+.filtros button {
+  min-height: 2.75rem;
 }
 
 .panel {
-  max-width: 32rem;
-  margin: 1rem 0;
-  padding: 1rem;
+  padding: 1.25rem;
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+}
+
+article.panel,
+section.panel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Los campos cortos van en columnas; lo demás ocupa todo el ancho del formulario. */
+form.panel {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  border-top: 4px solid var(--marca);
+}
+
+form.panel > :not(label, button),
+form.panel > label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+form.panel > button {
+  align-self: end;
+  min-height: 2.75rem;
 }
 
 fieldset {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.25rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+}
+
+fieldset > button {
+  align-self: end;
+  min-height: 2.75rem;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
 }
 
 label.opcion {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
-  font-weight: normal;
+  font-weight: 400;
 }
 
 .acciones {
@@ -104,90 +461,296 @@ label.opcion {
   gap: 0.5rem;
 }
 
+.buscador {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.buscador > button {
+  min-height: 2.75rem;
+}
+
+.buscador > ul,
+.buscador > p {
+  grid-column: 1 / -1;
+}
+
+.buscador ul {
+  max-height: 20rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+}
+
+.buscador li {
+  padding: 0.5rem 0.75rem;
+}
+
+.buscador li:has(button) {
+  padding: 0;
+}
+
+.buscador li button {
+  width: 100%;
+  font-weight: 400;
+  color: var(--tinta);
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--linea);
+  border-radius: 0;
+}
+
+/* Tablas */
 table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
+  border: 1px solid var(--linea);
+}
+
+/* Una tabla sin filas no muestra su cabecera: la reemplaza el mensaje .vacio. */
+table:has(tbody:empty) {
+  display: none;
 }
 
 th,
 td {
-  padding: 0.5rem;
+  padding: 0.7rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #d9dee3;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--linea);
+}
+
+thead th {
+  font-size: 0.95rem;
+  color: var(--suave);
+  background: #f7f9fb;
+}
+
+tbody th {
+  font-weight: 400;
+}
+
+tbody tr:hover {
+  background: #f7f9fb;
+}
+
+td.acciones {
+  display: table-cell;
+}
+
+td.acciones > * {
+  margin: 0.15rem 0.5rem 0.15rem 0;
+}
+
+.vacio {
+  padding: 2.5rem 1.5rem;
+  color: var(--suave);
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #a9b7c4;
+  border-radius: 6px;
+}
+
+/* Si es lo último de la pantalla, ocupa el espacio que queda. */
+.contenido > .vacio:last-child {
+  display: grid;
+  flex: 1;
+  place-content: center;
 }
 
 .paginacion {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 1rem;
 }
 
+/* Mensajes */
 .error {
-  color: #b00020;
+  color: var(--rojo);
 }
 
 .aviso {
-  color: #7a4f01;
+  color: var(--ambar);
 }
 
-textarea {
-  width: 100%;
-  padding: 0.5rem;
-  font: inherit;
-  border: 1px solid #b8c2cc;
-  border-radius: 4px;
+p.error[role],
+p.aviso[role] {
+  padding: 0.75rem 1rem;
+  background: #fdecee;
+  border-left: 4px solid var(--rojo);
 }
 
-article.panel {
-  max-width: none;
+p.aviso[role] {
+  background: #fff6e0;
+  border-left-color: #c98a00;
 }
 
 .nota {
   padding-left: 0.75rem;
-  border-left: 3px solid #7a4f01;
+  border-left: 3px solid var(--ambar);
 }
 
-.buscador ul {
+/* Historia clínica y avisos */
+.contenido > section:not(.panel) {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contenido ul {
+  margin: 0;
+}
+
+.bandeja {
+  display: grid;
   padding: 0;
   list-style: none;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
 }
 
-.buscador li {
-  margin-bottom: 0.25rem;
+.bandeja:empty {
+  display: none;
 }
 
+.bandeja li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--linea);
+  border-left: 4px solid transparent;
+}
+
+.bandeja li button {
+  padding-left: 0;
+  font-weight: 400;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.bandeja li.sin-leer {
+  border-left-color: var(--marca);
+}
+
+.bandeja li.sin-leer button {
+  font-weight: 600;
+}
+
+/* Prioridad del triaje */
 .prioridad {
-  padding: 0.15rem 0.5rem;
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-weight: 600;
   color: #fff;
-  background: #2e7d32;
+  background: var(--prioridad-4);
   border-radius: 4px;
 }
 
 .prioridad-I {
-  background: #b00020;
+  background: var(--prioridad-1);
 }
 
 .prioridad-II {
-  background: #b45309;
+  background: var(--prioridad-2);
 }
 
 .prioridad-III {
-  background: #7a6000;
+  background: var(--prioridad-3);
 }
 
-.bandeja {
-  padding: 0;
-  list-style: none;
+.franja {
+  box-shadow: inset 5px 0 var(--prioridad-4);
 }
 
-.bandeja li {
-  margin: 0.5rem 0;
+.franja-I {
+  box-shadow: inset 5px 0 var(--prioridad-1);
 }
 
-.sin-leer {
-  padding-left: 0.75rem;
-  font-weight: bold;
-  border-left: 3px solid #0b5394;
+.franja-II {
+  box-shadow: inset 5px 0 var(--prioridad-2);
+}
+
+.franja-III {
+  box-shadow: inset 5px 0 var(--prioridad-3);
+}
+
+/* Pantallas angostas: el menú pasa arriba y las tablas se desplazan */
+@media (max-width: 56rem) {
+  .aplicacion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .barra {
+    position: static;
+    height: auto;
+  }
+
+  .marca {
+    padding: 0.75rem 1rem;
+  }
+
+  .barra nav,
+  .grupo {
+    display: flex;
+    margin: 0;
+  }
+
+  .barra nav {
+    overflow-x: auto;
+  }
+
+  .grupo span {
+    display: none;
+  }
+
+  .barra a {
+    padding: 0.6rem 1rem;
+    white-space: nowrap;
+    border-left: 0;
+  }
+
+  .sesion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+  }
+
+  .contenido {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .acceso {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .presentacion {
+    padding: 1.5rem 2rem;
+  }
+
+  .presentacion .nombre {
+    font-size: 2.5rem;
+  }
+
+  .acceso form {
+    align-content: start;
+    padding-top: 2rem;
+  }
 }

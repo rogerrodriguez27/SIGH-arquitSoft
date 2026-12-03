@@ -96,7 +96,7 @@ export function HistoriaClinica() {
 
       <section aria-label="Antecedentes">
         <h2>Antecedentes</h2>
-        {historia.antecedentes.length === 0 && <p>Sin antecedentes registrados.</p>}
+        {historia.antecedentes.length === 0 && <p className="vacio">Sin antecedentes registrados.</p>}
         <ul>
           {historia.antecedentes.map((a) => (
             <li key={a.id}>{a.descripcion} <small>({a.autor}, {fecha(a.registradoEn)})</small></li>
@@ -106,7 +106,7 @@ export function HistoriaClinica() {
 
       <section aria-label="Atenciones">
         <h2>Atenciones</h2>
-        {historia.atenciones.length === 0 && <p>Sin atenciones registradas.</p>}
+        {historia.atenciones.length === 0 && <p className="vacio">Sin atenciones registradas.</p>}
         {historia.atenciones.map((a) => (
           <TarjetaAtencion key={a.id} atencion={a}>
             <div className="acciones">

@@ -207,7 +207,7 @@ export function Usuarios() {
           ))}
         </tbody>
       </table>
-      {resultado && resultado.total === 0 && <p>No hay usuarios con esos filtros.</p>}
+      {resultado && resultado.total === 0 && <p className="vacio">No hay usuarios con esos filtros.</p>}
 
       {resultado && resultado.total > 0 && (
         <nav aria-label="Paginación" className="paginacion">

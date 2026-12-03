@@ -9,11 +9,12 @@ public interface IRepositorioCatalogos
     /// <summary>Busca por el código ya normalizado.</summary>
     Task<ElementoCatalogo?> ObtenerAsync(TipoCatalogo tipo, string codigo, CancellationToken ct = default);
 
-    /// <summary>Elementos cuyo código o descripción contienen el texto, ordenados por código.</summary>
+    /// <summary>Elementos cuyo código o descripción contienen todas las palabras, ordenados por código.</summary>
     Task<Pagina<ElementoCatalogo>> BuscarAsync(TipoCatalogo tipo, string? busqueda, bool incluirInactivos,
         int pagina, int tamano, CancellationToken ct = default);
 
-    Task<bool> EstaVacioAsync(CancellationToken ct = default);
+    /// <summary>Tipo y código de todos los elementos, activos o no.</summary>
+    Task<IReadOnlySet<(TipoCatalogo Tipo, string Codigo)>> ListarClavesAsync(CancellationToken ct = default);
 
     Task AgregarAsync(IReadOnlyCollection<ElementoCatalogo> elementos, CancellationToken ct = default);
 

@@ -41,7 +41,7 @@ export function ColaAtencion() {
         <thead><tr><th>Prioridad</th><th>Llegada</th><th>Historia</th><th>Paciente</th><th>Tipo</th><th>Acciones</th></tr></thead>
         <tbody>
           {lista.map((i) => (
-            <tr key={i.id}>
+            <tr key={i.id} className={`franja franja-${i.prioridad}`}>
               <td><span className={`prioridad prioridad-${i.prioridad}`}>{i.prioridad && PRIORIDADES[i.prioridad]}</span></td>
               <td>{new Date(i.registradoEn).toLocaleTimeString('es-PE', { timeStyle: 'short' })}</td>
               <td>{i.numeroHistoria}</td>
@@ -52,7 +52,7 @@ export function ColaAtencion() {
           ))}
         </tbody>
       </table>
-      {lista.length === 0 && <p>No hay pacientes en la cola.</p>}
+      {lista.length === 0 && <p className="vacio">No hay pacientes en la cola.</p>}
     </main>
   );
 }

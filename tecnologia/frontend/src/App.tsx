@@ -21,10 +21,10 @@ import { Usuarios } from './pages/Usuarios';
 
 function Plantilla() {
   return (
-    <>
+    <div className="aplicacion">
       <MenuPrincipal />
       <Outlet />
-    </>
+    </div>
   );
 }
 

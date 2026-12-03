@@ -149,7 +149,7 @@ export function Catalogos() {
           ))}
         </tbody>
       </table>
-      {resultado?.total === 0 && <p>No hay elementos con esa búsqueda.</p>}
+      {resultado?.total === 0 && <p className="vacio">No hay elementos con esa búsqueda.</p>}
       <nav aria-label="Paginación" className="paginacion">
         <button type="button" disabled={consulta.pagina <= 1} onClick={() => setConsulta((c) => ({ ...c, pagina: c.pagina - 1 }))}>
           Anterior

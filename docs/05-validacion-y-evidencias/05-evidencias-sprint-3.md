@@ -71,5 +71,5 @@ todavía no se ha hecho (constitución, IX).
 | Conjunto | Pruebas | Cobertura de líneas |
 |---|---|---|
 | Backend (.NET, con PostgreSQL y Redis reales) | 494 | 96,5 % (ramas: 81,5 %) |
-| Frontend (Vitest y Testing Library) | 51 | 88,0 % |
+| Frontend (Vitest y Testing Library) | 53 | 88,0 % |
 | Analítica (pytest, con PostgreSQL real) | 22 | — |

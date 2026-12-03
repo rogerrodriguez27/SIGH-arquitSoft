@@ -81,7 +81,7 @@ export function Triaje() {
           ))}
         </tbody>
       </table>
-      {lista.length === 0 && <p>No hay ingresos pendientes de triaje.</p>}
+      {lista.length === 0 && <p className="vacio">No hay ingresos pendientes de triaje.</p>}
     </main>
   );
 }
