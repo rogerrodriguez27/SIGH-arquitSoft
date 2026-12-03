@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Base de EF Core de los módulos. El dominio nunca la referencia (principio I; spec 003, D1) -->
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Compartido\Sigh.Compartido.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+</Project>

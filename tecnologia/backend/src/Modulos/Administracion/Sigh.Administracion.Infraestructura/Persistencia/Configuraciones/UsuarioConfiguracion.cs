@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Sigh.Compartido.Persistencia.EfCore;
 using Sigh.Administracion.Dominio.Roles;
 using Sigh.Administracion.Dominio.Usuarios;
 
@@ -8,8 +9,6 @@ namespace Sigh.Administracion.Infraestructura.Persistencia.Configuraciones;
 /// <summary>Tablas usuarios y usuario_roles (data-model.md §2).</summary>
 internal sealed class UsuarioConfiguracion : IEntityTypeConfiguration<Usuario>
 {
-    public const string PropiedadVersion = "Version";
-
     public void Configure(EntityTypeBuilder<Usuario> builder)
     {
         builder.ToTable("usuarios", t => t.HasCheckConstraint(
@@ -25,7 +24,7 @@ internal sealed class UsuarioConfiguracion : IEntityTypeConfiguration<Usuario>
         builder.Property(u => u.CreadoEn).IsRequired();
 
         // Token de concurrencia optimista: lo incrementa AdministracionDbContext en cada actualización.
-        builder.Property<int>(PropiedadVersion).IsConcurrencyToken().HasDefaultValue(0);
+        builder.Property<int>(ContextoModulo.PropiedadVersion).IsConcurrencyToken().HasDefaultValue(0);
 
         builder.Ignore(u => u.Roles);
         builder.HasMany(u => u.RolesAsignados)

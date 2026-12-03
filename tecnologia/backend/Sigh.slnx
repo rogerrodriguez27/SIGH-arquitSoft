@@ -3,6 +3,7 @@
     <Project Path="src/Sigh.Api/Sigh.Api.csproj" />
   </Folder>
   <Folder Name="/src/Compartido/">
+    <Project Path="src/Compartido/Sigh.Compartido.Persistencia/Sigh.Compartido.Persistencia.csproj" />
     <Project Path="src/Compartido/Sigh.Compartido/Sigh.Compartido.csproj" />
   </Folder>
   <Folder Name="/src/Modulos/" />
@@ -12,10 +13,19 @@
     <Project Path="src/Modulos/Administracion/Sigh.Administracion.Dominio/Sigh.Administracion.Dominio.csproj" />
     <Project Path="src/Modulos/Administracion/Sigh.Administracion.Infraestructura/Sigh.Administracion.Infraestructura.csproj" />
   </Folder>
+  <Folder Name="/src/Modulos/Hce/">
+    <Project Path="src/Modulos/Hce/Sigh.Hce.Api/Sigh.Hce.Api.csproj" />
+    <Project Path="src/Modulos/Hce/Sigh.Hce.Aplicacion/Sigh.Hce.Aplicacion.csproj" />
+    <Project Path="src/Modulos/Hce/Sigh.Hce.Dominio/Sigh.Hce.Dominio.csproj" />
+    <Project Path="src/Modulos/Hce/Sigh.Hce.Infraestructura/Sigh.Hce.Infraestructura.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Sigh.Administracion.Aplicacion.Tests/Sigh.Administracion.Aplicacion.Tests.csproj" />
     <Project Path="tests/Sigh.Administracion.Dominio.Tests/Sigh.Administracion.Dominio.Tests.csproj" />
     <Project Path="tests/Sigh.Administracion.Integracion.Tests/Sigh.Administracion.Integracion.Tests.csproj" />
     <Project Path="tests/Sigh.Api.Tests/Sigh.Api.Tests.csproj" />
+    <Project Path="tests/Sigh.Hce.Aplicacion.Tests/Sigh.Hce.Aplicacion.Tests.csproj" />
+    <Project Path="tests/Sigh.Hce.Dominio.Tests/Sigh.Hce.Dominio.Tests.csproj" />
+    <Project Path="tests/Sigh.Hce.Integracion.Tests/Sigh.Hce.Integracion.Tests.csproj" />
   </Folder>
 </Solution>

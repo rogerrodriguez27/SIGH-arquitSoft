@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Sigh.Compartido.Persistencia.EfCore;
 using Sigh.Administracion.Dominio.Catalogos;
 
 namespace Sigh.Administracion.Infraestructura.Persistencia.Configuraciones;
@@ -20,6 +21,6 @@ internal sealed class ElementoCatalogoConfiguracion : IEntityTypeConfiguration<E
         builder.Property(e => e.Unidad).HasMaxLength(30);
         builder.Property(e => e.ValoresReferencia).HasMaxLength(200);
         builder.Property(e => e.TextoBusqueda).HasMaxLength(230).IsRequired();
-        builder.Property<int>(UsuarioConfiguracion.PropiedadVersion).IsConcurrencyToken().HasDefaultValue(0);
+        builder.Property<int>(ContextoModulo.PropiedadVersion).IsConcurrencyToken().HasDefaultValue(0);
     }
 }
