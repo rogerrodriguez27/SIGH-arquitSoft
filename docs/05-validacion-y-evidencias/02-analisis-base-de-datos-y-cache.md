@@ -83,7 +83,8 @@ cosas:
 - limitar el pool de cada instancia, por ejemplo con `Maximum Pool Size=40` en `ConnectionStrings__SighOltp`;
 - o subir `max_connections`.
 
-Lo que se elija se documentará con el balanceador de carga.
+En el Sprint 3 se hicieron las dos: `max_connections` es 150 y, con dos instancias, cada una abre hasta 60
+(`tecnologia/operacion/simulacros/escalabilidad.yml`).
 
 ## 7. Crecimiento de `eventos_seguridad`
 

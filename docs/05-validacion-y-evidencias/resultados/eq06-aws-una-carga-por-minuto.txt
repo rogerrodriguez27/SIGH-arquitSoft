@@ -1,0 +1,25 @@
+PAUSA_ETL=60 RONDAS=2 bash aislamiento.sh (extracto: total y consulta de la historia)
+== sin ETL: 0 de 9661 errores
+  total      avg=22.53ms  med=8.49ms   max=599.1ms  p(90)=32.66ms  p(95)=72.08ms
+  historia   avg=41.54ms  med=16.28ms  max=599.1ms  p(90)=63.64ms  p(95)=211.32ms
+== con ETL (3 cargas): 0 de 9405 errores
+  total      avg=38.87ms  med=10.4ms   max=1.18s    p(90)=77.22ms  p(95)=156.53ms
+  historia   avg=70.02ms  med=19.42ms  max=1.18s    p(90)=150.99ms p(95)=339.33ms
+== con ETL (3 cargas): 0 de 9397 errores
+  total      avg=53.27ms  med=11.18ms  max=1.04s    p(90)=77.95ms  p(95)=344.15ms
+  historia   avg=94.48ms  med=21.14ms  max=870.68ms p(90)=278.07ms p(95)=706.27ms
+== sin ETL: 0 de 9349 errores
+  total      avg=52.01ms  med=12.63ms  max=1.28s    p(90)=123.98ms p(95)=245.09ms
+  historia   avg=94.83ms  med=25.21ms  max=1.28s    p(90)=238.07ms p(95)=466.03ms
+== sin ETL: 0 de 9343 errores
+  total      avg=54.99ms  med=13.74ms  max=1.07s    p(90)=138.02ms p(95)=240.16ms
+  historia   avg=103.44ms med=31.58ms  max=1.07s    p(90)=244.2ms  p(95)=463.43ms
+== con ETL (3 cargas): 0 de 9381 errores
+  total      avg=50.38ms  med=13.58ms  max=1.96s    p(90)=92.07ms  p(95)=159.65ms
+  historia   avg=86.26ms  med=35.76ms  max=1.43s    p(90)=148.91ms p(95)=360.72ms
+== con ETL (3 cargas): 0 de 9259 errores
+  total      avg=59.98ms  med=16.58ms  max=1.06s    p(90)=154.42ms p(95)=267.12ms
+  historia   avg=117.93ms med=45.83ms  max=1.06s    p(90)=283.53ms p(95)=477.07ms
+== sin ETL: 0 de 9053 errores
+  total      avg=96.9ms   med=18.38ms  max=2.49s    p(90)=262.77ms p(95)=534.64ms
+  historia   avg=187.67ms med=47.18ms  max=2.49s    p(90)=547.68ms p(95)=687.75ms

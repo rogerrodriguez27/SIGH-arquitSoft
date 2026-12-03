@@ -1,0 +1,23 @@
+# EQ-02: Caddy, el proxy de la arquitectura, reparte las peticiones entre las instancias de la API. Solo para medir.
+services:
+  api:
+    ports: !override []
+    cpus: ${CPUS_API:-0}
+    environment:
+      # Dos instancias con 60 conexiones cada una caben en las 150 de PostgreSQL.
+      ConnectionStrings__SighOltp: ${ConnectionStrings__SighOltp};Maximum Pool Size=60
+  proxy:
+    image: caddy:2.11.9-alpine
+    ports: ["18080:80"]
+    configs: [{ source: reparto, target: /etc/caddy/Caddyfile }]
+configs:
+  reparto:
+    content: |
+      :80 {
+        reverse_proxy {
+          dynamic a api 8080 {
+            refresh 1s
+          }
+          lb_policy round_robin
+        }
+      }

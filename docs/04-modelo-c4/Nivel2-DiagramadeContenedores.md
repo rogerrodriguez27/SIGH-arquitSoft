@@ -24,6 +24,8 @@ Abrir la caja «SIGH» del nivel 1 y mostrar los **contenedores** que la forman:
 ![Diagrama de contenedores del SIGH](../../img/nivel2-contenedores.png)
 
 > Archivo editable: `img/fuentes-svg/nivel2-contenedores.drawio`
+>
+> **Cambio del Sprint 3 (v1.2):** la imagen incluye el proxy, las copias de seguridad en AWS S3 y el aviso de la alerta a la API.
 
 ---
 

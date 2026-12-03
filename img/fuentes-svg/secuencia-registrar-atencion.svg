@@ -7,7 +7,7 @@
 <text x="110" y="130" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">:Cliente web</text>
 <line x1="110" y1="156" x2="110" y2="1420" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="7,6"/>
 <rect x="232" y="92" width="200" height="64" rx="6" fill="#ebf1fb" stroke="#2f5aa8" stroke-width="2"/>
-<text x="332" y="130" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">:AtencionesController</text>
+<text x="332" y="130" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">:HistoriasController</text>
 <line x1="332" y1="156" x2="332" y2="1420" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="7,6"/>
 <rect x="454" y="92" width="200" height="64" rx="6" fill="#e9f4ec" stroke="#2e7d4a" stroke-width="2"/>
 <text x="554" y="120" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">:RegistrarAtencion</text>
@@ -64,7 +64,7 @@
 <rect x="560" y="380" width="1360" height="135" rx="0" fill="none" stroke="#3d4656" stroke-width="1.6"/>
 <path d="M560,380 L650,380 L650,396 L640,406 L560,406 z" fill="#eef1f6" stroke="#3d4656" stroke-width="1.6"/>
 <text x="600" y="398" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">loop</text>
-<text x="670" y="400" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1d2533">[por cada código CIE-10]</text>
+<text x="1040" y="400" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1d2533">[por cada código CIE-10]</text>
 <polyline points="562,420 990,420" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
 <text x="776.0" y="412" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">4. BuscarAsync(codigo)</text>
 <polyline points="1006,445 1878,445" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
@@ -72,19 +72,19 @@
 <polyline points="1878,475 1006,475" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
 <text x="1442.0" y="467" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">valor (si no está: consulta PostgreSQL y lo guarda)</text>
 <polyline points="990,500 562,500" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
-<text x="776.0" y="492" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">true / false</text>
+<text x="776.0" y="492" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">Diagnostico o null</text>
 <rect x="40" y="532" width="2140" height="858" rx="0" fill="none" stroke="#3d4656" stroke-width="1.6"/>
 <path d="M40,532 L120,532 L120,550 L108,562 L40,562 z" fill="#eef1f6" stroke="#3d4656" stroke-width="1.6"/>
 <text x="80" y="553" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">alt</text>
 <text x="140" y="580" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1d2533">[la historia existe y todos los códigos son válidos]</text>
 <polyline points="562,610 1212,610" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
-<text x="887.0" y="602" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">5. RegistrarAtencion(medicoId, evolucion, diagnosticos, tratamiento)</text>
+<text x="887.0" y="602" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">5. RegistrarAtencion(medico, evolucion, diagnosticos, tratamiento)</text>
 <polyline points="1212,650 562,650" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
-<text x="887.0" y="642" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">atencion [BORRADOR]</text>
+<text x="887.0" y="642" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">atencion [Borrador]</text>
 <polyline points="562,690 1434,690" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
 <text x="998.0" y="682" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">6. Firmar(medicoId)  (RN-02, RN-04)</text>
 <polyline points="1434,730 562,730" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
-<text x="998.0" y="722" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">atencion [FIRMADA]</text>
+<text x="998.0" y="722" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">atencion [Firmada]</text>
 <polyline points="562,770 768,770" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
 <text x="665.0" y="762" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">7. GuardarAtencionAsync(atencion)</text>
 <polyline points="784,800 2100,800" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
@@ -94,7 +94,7 @@
 <polyline points="768,850 562,850" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
 <text x="665.0" y="842" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533"></text>
 <polyline points="562,890 1656,890" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
-<text x="1109.0" y="882" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">9. RegistrarAccesoAsync(medicoId, "REGISTRAR_ATENCION", historiaId)  (RN-06)</text>
+<text x="1109.0" y="882" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">9. RegistrarAccesoAsync(medicoId, rol, "REGISTRAR_ATENCION", historiaId)  (RN-06)</text>
 <polyline points="1672,920 2100,920" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
 <text x="1886.0" y="912" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">10. INSERT bitácora [SQL]</text>
 <polyline points="2100,945 1672,945" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>

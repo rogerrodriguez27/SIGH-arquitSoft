@@ -12,12 +12,12 @@
 <rect x="1505" y="88" width="475" height="1332" rx="0" fill="#f8f5fc" stroke="#b9c0cc" stroke-width="1.3" stroke-dasharray="6,4"/>
 <text x="1742.5" y="114" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#6b3fa6">INFRAESTRUCTURA</text>
 <rect x="35" y="150" width="340" height="119" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
-<text x="205.0" y="174" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">AtencionesController</text>
+<text x="205.0" y="174" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">HistoriasController</text>
 <line x1="35" y1="186" x2="375" y2="186" stroke="#3d4656" stroke-width="1.4"/>
-<text x="47" y="207" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _registrarAtencion: RegistrarAtencionCasoUso</text>
+<text x="47" y="207" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">(recibe el caso de uso por [FromServices])</text>
 <line x1="35" y1="217" x2="375" y2="217" stroke="#3d4656" stroke-width="1.4"/>
-<text x="47" y="238" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Registrar(pacienteId, solicitud)</text>
-<text x="47" y="259" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">  : Task&lt;IActionResult&gt;</text>
+<text x="47" y="238" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAtencion(pacienteId, solicitud)</text>
+<text x="47" y="259" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">  : Task&lt;ActionResult&lt;RegistroCreado&gt;&gt;</text>
 <rect x="35" y="440" width="340" height="137" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="205.0" y="460" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«DTO»</text>
 <text x="205.0" y="480" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">RegistrarAtencionSolicitud</text>
@@ -39,7 +39,7 @@
 <text x="550.0" y="480" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">RegistrarAtencionComando</text>
 <line x1="420" y1="490" x2="680" y2="490" stroke="#3d4656" stroke-width="1.4"/>
 <text x="432" y="511" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ PacienteId: Guid</text>
-<text x="432" y="532" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ MedicoId: Guid</text>
+<text x="432" y="532" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Medico: Profesional</text>
 <text x="432" y="553" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Evolucion: string</text>
 <text x="432" y="574" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ CodigosCie10: List&lt;string&gt;</text>
 <text x="432" y="595" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Tratamiento: string</text>
@@ -52,7 +52,7 @@
 <text x="842" y="242" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- PacienteId: Guid</text>
 <text x="842" y="263" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- atenciones: List&lt;Atencion&gt;</text>
 <line x1="830" y1="273" x2="1160" y2="273" stroke="#3d4656" stroke-width="1.4"/>
-<text x="842" y="294" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAtencion(medicoId, evolucion,</text>
+<text x="842" y="294" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAtencion(medico, evolucion,</text>
 <text x="842" y="315" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">    diagnosticos, tratamiento): Atencion</text>
 <rect x="830" y="400" width="330" height="259" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="995.0" y="420" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«entidad»</text>
@@ -63,10 +63,10 @@
 <text x="842" y="513" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- Evolucion: string</text>
 <text x="842" y="534" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- Diagnosticos: List&lt;Diagnostico&gt;</text>
 <text x="842" y="555" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- Estado: EstadoAtencion</text>
-<text x="842" y="576" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- FechaFirma: DateTime?</text>
+<text x="842" y="576" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- FechaFirma: DateTimeOffset?</text>
 <line x1="830" y1="586" x2="1160" y2="586" stroke="#3d4656" stroke-width="1.4"/>
 <text x="842" y="607" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Firmar(medicoId): void</text>
-<text x="842" y="628" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ AgregarNotaCorreccion(autorId, texto)</text>
+<text x="842" y="628" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ AgregarNotaCorreccion(autor, texto)</text>
 <text x="842" y="649" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">    : NotaCorreccion</text>
 <rect x="830" y="760" width="330" height="116" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="995.0" y="780" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«objeto de valor»</text>
@@ -79,15 +79,15 @@
 <text x="1335.0" y="420" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«enumeración»</text>
 <text x="1335.0" y="440" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">EstadoAtencion</text>
 <line x1="1200" y1="450" x2="1470" y2="450" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1212" y="471" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">BORRADOR</text>
-<text x="1212" y="492" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">FIRMADA</text>
+<text x="1212" y="471" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">Borrador</text>
+<text x="1212" y="492" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">Firmada</text>
 <rect x="1200" y="590" width="270" height="137" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="1335.0" y="610" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«entidad»</text>
 <text x="1335.0" y="630" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">NotaCorreccion</text>
 <line x1="1200" y1="640" x2="1470" y2="640" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1212" y="661" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ AutorId: Guid</text>
 <text x="1212" y="682" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Texto: string</text>
-<text x="1212" y="703" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ Fecha: DateTime</text>
+<text x="1212" y="703" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistradaEn: DateTimeOffset</text>
 <line x1="1200" y1="713" x2="1470" y2="713" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1335" y="175" font-size="12" font-weight="normal" font-style="italic" text-anchor="middle" fill="#7a4d00">RN-01: la atención pertenece a la historia</text>
 <text x="1335" y="195" font-size="12" font-weight="normal" font-style="italic" text-anchor="middle" fill="#7a4d00">RN-02: para firmar, al menos un CIE-10 válido</text>
@@ -111,7 +111,7 @@
 <text x="1150.0" y="1265" font-size="15" font-weight="bold" font-style="italic" text-anchor="middle" fill="#1d2533">IBitacoraAuditoria</text>
 <line x1="830" y1="1275" x2="1470" y2="1275" stroke="#3d4656" stroke-width="1.4"/>
 <line x1="830" y1="1289" x2="1470" y2="1289" stroke="#3d4656" stroke-width="1.4"/>
-<text x="842" y="1310" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAccesoAsync(usuarioId, accion, historiaId): Task</text>
+<text x="842" y="1310" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAccesoAsync(usuarioId, rol, accion, historiaId): Task</text>
 <rect x="1520" y="920" width="445" height="119" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="1742.5" y="944" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">RepositorioHistoriasEfCore</text>
 <line x1="1520" y1="956" x2="1965" y2="956" stroke="#3d4656" stroke-width="1.4"/>
@@ -139,7 +139,7 @@
 <text x="1532" y="1307" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- servicio público</text>
 <line x1="1520" y1="1317" x2="1730" y2="1317" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1532" y="1338" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAccesoAsync()</text>
-<polyline points="375,195 418,195" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#open)"/>
+<polyline points="375,195 418,195" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,4" marker-end="url(#open)"/>
 <polyline points="200,269 200,438" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open)"/>
 <text x="228" y="360" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«usa»</text>
 <polyline points="375,240 395,240 395,520 418,520" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#open)"/>
