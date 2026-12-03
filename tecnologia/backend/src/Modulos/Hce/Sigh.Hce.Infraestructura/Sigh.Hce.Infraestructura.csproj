@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Hce.Integracion.Tests" />
+    <InternalsVisibleTo Include="Sigh.Hce.Aplicacion.Tests" />
   </ItemGroup>
 </Project>

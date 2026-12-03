@@ -10,6 +10,12 @@ export const ACCIONES = [
   { codigo: 'DISPENSAR_RECETA', nombre: 'Dispensar receta' },
   { codigo: 'REGISTRAR_INGRESO', nombre: 'Registrar ingreso' },
   { codigo: 'REGISTRAR_TRIAJE', nombre: 'Registrar triaje' },
+  { codigo: 'ABRIR_HISTORIA', nombre: 'Abrir historia' },
+  { codigo: 'REGISTRAR_ANTECEDENTE', nombre: 'Registrar antecedente' },
+  { codigo: 'EMITIR_RECETA', nombre: 'Emitir receta' },
+  { codigo: 'SOLICITAR_EXAMENES', nombre: 'Solicitar exámenes' },
+  { codigo: 'CONSULTAR_RECETA', nombre: 'Consultar receta' },
+  { codigo: 'CONSULTAR_ORDEN', nombre: 'Consultar orden' },
 ] as const;
 
 export function nombreAccion(codigo: string): string {

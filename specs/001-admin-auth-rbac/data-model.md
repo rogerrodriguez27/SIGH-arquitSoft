@@ -89,7 +89,7 @@
 | `NombreUsuario` | texto | Copia del nombre al momento del acceso, para leer la bitácora sin hacer *joins* |
 | `Rol` | `CodigoRol` | Rol que otorgó el permiso usado. Si se denegó, el primer rol del usuario |
 | `FechaHora` | DateTimeOffset | Hora del servidor (`IReloj`); nunca la envía el cliente |
-| `Accion` | texto (código) | Lista cerrada: `CONSULTAR_HISTORIA`, `REGISTRAR_ATENCION`, `AGREGAR_NOTA_CORRECCION`, `REGISTRAR_RESULTADO`, `DISPENSAR_RECETA`, `REGISTRAR_INGRESO`, `REGISTRAR_TRIAJE`. Ampliable por versión |
+| `Accion` | texto (código) | Lista cerrada: `CONSULTAR_HISTORIA`, `REGISTRAR_ATENCION`, `AGREGAR_NOTA_CORRECCION`, `REGISTRAR_RESULTADO`, `DISPENSAR_RECETA`, `REGISTRAR_INGRESO`, `REGISTRAR_TRIAJE` y, desde la spec 003, `ABRIR_HISTORIA`, `REGISTRAR_ANTECEDENTE`, `EMITIR_RECETA`, `SOLICITAR_EXAMENES`, `CONSULTAR_RECETA`, `CONSULTAR_ORDEN`. Ampliable por versión |
 | `HistoriaId` | Guid | Historia clínica afectada |
 | `ModuloOrigen` | texto | `Hce`, `Admision`, `Farmacia`, `Laboratorio` |
 | `Resultado` | `Permitido` \| `Denegado` | |

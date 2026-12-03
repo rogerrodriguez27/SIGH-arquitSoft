@@ -23,7 +23,8 @@ src/
 │   ├── Program.cs                             Raíz de composición
 │   └── appsettings.json                       Configuración (cadenas de conexión, JWT)
 ├── Compartido/
-│   └── Sigh.Compartido/                       Errores de negocio, utilidades comunes
+│   ├── Sigh.Compartido/                       Errores de negocio, utilidades comunes
+│   └── Sigh.Compartido.Persistencia/          Base de los contextos de EF Core de cada módulo
 └── Modulos/
     └── Hce/
         ├── Sigh.Hce.Dominio/
@@ -31,15 +32,24 @@ src/
         │   │   ├── HistoriaClinica.cs         Raíz: agrupa las atenciones del paciente
         │   │   ├── Atencion.cs                Entidad Atencion y sus reglas
         │   │   ├── NotaCorreccion.cs          Corrección vinculada a una atención firmada
-        │   │   └── Diagnostico.cs             Objeto de valor: código CIE-10 y descripción
+        │   │   ├── Diagnostico.cs             Objeto de valor: código CIE-10 y descripción
+        │   │   ├── Antecedente.cs             Antecedente del paciente, no modificable
+        │   │   ├── Receta.cs                  Receta y sus ítems; se dispensa una sola vez
+        │   │   └── OrdenExamen.cs             Orden, exámenes y resultados vinculados
         │   └── Contratos/
         │       ├── IRepositorioHistorias.cs   Interfaz (puerto) de persistencia
+        │       ├── IRepositorioIndicaciones.cs  Interfaz (puerto) de recetas y órdenes
         │       ├── IBitacoraAuditoria.cs      Interfaz (puerto) de auditoría
-        │       └── ICatalogoCie10.cs          Interfaz (puerto) de validación CIE-10
+        │       ├── ICatalogoCie10.cs          Interfaz (puerto) de validación CIE-10
+        │       ├── ICatalogoMedicamentos.cs   Interfaz (puerto) de validación de medicamentos
+        │       └── ICatalogoExamenes.cs       Interfaz (puerto) de validación de exámenes
         ├── Sigh.Hce.Aplicacion/
         │   ├── RegistrarAtencion/
         │   │   ├── RegistrarAtencionCasoUso.cs    Caso de uso RegistrarAtencion
         │   │   └── RegistrarAtencionComando.cs    Datos de entrada del caso de uso
+        │   ├── Atenciones/                    Antecedentes y notas de corrección
+        │   ├── Indicaciones/                  Emitir recetas y solicitar exámenes
+        │   ├── Auditoria/                     Registro de los accesos rechazados (EQ-04)
         │   ├── ConsultarHistoria/
         │   │   └── ConsultarHistoriaCasoUso.cs    Caso de uso ConsultarHistoria
         │   └── Fachada/
@@ -53,15 +63,15 @@ src/
         │   ├── Auditoria/
         │   │   └── BitacoraAuditoriaAdministracion.cs  Adaptador al servicio de bitácora de Administración
         │   ├── Catalogos/
-        │   │   ├── CatalogoCie10Administracion.cs     Adaptador al servicio de catálogos de Administración
-        │   │   └── CatalogoCie10EnCache.cs    Decorador con Redis
+        │   │   ├── CatalogosAdministracion.cs  Adaptadores al servicio de catálogos (CatalogoCie10Administracion y los de medicamentos y exámenes)
+        │   │   └── CatalogosEnCache.cs        Decoradores con Redis (CatalogoCie10EnCache y los de medicamentos y exámenes)
         │   └── DependencyInjection.cs         Registro de los adaptadores del módulo
         └── Sigh.Hce.Api/
             ├── Controladores/
             │   ├── AtencionesController.cs    Traduce HTTP ⇄ caso de uso
             │   └── HistoriasController.cs     Consulta de historias clínicas
             └── Solicitudes/
-                └── RegistrarAtencionSolicitud.cs  Cuerpo de la petición HTTP
+                └── SolicitudesHce.cs          Cuerpos de las peticiones HTTP
 ```
 
 | Archivo | Capa | Responsabilidad | Referencia a |
@@ -80,12 +90,14 @@ src/
 | `RepositorioHistoriasEfCore.cs` | Infraestructura | Guardar y leer historias y atenciones en PostgreSQL | Dominio + EF Core |
 | `RepositorioHistoriasEnMemoria.cs` | Infraestructura | Implementación en memoria para pruebas unitarias | Dominio |
 | `BitacoraAuditoriaAdministracion.cs` | Infraestructura | Implementar `IBitacoraAuditoria` delegando en el servicio público de bitácora del módulo Administración, que registra usuario, fecha, hora y acción de cada acceso | Dominio + servicio público de Administración |
-| `CatalogoCie10Administracion.cs` | Infraestructura | Implementar `ICatalogoCie10` delegando en `IServicioCatalogos`, el servicio público del módulo Administración, dueño de los catálogos | Dominio + servicio público de Administración |
-| `CatalogoCie10EnCache.cs` | Infraestructura | Consultar primero en Redis y luego en el servicio de catálogos (Decorator) | Dominio + StackExchange.Redis |
+| `CatalogosAdministracion.cs` | Infraestructura | Implementar `ICatalogoCie10` delegando en `IServicioCatalogos`, el servicio público del módulo Administración, dueño de los catálogos | Dominio + servicio público de Administración |
+| `CatalogosEnCache.cs` | Infraestructura | Consultar primero en Redis y luego en el servicio de catálogos (Decorator) | Dominio + `ICacheCompartida` |
 | `DependencyInjection.cs` | Infraestructura | Registrar qué adaptador implementa cada contrato (`AgregarModuloHce()`) | Todas las capas del módulo |
 | `AtencionesController.cs` | Presentación | Leer la petición HTTP, invocar el caso de uso y responder | Aplicación |
-| `RegistrarAtencionSolicitud.cs` | Presentación | Estructura del cuerpo JSON de la petición | Nada |
+| `SolicitudesHce.cs` | Presentación | Estructura del cuerpo JSON de las peticiones | Nada |
 | `Program.cs` | Composición | Configurar el host, JWT, autorización y registrar todos los módulos | Todos los proyectos |
+
+> **Base común de persistencia.** `Sigh.Compartido.Persistencia` contiene `ContextoModulo`, del que hereda el contexto de EF Core de cada módulo: aplica el esquema propio, los nombres `snake_case`, la concurrencia optimista y la unión a la transacción compartida de la petición. Es un proyecto aparte de `Sigh.Compartido` para que EF Core no llegue al dominio (principio I). Solo lo referencian las capas de infraestructura.
 
 > **Dueño de la bitácora.** La bitácora de accesos a la HCE pertenece al módulo **Administración**, que es el dueño de sus tablas (RF24, C4 nivel 3). La HCE mantiene su puerto `IBitacoraAuditoria` en su dominio, para que sus casos de uso no dependan de otro módulo, pero su implementación (`BitacoraAuditoriaAdministracion`) solo delega en el servicio público de bitácora de Administración (FR-018 de `specs/001-admin-auth-rbac/spec.md`). La HCE nunca lee ni escribe las tablas de la bitácora (constitución, principio II). Los demás módulos que acceden a historias clínicas siguen el mismo esquema.
 

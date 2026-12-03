@@ -18,9 +18,13 @@ Módulo `Hce` con la estructura de `docs/03` (`Sigh.Hce.Dominio`, `.Aplicacion`,
   `ordenes` solo permiten pasar una vez de pendiente a su estado final, sin cambiar nada más.
 - **D3. Puertos de la HCE:** `ICatalogoCie10`, `ICatalogoMedicamentos`, `ICatalogoExamenes` e
   `IBitacoraAuditoria`, con adaptadores que delegan en Administración y decoradores de caché.
-- **D4. Accesos denegados:** un filtro de los controladores de la HCE registra en la bitácora los
-  rechazos por permiso (EQ-04); el evento `ACCESO_DENEGADO` general se mantiene.
+- **D4. Accesos denegados:** cada endpoint de la HCE declara su acción con `AccesoHistoriaAttribute`, y
+  el manejador de autorización de la API registra el rechazo en la bitácora (EQ-04). Un filtro MVC no
+  serviría: la autorización responde 403 antes. El evento `ACCESO_DENEGADO` general se mantiene.
 - **D5. Número de historia** con una secuencia de PostgreSQL.
+- **D6. Acciones de la bitácora:** la lista cerrada de la spec 001 se amplía con las de recetas, órdenes,
+  antecedentes y apertura de historia. Las listas de pendientes de Farmacia y Laboratorio no llevan
+  contenido clínico; abrir una receta u orden sí queda en la bitácora.
 
 ## Contrato REST
 

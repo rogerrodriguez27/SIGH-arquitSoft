@@ -4,6 +4,7 @@ import { MenuPrincipal } from './components/MenuPrincipal';
 import { Bitacora } from './pages/Bitacora';
 import { CambiarContrasena } from './pages/CambiarContrasena';
 import { Catalogos } from './pages/Catalogos';
+import { HistoriaClinica } from './pages/HistoriaClinica';
 import { IniciarSesion } from './pages/IniciarSesion';
 import { Inicio } from './pages/Inicio';
 import { MatrizPermisos } from './pages/MatrizPermisos';
@@ -53,6 +54,14 @@ export function App() {
           element={
             <RutaProtegida permiso="catalogos.gestionar">
               <Catalogos />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/pacientes/:pacienteId/historia"
+          element={
+            <RutaProtegida permiso="hce.consultar">
+              <HistoriaClinica />
             </RutaProtegida>
           }
         />

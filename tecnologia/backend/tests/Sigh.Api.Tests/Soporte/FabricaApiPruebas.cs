@@ -11,7 +11,10 @@ using Sigh.Administracion.Dominio.Contratos;
 using Sigh.Administracion.Dominio.Roles;
 using Sigh.Administracion.Dominio.Usuarios;
 using Sigh.Administracion.Infraestructura.Persistencia;
+using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
+using Sigh.Hce.Dominio.Contratos;
+using Sigh.Hce.Infraestructura.Persistencia;
 
 namespace Sigh.Api.Tests.Soporte;
 
@@ -29,6 +32,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioEventosSeguridadEnMemoria Eventos { get; } = new();
     public RepositorioBitacoraEnMemoria Bitacora { get; } = new();
     public RepositorioCatalogosEnMemoria Catalogos { get; } = new();
+    public RepositorioHistoriasEnMemoria Historias { get; } = new();
+    public RepositorioIndicacionesEnMemoria Indicaciones { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -63,6 +68,12 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioBitacora>(Bitacora);
             services.RemoveAll<IRepositorioCatalogos>();
             services.AddSingleton<IRepositorioCatalogos>(Catalogos);
+            services.RemoveAll<IRepositorioHistorias>();
+            services.AddSingleton<IRepositorioHistorias>(Historias);
+            services.RemoveAll<IRepositorioIndicaciones>();
+            services.AddSingleton<IRepositorioIndicaciones>(Indicaciones);
+            services.RemoveAll<IUnidadDeTrabajo>();
+            services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajoPrueba>();
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }
@@ -89,5 +100,18 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
         var cliente = CreateClient();
         cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return cliente;
+    }
+}
+
+/// <summary>Unidad de trabajo sin base de datos: solo indica si hay una transacción activa.</summary>
+internal sealed class UnidadDeTrabajoPrueba : IUnidadDeTrabajo
+{
+    public bool TransaccionActiva { get; private set; }
+
+    public async Task EjecutarEnTransaccionAsync(Func<Task> operacion, CancellationToken ct = default)
+    {
+        TransaccionActiva = true;
+        try { await operacion(); }
+        finally { TransaccionActiva = false; }
     }
 }

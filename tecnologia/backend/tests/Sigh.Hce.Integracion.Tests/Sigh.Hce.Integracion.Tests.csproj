@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Modulos/Hce/Sigh.Hce.Infraestructura/Sigh.Hce.Infraestructura.csproj" />
+    <ProjectReference Include="../../src/Modulos/Administracion/Sigh.Administracion.Infraestructura/Sigh.Administracion.Infraestructura.csproj" />
   </ItemGroup>
 </Project>

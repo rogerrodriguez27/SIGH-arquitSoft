@@ -23,6 +23,12 @@ using Sigh.Api.Autorizacion;
 using Sigh.Api.Configuracion;
 using Sigh.Api.Middlewares;
 using Sigh.Api.Salud;
+using Sigh.Hce.Aplicacion.Atenciones;
+using Sigh.Hce.Aplicacion.Auditoria;
+using Sigh.Hce.Aplicacion.ConsultarHistoria;
+using Sigh.Hce.Aplicacion.Indicaciones;
+using Sigh.Hce.Aplicacion.RegistrarAtencion;
+using Sigh.Hce.Infraestructura;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,7 +50,14 @@ builder.Services.AddSingleton<ConsultarMatrizPermisosCasoUso>();
 builder.Services.AddScoped<ConsultarBitacoraCasoUso>();
 builder.Services.AddScoped<BuscarCatalogoCasoUso>();
 builder.Services.AddScoped<GestionarCatalogosCasoUso>();
-// builder.Services.AgregarModuloHce(builder.Configuration);           ... resto de módulos
+builder.Services.AgregarModuloHce();                                   // adaptadores del módulo HCE
+builder.Services.AddScoped<RegistrarAtencionCasoUso>();                // casos de uso del módulo HCE
+builder.Services.AddScoped<AgregarNotaCorreccionCasoUso>();
+builder.Services.AddScoped<AgregarAntecedenteCasoUso>();
+builder.Services.AddScoped<EmitirRecetaCasoUso>();
+builder.Services.AddScoped<SolicitarExamenesCasoUso>();
+builder.Services.AddScoped<ConsultarHistoriaCasoUso>();
+builder.Services.AddScoped<RegistrarRechazoCasoUso>();
 
 // Seguridad: JWT sin estado y una política por permiso (ADR-007, DA07)
 builder.Services.AgregarAutenticacionJwt(builder.Configuration);
@@ -67,6 +80,7 @@ builder.Services.AddCors(opciones => opciones.AddPolicy(PoliticaCors, politica =
 
 builder.Services.AddControllers()
     .AddApplicationPart(typeof(Sigh.Administracion.Api.Controladores.AutenticacionController).Assembly)
+    .AddApplicationPart(typeof(Sigh.Hce.Api.Controladores.HistoriasController).Assembly)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddHealthChecks().AddCheck<VerificacionBaseDatos>("base-datos");

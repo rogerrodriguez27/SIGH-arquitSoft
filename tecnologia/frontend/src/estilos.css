@@ -131,3 +131,29 @@ td {
 .aviso {
   color: #7a4f01;
 }
+
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+}
+
+article.panel {
+  max-width: none;
+}
+
+.nota {
+  padding-left: 0.75rem;
+  border-left: 3px solid #7a4f01;
+}
+
+.buscador ul {
+  padding: 0;
+  list-style: none;
+}
+
+.buscador li {
+  margin-bottom: 0.25rem;
+}

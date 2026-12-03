@@ -11,6 +11,8 @@
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Aplicacion\Sigh.Administracion.Aplicacion.csproj" />
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Infraestructura\Sigh.Administracion.Infraestructura.csproj" />
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Api\Sigh.Administracion.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Hce\Sigh.Hce.Infraestructura\Sigh.Hce.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Hce\Sigh.Hce.Api\Sigh.Hce.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Api.Tests" />
