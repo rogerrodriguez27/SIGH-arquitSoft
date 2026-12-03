@@ -1,5 +1,5 @@
 // EQ-01 (rendimiento, AC01) y SC-007: 100 usuarios simultáneos.
-// Medida: el 95 % de las respuestas en 2 s o menos y menos del 1 % de errores técnicos.
+// Medida: el 95 % de las operaciones en 2 s o menos (inicios de sesión simultáneos: 10 s, SC-007) y menos del 1 % de errores.
 // En esta funcionalidad aún no existen las operaciones clínicas (HCE, Admisión): se miden el inicio
 // de sesión y las operaciones protegidas del módulo Administración, que pasan por el mismo camino
 // (JWT, autorización por permiso, EF Core y PostgreSQL).
@@ -30,7 +30,7 @@ export const options = {
     },
   },
   thresholds: {
-    'http_req_duration{scenario:inicios_de_sesion_simultaneos}': ['p(95)<2000'],
+    'http_req_duration{scenario:inicios_de_sesion_simultaneos}': ['p(95)<10000'],
     'http_req_duration{scenario:operaciones_con_100_usuarios}': ['p(95)<2000'],
     'http_req_failed{fase:medicion}': ['rate<0.01'],
     checks: ['rate==1'],

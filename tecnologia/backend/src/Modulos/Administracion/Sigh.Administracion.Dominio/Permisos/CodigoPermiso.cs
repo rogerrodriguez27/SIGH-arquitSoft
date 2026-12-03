@@ -8,6 +8,7 @@ public static class CodigoPermiso
 {
     public const string GestionarUsuarios = "usuarios.gestionar";
     public const string ConsultarBitacora = "bitacora.consultar";
+    public const string GestionarCatalogos = "catalogos.gestionar";
     public const string RegistrarPacientes = "pacientes.registrar";
     public const string RegistrarTriaje = "triaje.registrar";
     public const string ConsultarHce = "hce.consultar";
@@ -25,6 +26,7 @@ public static class CodigoPermiso
     [
         (GestionarUsuarios, "Gestionar usuarios, roles y permisos"),
         (ConsultarBitacora, "Consultar la bitácora de accesos"),
+        (GestionarCatalogos, "Gestionar los catálogos clínicos"),
         (RegistrarPacientes, "Registrar y buscar pacientes, registrar el ingreso"),
         (RegistrarTriaje, "Registrar el triaje"),
         (ConsultarHce, "Consultar la historia clínica completa"),

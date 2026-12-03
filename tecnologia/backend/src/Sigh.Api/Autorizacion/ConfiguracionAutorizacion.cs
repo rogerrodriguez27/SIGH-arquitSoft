@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Sigh.Administracion.Dominio.Permisos;
+using Sigh.Admision.Api;
 using Sigh.Api.Configuracion;
 
 namespace Sigh.Api.Autorizacion;
@@ -30,6 +31,14 @@ public static class ConfiguracionAutorizacion
                 opciones.AddPolicy(codigo, politica => politica
                     .Combine(sesionValida)
                     .RequireClaim(ConfiguracionJwt.ClaimPermiso, codigo));
+            }
+
+            // Funciones que la matriz da a roles con permisos distintos (spec 004): basta uno de ellos.
+            foreach (var (nombre, permisos) in PermisosAdmision.PoliticasCombinadas)
+            {
+                opciones.AddPolicy(nombre, politica => politica
+                    .Combine(sesionValida)
+                    .RequireClaim(ConfiguracionJwt.ClaimPermiso, permisos));
             }
         });
 

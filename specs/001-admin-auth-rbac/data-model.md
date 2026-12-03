@@ -57,6 +57,7 @@
 |---|---|
 | `usuarios.gestionar` | Gestionar usuarios, roles y permisos |
 | `bitacora.consultar` | Consultar la bitácora de accesos |
+| `catalogos.gestionar` | Gestionar los catálogos clínicos (spec 002) |
 | `pacientes.registrar` | Registrar y buscar pacientes, registrar el ingreso |
 | `triaje.registrar` | Registrar el triaje |
 | `hce.consultar` | Consultar la historia clínica completa |
@@ -88,7 +89,7 @@
 | `NombreUsuario` | texto | Copia del nombre al momento del acceso, para leer la bitácora sin hacer *joins* |
 | `Rol` | `CodigoRol` | Rol que otorgó el permiso usado. Si se denegó, el primer rol del usuario |
 | `FechaHora` | DateTimeOffset | Hora del servidor (`IReloj`); nunca la envía el cliente |
-| `Accion` | texto (código) | Lista cerrada: `CONSULTAR_HISTORIA`, `REGISTRAR_ATENCION`, `AGREGAR_NOTA_CORRECCION`, `REGISTRAR_RESULTADO`, `DISPENSAR_RECETA`, `REGISTRAR_INGRESO`, `REGISTRAR_TRIAJE`. Ampliable por versión |
+| `Accion` | texto (código) | Lista cerrada: `CONSULTAR_HISTORIA`, `REGISTRAR_ATENCION`, `AGREGAR_NOTA_CORRECCION`, `REGISTRAR_RESULTADO`, `DISPENSAR_RECETA`, `REGISTRAR_INGRESO`, `REGISTRAR_TRIAJE` y, desde la spec 003, `ABRIR_HISTORIA`, `REGISTRAR_ANTECEDENTE`, `EMITIR_RECETA`, `SOLICITAR_EXAMENES`, `CONSULTAR_RECETA`, `CONSULTAR_ORDEN`. Ampliable por versión |
 | `HistoriaId` | Guid | Historia clínica afectada |
 | `ModuloOrigen` | texto | `Hce`, `Admision`, `Farmacia`, `Laboratorio` |
 | `Resultado` | `Permitido` \| `Denegado` | |
@@ -101,7 +102,7 @@ No guarda datos clínicos (FR-023). Una vez creada, no tiene operaciones de modi
 |---|---|---|
 | `Id` | Guid | |
 | `FechaHora` | DateTimeOffset | Hora del servidor |
-| `Tipo` | código | `INICIO_SESION_EXITOSO`, `INICIO_SESION_FALLIDO`, `CUENTA_BLOQUEADA`, `CONTRASENA_CAMBIADA`, `CONTRASENA_RESTABLECIDA`, `USUARIO_CREADO`, `USUARIO_EDITADO`, `ROLES_CAMBIADOS`, `USUARIO_DESACTIVADO`, `USUARIO_REACTIVADO`, `BITACORA_CONSULTADA`, `ACCESO_DENEGADO` |
+| `Tipo` | código | `INICIO_SESION_EXITOSO`, `INICIO_SESION_FALLIDO`, `CUENTA_BLOQUEADA`, `CONTRASENA_CAMBIADA`, `CONTRASENA_RESTABLECIDA`, `USUARIO_CREADO`, `USUARIO_EDITADO`, `ROLES_CAMBIADOS`, `USUARIO_DESACTIVADO`, `USUARIO_REACTIVADO`, `BITACORA_CONSULTADA`, `ACCESO_DENEGADO`, `CATALOGO_MODIFICADO` (spec 002) |
 | `ActorId` | Guid? | Usuario que actúa. Es nulo si el inicio de sesión falla con un usuario inexistente |
 | `ObjetivoId` | Guid? | Usuario afectado, si corresponde |
 | `Detalle` | texto (≤ 500) | Descripción sin secretos ni datos clínicos. Por ejemplo: `roles: Medico → Medico, Epidemiologo` o `filtros: usuario=…, desde=…` |

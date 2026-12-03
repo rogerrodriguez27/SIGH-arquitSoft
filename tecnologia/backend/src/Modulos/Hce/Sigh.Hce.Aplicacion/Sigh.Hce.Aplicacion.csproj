@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Hce.Dominio\Sigh.Hce.Dominio.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Hce.Infraestructura" />
+    <InternalsVisibleTo Include="Sigh.Hce.Aplicacion.Tests" />
+    <InternalsVisibleTo Include="Sigh.Hce.Integracion.Tests" />
+  </ItemGroup>
+</Project>

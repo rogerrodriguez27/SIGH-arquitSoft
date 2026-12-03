@@ -67,7 +67,7 @@
 <text x="915.0" y="830" font-size="15" font-weight="bold" font-style="italic" text-anchor="middle" fill="#1d2533">ICatalogoCie10</text>
 <line x1="720" y1="840" x2="1110" y2="840" stroke="#3d4656" stroke-width="1.4"/>
 <line x1="720" y1="854" x2="1110" y2="854" stroke="#3d4656" stroke-width="1.4"/>
-<text x="732" y="876" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ ExisteCodigoAsync(codigo)</text>
+<text x="732" y="876" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ BuscarAsync(codigo)</text>
 <circle cx="1094" cy="772" r="15" fill="#6b3fa6"/>
 <text x="1094" y="777" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#fff">I</text>
 <polyline points="620,304 620,445 718,445" fill="none" stroke="#3d4656" stroke-width="1.8" marker-end="url(#open)"/>
@@ -97,7 +97,7 @@
 <text x="1510" y="507" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#fff">O</text>
 <text x="1360" y="652" font-size="11.5" font-weight="normal" font-style="italic" text-anchor="middle" fill="#5a6578">(implementación para pruebas unitarias)</text>
 <rect x="1160" y="680" width="400" height="82" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
-<text x="1360.0" y="704" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">BitacoraAuditoriaEfCore</text>
+<text x="1360.0" y="704" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">BitacoraAuditoriaAdministracion</text>
 <line x1="1160" y1="716" x2="1560" y2="716" stroke="#3d4656" stroke-width="1.4"/>
 <line x1="1160" y1="730" x2="1560" y2="730" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1172" y="752" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAccesoAsync(usuario, accion, historiaId)</text>
@@ -107,7 +107,7 @@
 <text x="1360.0" y="844" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">CatalogoCie10EnCache</text>
 <line x1="1160" y1="856" x2="1560" y2="856" stroke="#3d4656" stroke-width="1.4"/>
 <line x1="1160" y1="870" x2="1560" y2="870" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1172" y="892" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ ExisteCodigoAsync(codigo)</text>
+<text x="1172" y="892" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ BuscarAsync(codigo)</text>
 <circle cx="1544" cy="802" r="15" fill="#2e7d4a"/>
 <text x="1544" y="807" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#fff">O</text>
 <polyline points="1160,410 1112,410" fill="none" stroke="#3d4656" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#tri)"/>
@@ -117,7 +117,7 @@
 <path d="M35,640 L295,640 L315,660 L315,800 L35,800 z" fill="#fffbe6" stroke="#c9a227" stroke-width="1.4"/>
 <text x="50" y="666" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">DependencyInjection.cs registra</text>
 <text x="50" y="685" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">RepositorioHistoriasEfCore,</text>
-<text x="50" y="704" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">BitacoraAuditoriaEfCore y</text>
+<text x="50" y="704" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">BitacoraAuditoriaAdministracion y</text>
 <text x="50" y="723" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">CatalogoCie10EnCache, y Program.cs</text>
 <text x="50" y="742" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">los inyecta en el caso de uso (D).</text>
 <text x="50" y="761" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">En las pruebas se usa</text>

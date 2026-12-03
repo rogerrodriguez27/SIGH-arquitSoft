@@ -1,0 +1,18 @@
+# Fail2ban como IDS ligero (AC04, spec 008 FR-005). La cadena DOCKER-USER es la que filtra el tráfico de los contenedores.
+# 30 intentos: el personal de un mismo hospital suele compartir la dirección pública.
+[sigh-sesion]
+enabled = true
+filter = filtro-sigh
+logpath = /var/log/sigh/acceso.log
+backend = polling
+port = http,https
+chain = DOCKER-USER
+maxretry = 30
+findtime = 10m
+bantime = 1h
+
+[sshd]
+enabled = true
+backend = systemd
+maxretry = 5
+bantime = 1h

@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization.Infrastructure;
 using Microsoft.AspNetCore.Authorization.Policy;
 using Sigh.Administracion.Aplicacion.Seguridad.RegistrarAccesoDenegado;
 using Sigh.Api.Configuracion;
+using Sigh.Hce.Api;
+using Sigh.Hce.Aplicacion.Auditoria;
 
 namespace Sigh.Api.Autorizacion;
 
@@ -23,10 +25,25 @@ public sealed class ManejadorResultadoAutorizacion : IAuthorizationMiddlewareRes
             var actor = Guid.TryParse(context.User.FindFirst("sub")?.Value, out var id) ? id : (Guid?)null;
             await casoUso.EjecutarAsync(new RegistrarAccesoDenegadoComando(actor, context.Request.Method,
                 context.Request.Path, Motivo(authorizeResult)), context.RequestAborted);
+            if (actor is { } usuario)
+                await RegistrarRechazoHceAsync(context, usuario);
         }
 
         await _predeterminado.HandleAsync(next, context, policy, authorizeResult);
     }
+
+    /// <summary>Los rechazos de los endpoints de la HCE quedan además en la bitácora (RN-06, spec 003 D4).</summary>
+    private static async Task RegistrarRechazoHceAsync(HttpContext context, Guid usuario)
+    {
+        if (context.GetEndpoint()?.Metadata.GetMetadata<AccesoHistoriaAttribute>() is not { } acceso
+            || context.User.FindFirst("role")?.Value is not { } rol)
+            return;
+        await context.RequestServices.GetRequiredService<RegistrarRechazoCasoUso>().EjecutarAsync(usuario, rol,
+            acceso.Accion, IdDeRuta(context, "pacienteId"), IdDeRuta(context, "atencionId"), context.RequestAborted);
+    }
+
+    private static Guid? IdDeRuta(HttpContext context, string nombre) =>
+        Guid.TryParse(context.GetRouteValue(nombre)?.ToString(), out var id) ? id : null;
 
     private static string Motivo(PolicyAuthorizationResult resultado)
     {

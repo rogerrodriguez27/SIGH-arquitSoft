@@ -1,0 +1,6 @@
+# Puertos del proyecto aislado que usan los simulacros: nunca tocan los datos del entorno normal.
+services:
+  api: { ports: !override ["18080:8080"] }
+  web: { ports: !override ["15173:80"] }
+  metabase: { ports: !override ["13000:3000"] }
+  grafana: { ports: !override ["13001:3000"] }

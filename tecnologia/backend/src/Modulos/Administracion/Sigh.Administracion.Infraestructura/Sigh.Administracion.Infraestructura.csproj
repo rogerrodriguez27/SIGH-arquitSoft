@@ -3,10 +3,12 @@
     <ProjectReference Include="..\Sigh.Administracion.Aplicacion\Sigh.Administracion.Aplicacion.csproj" />
     <ProjectReference Include="..\Sigh.Administracion.Dominio\Sigh.Administracion.Dominio.csproj" />
     <ProjectReference Include="..\..\..\Compartido\Sigh.Compartido\Sigh.Compartido.csproj" />
+    <ProjectReference Include="..\..\..\Compartido\Sigh.Compartido.Persistencia\Sigh.Compartido.Persistencia.csproj" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" />
+    <PackageReference Include="StackExchange.Redis" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
@@ -14,5 +16,8 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Administracion.Integracion.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Catalogos\catalogos-iniciales.txt" />
   </ItemGroup>
 </Project>

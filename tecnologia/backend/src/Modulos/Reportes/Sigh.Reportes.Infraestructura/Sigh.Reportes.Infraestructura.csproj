@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Reportes.Aplicacion\Sigh.Reportes.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\..\Compartido\Sigh.Compartido.Persistencia\Sigh.Compartido.Persistencia.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Reportes.Tests" />
+  </ItemGroup>
+</Project>

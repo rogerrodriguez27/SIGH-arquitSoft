@@ -15,6 +15,7 @@ public enum TipoEventoSeguridad
     UsuarioReactivado,
     BitacoraConsultada,
     AccesoDenegado,
+    CatalogoModificado,
 }
 
 public static class TipoEventoSeguridadExtensiones

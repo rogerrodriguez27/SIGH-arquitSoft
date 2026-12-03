@@ -88,6 +88,69 @@ namespace Sigh.Administracion.Infraestructura.Persistencia.Migraciones
                     b.ToTable("bitacora_accesos_hce", "administracion");
                 });
 
+            modelBuilder.Entity("Sigh.Administracion.Dominio.Catalogos.ElementoCatalogo", b =>
+                {
+                    b.Property<string>("Tipo")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("tipo");
+
+                    b.Property<string>("Codigo")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("codigo");
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean")
+                        .HasColumnName("activo");
+
+                    b.Property<string>("Concentracion")
+                        .HasMaxLength(60)
+                        .HasColumnType("character varying(60)")
+                        .HasColumnName("concentracion");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("descripcion");
+
+                    b.Property<string>("Presentacion")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("presentacion");
+
+                    b.Property<string>("TextoBusqueda")
+                        .IsRequired()
+                        .HasMaxLength(230)
+                        .HasColumnType("character varying(230)")
+                        .HasColumnName("texto_busqueda");
+
+                    b.Property<string>("Unidad")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasColumnName("unidad");
+
+                    b.Property<string>("ValoresReferencia")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("valores_referencia");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("version");
+
+                    b.HasKey("Tipo", "Codigo");
+
+                    b.ToTable("catalogo_elementos", "administracion", t =>
+                        {
+                            t.HasCheckConstraint("ck_catalogo_elementos_tipo", "tipo IN ('Cie10','Medicamento','Examen')");
+                        });
+                });
+
             modelBuilder.Entity("Sigh.Administracion.Dominio.Seguridad.EventoSeguridad", b =>
                 {
                     b.Property<Guid>("Id")
@@ -241,6 +304,11 @@ namespace Sigh.Administracion.Infraestructura.Persistencia.Migraciones
                         {
                             Codigo = "bitacora.consultar",
                             Descripcion = "Consultar la bitácora de accesos"
+                        },
+                        new
+                        {
+                            Codigo = "catalogos.gestionar",
+                            Descripcion = "Gestionar los catálogos clínicos"
                         },
                         new
                         {
@@ -399,6 +467,11 @@ namespace Sigh.Administracion.Infraestructura.Persistencia.Migraciones
                         {
                             Rol = "Administrador",
                             Permiso = "bitacora.consultar"
+                        },
+                        new
+                        {
+                            Rol = "Administrador",
+                            Permiso = "catalogos.gestionar"
                         },
                         new
                         {

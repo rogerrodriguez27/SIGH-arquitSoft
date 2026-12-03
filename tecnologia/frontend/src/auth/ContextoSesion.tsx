@@ -7,7 +7,8 @@ interface ValorContextoSesion {
   iniciarSesion: (nombreUsuario: string, contrasena: string) => Promise<Sesion>;
   cambiarContrasena: (contrasenaActual: string, contrasenaNueva: string) => Promise<Sesion>;
   cerrarSesion: () => Promise<void>;
-  tienePermiso: (permiso: string) => boolean;
+  /** Con una lista, basta uno de los permisos. */
+  tienePermiso: (permiso: string | string[]) => boolean;
 }
 
 const ContextoSesion = createContext<ValorContextoSesion | null>(null);
@@ -78,7 +79,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       iniciarSesion,
       cambiarContrasena,
       cerrarSesion,
-      tienePermiso: (permiso) => sesion?.usuario.permisos.includes(permiso) ?? false,
+      tienePermiso: (permiso) => [permiso].flat().some((p) => sesion?.usuario.permisos.includes(p)),
     }),
     [sesion, iniciarSesion, cambiarContrasena, cerrarSesion],
   );

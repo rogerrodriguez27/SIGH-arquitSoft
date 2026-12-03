@@ -6,7 +6,8 @@ namespace Sigh.Administracion.Dominio.Tests.Arquitectura;
 
 /// <summary>
 /// Regla de dependencia (principio I, docs §2): el dominio solo referencia a la biblioteca base de .NET
-/// y a Sigh.Compartido; Sigh.Compartido solo agrega Npgsql para la conexión compartida (research D3).
+/// y a Sigh.Compartido; Sigh.Compartido solo agrega Npgsql (conexión
+/// compartida, research D3 de la spec 001) y Redis con su log (caché compartida, spec 002).
 /// </summary>
 public sealed class ReglaDependenciaTests
 {
@@ -29,7 +30,7 @@ public sealed class ReglaDependenciaTests
     public void Sigh_Compartido_no_referencia_EF_Core_ni_ASP_NET_Core()
     {
         var ajenas = Referencias(typeof(IReloj).Assembly)
-            .Where(n => !EsBibliotecaBase(n) && n != "Npgsql");
+            .Where(n => !EsBibliotecaBase(n) && n is not ("Npgsql" or "StackExchange.Redis" or "Microsoft.Extensions.Logging.Abstractions"));
 
         Assert.Empty(ajenas);
     }

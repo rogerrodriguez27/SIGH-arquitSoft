@@ -105,7 +105,7 @@
 <text x="1150.0" y="1115" font-size="15" font-weight="bold" font-style="italic" text-anchor="middle" fill="#1d2533">ICatalogoCie10</text>
 <line x1="830" y1="1125" x2="1470" y2="1125" stroke="#3d4656" stroke-width="1.4"/>
 <line x1="830" y1="1139" x2="1470" y2="1139" stroke="#3d4656" stroke-width="1.4"/>
-<text x="842" y="1160" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ ExisteCodigoAsync(codigo): Task&lt;bool&gt;</text>
+<text x="842" y="1160" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ BuscarAsync(codigo): Task&lt;Diagnostico?&gt;</text>
 <rect x="830" y="1225" width="640" height="95" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
 <text x="1150.0" y="1245" font-size="11.5" font-weight="normal" font-style="normal" text-anchor="middle" fill="#4a5568">«interfaz»</text>
 <text x="1150.0" y="1265" font-size="15" font-weight="bold" font-style="italic" text-anchor="middle" fill="#1d2533">IBitacoraAuditoria</text>
@@ -124,19 +124,19 @@
 <text x="1742.5" y="1100" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">CatalogoCie10EnCache</text>
 <line x1="1520" y1="1110" x2="1965" y2="1110" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1532" y="1131" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _interno: ICatalogoCie10</text>
-<text x="1532" y="1152" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _redis: IDatabase</text>
+<text x="1532" y="1152" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _cache: ICacheCompartida</text>
 <line x1="1520" y1="1162" x2="1965" y2="1162" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1532" y="1183" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ ExisteCodigoAsync(codigo)</text>
+<text x="1532" y="1183" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ BuscarAsync(codigo)</text>
 <rect x="1745" y="1250" width="220" height="98" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
-<text x="1855.0" y="1274" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">CatalogoCie10EfCore</text>
+<text x="1855.0" y="1274" font-size="13" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">CatalogoCie10Administracion</text>
 <line x1="1745" y1="1286" x2="1965" y2="1286" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1757" y="1307" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _contexto</text>
+<text x="1757" y="1307" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- servicio público</text>
 <line x1="1745" y1="1317" x2="1965" y2="1317" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1757" y="1338" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ ExisteCodigoAsync()</text>
+<text x="1757" y="1338" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ BuscarAsync()</text>
 <rect x="1520" y="1250" width="210" height="98" rx="0" fill="#fff" stroke="#3d4656" stroke-width="1.6"/>
-<text x="1625.0" y="1274" font-size="15" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">BitacoraAuditoriaEfCore</text>
+<text x="1625.0" y="1274" font-size="12" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">BitacoraAuditoriaAdministracion</text>
 <line x1="1520" y1="1286" x2="1730" y2="1286" stroke="#3d4656" stroke-width="1.4"/>
-<text x="1532" y="1307" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- _contexto</text>
+<text x="1532" y="1307" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">- servicio público</text>
 <line x1="1520" y1="1317" x2="1730" y2="1317" stroke="#3d4656" stroke-width="1.4"/>
 <text x="1532" y="1338" font-size="12.5" font-weight="normal" font-style="normal" text-anchor="start" fill="#1d2533">+ RegistrarAccesoAsync()</text>
 <polyline points="375,195 418,195" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#open)"/>

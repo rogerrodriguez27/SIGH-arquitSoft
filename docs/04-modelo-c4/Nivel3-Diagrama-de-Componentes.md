@@ -24,6 +24,9 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 ![Diagrama de componentes de la API SIGH](../../img/nivel3-componentes.png)
 
 > Archivo editable: `img/fuentes-svg/nivel3-componentes.drawio`
+>
+> **Cambio del Sprint 3:** la implementación agregó la relación *Farmacia y Laboratorio → Admisión y Triaje*
+> (`IPacientesFachada`), que figura en la tabla de la sección 4 y todavía no en la imagen.
 
 ---
 
@@ -49,6 +52,7 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 | Aplicación web | API REST | Llama a la API | HTTPS/JSON |
 | API REST | Módulos de negocio | Invoca los casos de uso | Llamada en memoria |
 | Admisión y Triaje | HCE | Abre la historia clínica del paciente nuevo y vincula el ingreso | Llamada en memoria (fachada `IHceFachada`) |
+| Farmacia y Laboratorio | Admisión y Triaje | Obtienen la identificación del paciente para la entrega de medicamentos y las muestras | Llamada en memoria (`IPacientesFachada`) |
 | Farmacia | HCE | Lee las recetas emitidas | Llamada en memoria (fachada `IHceFachada`) |
 | Laboratorio | HCE | Lee las órdenes de examen y vincula los resultados | Llamada en memoria (fachada `IHceFachada`) |
 | HCE | Administración | Registra cada acceso en la bitácora | Llamada en memoria (`IBitacoraAuditoria`) |
@@ -62,6 +66,7 @@ Abrir el contenedor **API SIGH** del nivel 2 y mostrar sus **componentes**: los 
 |---|---|---|---|---|
 | Todos los módulos clínicos | Base transaccional (`sigh_oltp`) | Cada módulo lee y escribe **solo sus propias tablas** | SQL | Repository |
 | Reportes y Alertas | Datamart analítico (`sigh_olap`) | Consulta reportes y alertas en modo solo lectura | SQL | Repository (solo lectura) |
+| Reportes y Alertas | Base transaccional (`sigh_oltp`) | Guarda las revisiones de las alertas (RF19) en su esquema `reportes` | SQL | Repository |
 | HCE, Farmacia y Laboratorio | Caché (Redis) | Guardan y leen catálogos en memoria | TCP | Decorator |
 | Admisión y Triaje | Servicio APIPERU | Valida el DNI de los pacientes | HTTPS/JSON + token | Adapter + Circuit Breaker |
 | Notificaciones | Servicio Web Push | Envía las notificaciones push | HTTPS + VAPID | Observer |

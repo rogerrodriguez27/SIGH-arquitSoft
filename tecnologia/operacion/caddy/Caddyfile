@@ -1,0 +1,56 @@
+# Proxy público del SIGH: TLS automático (Let's Encrypt), un solo origen para la web y la API (spec 008, D4).
+{
+	email {$CORREO_TLS}
+}
+
+(seguridad) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+}
+
+{$DOMINIO} {
+	import seguridad
+	encode gzip
+
+	# Solo para la red interna (FR-002).
+	@interno path /interno /interno/* /metrics /metrics/*
+	handle @interno {
+		respond 404
+	}
+
+	@api path /api/* /swagger /swagger/* /openapi/* /salud
+	handle @api {
+		reverse_proxy api:8080
+	}
+	handle {
+		reverse_proxy web:80
+	}
+
+	# Lo lee Fail2ban: dirección, ruta y estado. Sin cabeceras (llevan el token) ni cadena de consulta.
+	log {
+		output file /var/log/caddy/acceso.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+		format filter {
+			request>headers delete
+			resp_headers delete
+			request>uri regexp \?.* ""
+		}
+	}
+}
+
+metabase.{$DOMINIO} {
+	import seguridad
+	reverse_proxy metabase:3000
+}
+
+grafana.{$DOMINIO} {
+	import seguridad
+	reverse_proxy grafana:3000
+}

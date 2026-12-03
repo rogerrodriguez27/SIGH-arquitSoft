@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Admision.Dominio\Sigh.Admision.Dominio.csproj" />
+    <!-- Solo se usa su fachada, Sigh.Hce.Aplicacion.Fachada (principio II) -->
+    <ProjectReference Include="..\..\Hce\Sigh.Hce.Aplicacion\Sigh.Hce.Aplicacion.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Admision.Tests" />
+    <InternalsVisibleTo Include="Sigh.Admision.Integracion.Tests" />
+    <InternalsVisibleTo Include="Sigh.Admision.Infraestructura" />
+  </ItemGroup>
+</Project>

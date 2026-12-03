@@ -19,6 +19,7 @@ public sealed class MatrizPermisosTests
     {
         { CodigoPermiso.GestionarUsuarios, [Adm] },
         { CodigoPermiso.ConsultarBitacora, [Adm] },
+        { CodigoPermiso.GestionarCatalogos, [Adm] },
         { CodigoPermiso.RegistrarPacientes, [Admi, Tri] },
         { CodigoPermiso.RegistrarTriaje, [Tri] },
         { CodigoPermiso.ConsultarHce, [Med] },
@@ -42,9 +43,9 @@ public sealed class MatrizPermisosTests
     }
 
     [Fact]
-    public void Tiene_13_permisos_y_8_roles()
+    public void Tiene_14_permisos_y_8_roles()
     {
-        Assert.Equal(13, MatrizPermisos.Filas().Count);
+        Assert.Equal(14, MatrizPermisos.Filas().Count);
         Assert.Equal(8, Enum.GetValues<CodigoRol>().Length);
     }
 

@@ -1,0 +1,132 @@
+Cie10|A01.0|Fiebre tifoidea
+Cie10|A09|Diarrea y gastroenteritis de presunto origen infeccioso
+Cie10|A15.0|Tuberculosis del pulmón, confirmada por hallazgo microscópico del bacilo
+Cie10|A16.2|Tuberculosis de pulmón, sin mención de confirmación bacteriológica o histológica
+Cie10|A27.9|Leptospirosis, no especificada
+Cie10|A37.9|Tos ferina, no especificada
+Cie10|A41.9|Septicemia, no especificada
+Cie10|A44.0|Bartonelosis sistémica
+Cie10|A90|Fiebre del dengue
+Cie10|A91|Fiebre del dengue hemorrágico
+Cie10|A92.0|Enfermedad por virus chikungunya
+Cie10|B01.9|Varicela sin complicaciones
+Cie10|B05.9|Sarampión sin complicaciones
+Cie10|B15.9|Hepatitis aguda tipo A, sin coma hepático
+Cie10|B20|Enfermedad por virus de la inmunodeficiencia humana, resultante en enfermedades infecciosas y parasitarias
+Cie10|B50.9|Paludismo debido a Plasmodium falciparum, sin otra especificación
+Cie10|B51.9|Paludismo debido a Plasmodium vivax, sin complicaciones
+Cie10|B55.1|Leishmaniasis cutánea
+Cie10|B67.9|Equinococosis, otra y la no especificada
+Cie10|B82.9|Parasitosis intestinal, sin otra especificación
+Cie10|C16.9|Tumor maligno del estómago, parte no especificada
+Cie10|C50.9|Tumor maligno de la mama, parte no especificada
+Cie10|C53.9|Tumor maligno del cuello del útero, sin otra especificación
+Cie10|D50.9|Anemia por deficiencia de hierro sin otra especificación
+Cie10|E03.9|Hipotiroidismo, no especificado
+Cie10|E10.9|Diabetes mellitus insulinodependiente, sin mención de complicación
+Cie10|E11.9|Diabetes mellitus no insulinodependiente, sin mención de complicación
+Cie10|E44.0|Desnutrición proteicocalórica moderada
+Cie10|E66.9|Obesidad, no especificada
+Cie10|E78.5|Hiperlipidemia no especificada
+Cie10|E86|Depleción del volumen
+Cie10|F32.9|Episodio depresivo, no especificado
+Cie10|F41.1|Trastorno de ansiedad generalizada
+Cie10|G40.9|Epilepsia, tipo no especificado
+Cie10|G43.9|Migraña, no especificada
+Cie10|H10.9|Conjuntivitis, no especificada
+Cie10|H66.9|Otitis media, no especificada
+Cie10|I10|Hipertensión esencial (primaria)
+Cie10|I20.9|Angina de pecho, no especificada
+Cie10|I21.9|Infarto agudo del miocardio, sin otra especificación
+Cie10|I50.9|Insuficiencia cardíaca, no especificada
+Cie10|I64|Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico
+Cie10|J00|Rinofaringitis aguda (resfriado común)
+Cie10|J02.9|Faringitis aguda, no especificada
+Cie10|J03.9|Amigdalitis aguda, no especificada
+Cie10|J06.9|Infección aguda de las vías respiratorias superiores, no especificada
+Cie10|J11.1|Influenza con otras manifestaciones respiratorias, virus no identificado
+Cie10|J18.9|Neumonía, no especificada
+Cie10|J20.9|Bronquitis aguda, no especificada
+Cie10|J45.9|Asma, no especificada
+Cie10|K02.9|Caries dental, no especificada
+Cie10|K21.9|Enfermedad del reflujo gastroesofágico sin esofagitis
+Cie10|K29.7|Gastritis, no especificada
+Cie10|K35.8|Otras apendicitis agudas y las no especificadas
+Cie10|K80.2|Cálculo de la vesícula biliar sin colecistitis
+Cie10|L03.9|Celulitis de sitio no especificado
+Cie10|M54.5|Lumbago no especificado
+Cie10|N18.9|Enfermedad renal crónica, no especificada
+Cie10|N39.0|Infección de vías urinarias, sitio no especificado
+Cie10|O14.1|Preeclampsia severa
+Cie10|O80.9|Parto único espontáneo, sin otra especificación
+Cie10|P07.3|Otros recién nacidos pretérmino
+Cie10|R10.4|Otros dolores abdominales y los no especificados
+Cie10|R50.9|Fiebre, no especificada
+Cie10|R51|Cefalea
+Cie10|S06.0|Concusión
+Cie10|S52.5|Fractura de la epífisis inferior del radio
+Cie10|T14.1|Herida de región no especificada del cuerpo
+Cie10|U07.1|COVID-19, virus identificado
+Cie10|Z00.0|Examen médico general
+Medicamento|MED-001|Paracetamol|Tableta|500 mg
+Medicamento|MED-002|Paracetamol|Jarabe 60 mL|120 mg/5 mL
+Medicamento|MED-003|Ibuprofeno|Tableta|400 mg
+Medicamento|MED-004|Naproxeno|Tableta|550 mg
+Medicamento|MED-005|Diclofenaco|Ampolla 3 mL|75 mg/3 mL
+Medicamento|MED-006|Metamizol|Ampolla 2 mL|1 g/2 mL
+Medicamento|MED-007|Tramadol|Cápsula|50 mg
+Medicamento|MED-008|Amoxicilina|Cápsula|500 mg
+Medicamento|MED-009|Amoxicilina con ácido clavulánico|Tableta|500 mg + 125 mg
+Medicamento|MED-010|Azitromicina|Tableta|500 mg
+Medicamento|MED-011|Ciprofloxacino|Tableta|500 mg
+Medicamento|MED-012|Ceftriaxona|Frasco ampolla|1 g
+Medicamento|MED-013|Cefalexina|Cápsula|500 mg
+Medicamento|MED-014|Metronidazol|Tableta|500 mg
+Medicamento|MED-015|Sulfametoxazol con trimetoprima|Tableta|800 mg + 160 mg
+Medicamento|MED-016|Albendazol|Tableta|400 mg
+Medicamento|MED-017|Omeprazol|Cápsula|20 mg
+Medicamento|MED-018|Ranitidina|Ampolla 2 mL|50 mg/2 mL
+Medicamento|MED-019|Enalapril|Tableta|10 mg
+Medicamento|MED-020|Losartán|Tableta|50 mg
+Medicamento|MED-021|Amlodipino|Tableta|5 mg
+Medicamento|MED-022|Furosemida|Tableta|40 mg
+Medicamento|MED-023|Metformina|Tableta|850 mg
+Medicamento|MED-024|Glibenclamida|Tableta|5 mg
+Medicamento|MED-025|Insulina NPH|Frasco 10 mL|100 UI/mL
+Medicamento|MED-026|Atorvastatina|Tableta|20 mg
+Medicamento|MED-027|Salbutamol|Inhalador 200 dosis|100 mcg/dosis
+Medicamento|MED-028|Prednisona|Tableta|20 mg
+Medicamento|MED-029|Dexametasona|Ampolla 2 mL|4 mg/2 mL
+Medicamento|MED-030|Loratadina|Tableta|10 mg
+Medicamento|MED-031|Sales de rehidratación oral|Sobre|20,5 g/L
+Medicamento|MED-032|Cloruro de sodio|Frasco 1 L|0,9 %
+Medicamento|MED-033|Sulfato ferroso|Tableta|300 mg
+Medicamento|MED-034|Ácido fólico|Tableta|0,5 mg
+Examen|LAB-001|Hemoglobina|g/dL|Mujeres: 12-16; hombres: 13-17
+Examen|LAB-002|Hematocrito|%|Mujeres: 36-46; hombres: 40-52
+Examen|LAB-003|Recuento de leucocitos|10^3/µL|4,5-11,0
+Examen|LAB-004|Recuento de plaquetas|10^3/µL|150-450
+Examen|LAB-005|Glucosa en ayunas|mg/dL|70-99
+Examen|LAB-006|Hemoglobina glicosilada|%|Menor de 5,7
+Examen|LAB-007|Urea|mg/dL|15-45
+Examen|LAB-008|Creatinina|mg/dL|0,6-1,3
+Examen|LAB-009|Colesterol total|mg/dL|Menor de 200
+Examen|LAB-010|Triglicéridos|mg/dL|Menor de 150
+Examen|LAB-011|Colesterol HDL|mg/dL|Mayor de 40
+Examen|LAB-012|Colesterol LDL|mg/dL|Menor de 130
+Examen|LAB-013|Transaminasa glutámico oxalacética (TGO)|U/L|5-40
+Examen|LAB-014|Transaminasa glutámico pirúvica (TGP)|U/L|7-56
+Examen|LAB-015|Bilirrubina total|mg/dL|0,3-1,2
+Examen|LAB-016|Proteína C reactiva|mg/L|Menor de 5
+Examen|LAB-017|Sodio sérico|mEq/L|135-145
+Examen|LAB-018|Potasio sérico|mEq/L|3,5-5,0
+Examen|LAB-019|Hormona estimulante de la tiroides (TSH)|mUI/L|0,4-4,0
+Examen|LAB-020|Tiempo de protrombina|s|11-13,5
+Examen|LAB-021|Examen completo de orina
+Examen|LAB-022|Urocultivo
+Examen|LAB-023|Examen parasitológico de heces
+Examen|LAB-024|Baciloscopía de esputo
+Examen|LAB-025|Prueba rápida de VIH
+Examen|LAB-026|Antígeno NS1 de dengue
+Examen|LAB-027|Gota gruesa para malaria
+Examen|LAB-028|Grupo sanguíneo y factor Rh

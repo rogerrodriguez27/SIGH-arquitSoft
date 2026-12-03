@@ -33,7 +33,7 @@ Universidad Nacional de San Cristóbal de Huamanga (UNSCH) - Escuela Profesional
 6. **Alerta Epidemiológica Temprana (valor agregado)**: proceso automatizado que analiza el datamart OLAP para detectar aumentos inusuales de un diagnóstico en una zona o periodo y notificar al área de epidemiología. Es un módulo independiente y de solo lectura, que no afecta la operación transaccional.
 7. **Notificaciones push**: avisos en el navegador del personal ante eventos que requieren atención (paciente con prioridad I, orden y resultado de laboratorio, receta, stock bajo y alerta epidemiológica), sin datos clínicos y con bandeja interna.
 
-## Tecnologías previstas
+## Tecnologías
 | Capa | Tecnología |
 |---|---|
 | Frontend | React (SPA) |
@@ -41,21 +41,81 @@ Universidad Nacional de San Cristóbal de Huamanga (UNSCH) - Escuela Profesional
 | Base de datos transaccional (OLTP) | PostgreSQL |
 | Caché | Redis |
 | ETL | Scripts Python programados (cron) |
-| Analítica (OLAP / BI) | PostgreSQL (vistas materializadas / datamart) + Metabase |
+| Analítica (OLAP / BI) | PostgreSQL (datamart en estrella) + Metabase |
 | Validación de DNI | APIPERU (API externa con datos de RENIEC) |
 | Notificaciones | Web Push estándar (claves VAPID) + Service Worker |
 | Seguridad | JWT, TLS, AWS WAF (capa básica), Fail2ban, secretos en variables de entorno |
-| Observabilidad | Grafana / Prometheus |
+| Observabilidad | Prometheus, Grafana, Loki y Alloy |
+| Copias de seguridad | pgBackRest hacia S3 |
+| Proxy y TLS | Caddy con Let's Encrypt |
 | Contenedores | Docker Compose |
-| Nube | AWS (EC2, EBS, S3) |
+| Nube | AWS (EC2, EBS, S3, IAM, CloudFormation) |
 
 ---
 
-## Configuración de secretos
-Las credenciales (token de APIPERU, claves VAPID, etc.) **nunca se suben al repositorio**.
-1. Copia `.env.example` con el nombre `.env`.
-2. Completa los valores reales en `.env`. Este archivo está en `.gitignore` y solo existe en tu computadora o en el servidor.
-3. Antes de cada commit, verifica con `git check-ignore -v .env` que Git lo ignora.
+## Sistema desplegado
+
+| Servicio | Dirección |
+|---|---|
+| Aplicación web | https://sigh.4red4dj.me |
+| API (Swagger) | https://sigh.4red4dj.me/swagger |
+| Dashboards (Metabase) | https://metabase.sigh.4red4dj.me |
+| Monitoreo (Grafana) | https://grafana.sigh.4red4dj.me |
+
+**Plataforma:** AWS, región Ohio (us-east-2): EC2 `m7i-flex.large` con Docker Compose, EBS, Elastic IP, S3, IAM y
+CloudFormation. Detalle en [Despliegue en AWS](docs/06-despliegue-y-operacion/01-despliegue-aws.md).
+
+## Cómo ejecutarlo en tu computadora
+
+**Requisitos:** Docker Desktop (con unos 4 GB de memoria libres), Git y Node.js 22.
+
+1. Copia `.env.example` con el nombre `.env` y completa `POSTGRES_USER`, `POSTGRES_PASSWORD`,
+   `ConnectionStrings__SighOltp` (`Host=postgres;Database=sigh_oltp;Username=…;Password=…`), `Jwt__ClaveFirma` (32 bytes o
+   más) y el administrador inicial. `ApiPeru__Token` es opcional: sin él, los pacientes se registran de forma manual.
+2. Genera los demás secretos. El programa los escribe en `.env` sin mostrarlos:
+
+   ```powershell
+   node tecnologia/scripts/generar-secretos.mjs
+   ```
+
+3. Levanta todo:
+
+   ```powershell
+   cd tecnologia; docker compose --env-file ../.env up -d --build
+   ```
+
+| Servicio | Dirección | Acceso |
+|---|---|---|
+| Aplicación web | http://localhost:5173 | El administrador inicial |
+| API y Swagger | http://localhost:8080/swagger | — |
+| Metabase | http://localhost:3000 | `METABASE_ADMIN_EMAIL` y `METABASE_ADMIN_PASSWORD` de `.env` |
+| Grafana | http://localhost:3001 | `admin` y `GRAFANA_ADMIN_PASSWORD` de `.env` |
+
+Datos ficticios para probar (solo si aún no hay pacientes; no se pueden eliminar):
+
+```powershell
+docker compose --env-file ../.env --profile demo run --rm semilla-demo
+```
+
+**No uses `docker compose down -v`:** borra las bases de datos. `docker compose --env-file ../.env down` conserva los datos.
+
+### Secretos
+Las credenciales **nunca se suben al repositorio**: solo existen en `.env`, que Git ignora (`git check-ignore -v .env` lo
+confirma), y la CI busca secretos en cada cambio.
+
+### Pruebas
+
+```powershell
+cd tecnologia/backend; dotnet test
+```
+
+```powershell
+cd tecnologia/frontend; npm ci; npm test
+```
+
+```powershell
+cd tecnologia/analitica; pip install -r requirements-dev.txt; python -m pytest pruebas
+```
 
 ---
 
@@ -95,12 +155,27 @@ Las credenciales (token de APIPERU, claves VAPID, etc.) **nunca se suben al repo
 - [SOLID, Clean Architecture y patrones en el código](docs/05-validacion-y-evidencias/03-solid-y-patrones-implementados.md)
 - [Pruebas automatizadas y cobertura](docs/05-validacion-y-evidencias/04-pruebas-y-cobertura.md)
 
+- [Evidencias del Sprint 3](docs/05-validacion-y-evidencias/05-evidencias-sprint-3.md)
+
+### 06 - Despliegue y operación (Sprint 3)
+- [Despliegue en AWS](docs/06-despliegue-y-operacion/01-despliegue-aws.md)
+- [Copias de seguridad y restauración](docs/06-despliegue-y-operacion/02-copias-y-restauracion.md)
+- [Monitoreo y logs](docs/06-despliegue-y-operacion/03-monitoreo.md)
+- [Guion de la demostración](docs/06-despliegue-y-operacion/04-guion-demostracion.md)
+
 ### Especificaciones SDD
 - [001 · Administración: autenticación, usuarios, roles y bitácora](specs/001-admin-auth-rbac/spec.md) ([plan](specs/001-admin-auth-rbac/plan.md), [tareas](specs/001-admin-auth-rbac/tasks.md), [quickstart](specs/001-admin-auth-rbac/quickstart.md))
+- [002 · Catálogos clínicos](specs/002-catalogos/spec.md) ([plan](specs/002-catalogos/plan.md), [tareas](specs/002-catalogos/tasks.md))
+- [003 · Historias clínicas](specs/003-hce/spec.md) ([plan](specs/003-hce/plan.md), [tareas](specs/003-hce/tasks.md))
+- [004 · Admisión y Triaje](specs/004-admision-triaje/spec.md) ([plan](specs/004-admision-triaje/plan.md), [tareas](specs/004-admision-triaje/tasks.md))
+- [005 · Farmacia y Laboratorio](specs/005-farmacia-laboratorio/spec.md) ([plan](specs/005-farmacia-laboratorio/plan.md), [tareas](specs/005-farmacia-laboratorio/tasks.md))
+- [006 · Notificaciones](specs/006-notificaciones/spec.md) ([plan](specs/006-notificaciones/plan.md), [tareas](specs/006-notificaciones/tasks.md))
+- [007 · Analítica, reportes y alerta](specs/007-analitica/spec.md) ([plan](specs/007-analitica/plan.md), [tareas](specs/007-analitica/tasks.md))
+- [008 · Operación y despliegue](specs/008-operacion/spec.md) ([plan](specs/008-operacion/plan.md), [tareas](specs/008-operacion/tasks.md))
 
 ### Otras carpetas
 - `img/`: diagramas exportados (PNG) y sus fuentes editables en `img/fuentes-svg/`.
-- `tecnologia/`: código del sistema (backend .NET, frontend React, `docker-compose.yml` y pruebas de calidad).
+- `tecnologia/`: código del sistema (backend .NET, frontend React, analítica en Python, `docker-compose.yml`, operación y pruebas de calidad).
 - `.github/workflows/`: integración continua con GitHub Actions.
 
 ---
@@ -110,4 +185,5 @@ Las credenciales (token de APIPERU, claves VAPID, etc.) **nunca se suben al repo
 - [x] Sprint 1: análisis, arquitectura, diseño y modelo C4
 - [x] Correcciones del Sprint 1: validación de DNI con APIPERU, notificaciones push y gestión de secretos
 - [x] Sprint 2: especificación SDD e implementación del módulo Administración, API documentada con OpenAPI/Swagger, pruebas con cobertura, CI con GitHub Actions y evidencias de los atributos de calidad
-- [ ] Sprints siguientes: catálogos, Admisión y Triaje, HCE y demás módulos
+- [x] Sprint 3, desarrollo: catálogos, HCE, Admisión y Triaje, Farmacia, Laboratorio, Notificaciones, Reportes, alerta epidemiológica, Metabase, monitoreo y copias
+- [x] Sprint 3, despliegue público en AWS

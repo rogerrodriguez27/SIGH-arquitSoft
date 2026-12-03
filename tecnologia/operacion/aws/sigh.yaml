@@ -1,0 +1,126 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: SIGH - EC2 con Docker Compose, IP fija y bucket de copias (ADR-010, spec 008)
+
+Parameters:
+  TipoInstancia:
+    Type: String
+    Default: m7i-flex.large
+    AllowedValues: [m7i-flex.large, c7i-flex.large, t3.medium, t3.large]
+    Description: El sistema usa unos 3 GB. m7i-flex.large tiene 8 GB y esta permitida en el plan gratuito de AWS
+  CorreoPresupuesto:
+    Type: String
+    AllowedPattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    Description: Correo que recibe el aviso si el gasto del mes se acerca al limite
+  LimiteMensual:
+    Type: Number
+    Default: 80
+    Description: Limite mensual en dolares para los avisos (no detiene el servidor)
+  Rama:
+    Type: String
+    Default: main
+  Imagen:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Resources:
+  Copias:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  SoloTls:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Copias
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource: [!GetAtt Copias.Arn, !Sub "${Copias.Arn}/*"]
+            Condition: { Bool: { "aws:SecureTransport": "false" } }
+
+  Rol:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      # Administracion por Session Manager: sin claves SSH ni puerto 22 abierto.
+      ManagedPolicyArns: [!Sub "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"]
+      Policies:
+        - PolicyName: copias
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - { Effect: Allow, Action: s3:ListBucket, Resource: !GetAtt Copias.Arn }
+              - { Effect: Allow, Action: [s3:GetObject, s3:PutObject, s3:DeleteObject], Resource: !Sub "${Copias.Arn}/*" }
+
+  Perfil:
+    Type: AWS::IAM::InstanceProfile
+    Properties: { Roles: [!Ref Rol] }
+
+  Cortafuegos:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SIGH - solo web publica
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0, Description: Redirige a HTTPS }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTPS }
+
+  Servidor:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref Imagen
+      InstanceType: !Ref TipoInstancia
+      IamInstanceProfile: !Ref Perfil
+      SecurityGroupIds: [!GetAtt Cortafuegos.GroupId]
+      # IMDSv2 obligatorio; dos saltos para que pgBackRest use el rol desde su contenedor.
+      MetadataOptions: { HttpTokens: required, HttpPutResponseHopLimit: 2 }
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, Encrypted: true }
+      Tags: [{ Key: Name, Value: sigh }]
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          printf 'S3_BUCKET=%s\nAWS_REGION=%s\n' ${Copias} ${AWS::Region} > /etc/sigh-pila
+          curl -fsSL https://raw.githubusercontent.com/rogerrodriguez27/SIGH-arquitSoft/${Rama}/tecnologia/operacion/aws/instalar-servidor.sh -o /root/instalar.sh
+          bash /root/instalar.sh https://github.com/rogerrodriguez27/SIGH-arquitSoft.git ${Rama}
+
+  IpFija:
+    Type: AWS::EC2::EIP
+    Properties: { InstanceId: !Ref Servidor, Tags: [{ Key: Name, Value: sigh }] }
+
+  Presupuesto:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref LimiteMensual, Unit: USD }
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }   # mide el gasto real aunque lo paguen los creditos
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref CorreoPresupuesto }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 90 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref CorreoPresupuesto }]
+
+Outputs:
+  Instancia: { Value: !Ref Servidor }
+  Ip: { Value: !Ref IpFija }
+  Bucket: { Value: !Ref Copias }
+  Region: { Value: !Ref "AWS::Region" }

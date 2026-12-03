@@ -4,6 +4,7 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
     <PackageReference Include="Npgsql" />
+    <PackageReference Include="prometheus-net.AspNetCore" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Compartido\Sigh.Compartido\Sigh.Compartido.csproj" />
@@ -11,6 +12,17 @@
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Aplicacion\Sigh.Administracion.Aplicacion.csproj" />
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Infraestructura\Sigh.Administracion.Infraestructura.csproj" />
     <ProjectReference Include="..\Modulos\Administracion\Sigh.Administracion.Api\Sigh.Administracion.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Hce\Sigh.Hce.Infraestructura\Sigh.Hce.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Hce\Sigh.Hce.Api\Sigh.Hce.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Admision\Sigh.Admision.Infraestructura\Sigh.Admision.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Admision\Sigh.Admision.Api\Sigh.Admision.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Farmacia\Sigh.Farmacia.Infraestructura\Sigh.Farmacia.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Farmacia\Sigh.Farmacia.Api\Sigh.Farmacia.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Laboratorio\Sigh.Laboratorio.Api\Sigh.Laboratorio.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Notificaciones\Sigh.Notificaciones.Infraestructura\Sigh.Notificaciones.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Notificaciones\Sigh.Notificaciones.Api\Sigh.Notificaciones.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Reportes\Sigh.Reportes.Infraestructura\Sigh.Reportes.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Reportes\Sigh.Reportes.Api\Sigh.Reportes.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Api.Tests" />

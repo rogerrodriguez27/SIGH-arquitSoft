@@ -42,7 +42,7 @@ interface OpcionesSolicitud {
   anonimo?: boolean;
 }
 
-export async function solicitar<T>(ruta: string, opciones: OpcionesSolicitud = {}): Promise<T> {
+async function pedir(ruta: string, opciones: OpcionesSolicitud): Promise<Response> {
   const { metodo = 'GET', cuerpo, anonimo = false } = opciones;
   const cabeceras: Record<string, string> = { Accept: 'application/json' };
   if (cuerpo !== undefined) cabeceras['Content-Type'] = 'application/json';
@@ -64,8 +64,22 @@ export async function solicitar<T>(ruta: string, opciones: OpcionesSolicitud = {
     throw await leerError(respuesta);
   }
 
+  return respuesta;
+}
+
+export async function solicitar<T>(ruta: string, opciones: OpcionesSolicitud = {}): Promise<T> {
+  const respuesta = await pedir(ruta, opciones);
   if (respuesta.status === 204) return undefined as T;
   return (await respuesta.json()) as T;
+}
+
+/** Descarga un archivo con la sesión del usuario: un enlace directo no enviaría el token. */
+export async function descargar(ruta: string, nombre: string): Promise<void> {
+  const enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(await (await pedir(ruta, {})).blob());
+  enlace.download = nombre;
+  enlace.click();
+  URL.revokeObjectURL(enlace.href);
 }
 
 async function leerError(respuesta: Response): Promise<ErrorApi> {

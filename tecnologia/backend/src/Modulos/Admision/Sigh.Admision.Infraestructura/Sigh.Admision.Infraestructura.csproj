@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Admision.Aplicacion\Sigh.Admision.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\..\Compartido\Sigh.Compartido.Persistencia\Sigh.Compartido.Persistencia.csproj" />
+    <!-- Solo se usan sus contratos de Sigh.Administracion.Aplicacion.Publico (principio II) -->
+    <ProjectReference Include="..\..\Administracion\Sigh.Administracion.Aplicacion\Sigh.Administracion.Aplicacion.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Admision.Tests" />
+    <InternalsVisibleTo Include="Sigh.Admision.Integracion.Tests" />
+  </ItemGroup>
+</Project>

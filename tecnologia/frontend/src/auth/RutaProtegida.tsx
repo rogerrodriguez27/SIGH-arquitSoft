@@ -8,7 +8,7 @@ export const RUTA_CAMBIAR_CONTRASENA = '/cambiar-contrasena';
 interface Props {
   children: ReactNode;
   /** Permiso necesario; si falta, se muestra un aviso. La seguridad real está en la API (research D9). */
-  permiso?: string;
+  permiso?: string | string[];
 }
 
 /**

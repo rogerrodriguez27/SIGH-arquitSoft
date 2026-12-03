@@ -3,18 +3,67 @@
 #   docker compose --env-file ../.env up --build
 # Los valores reales vienen del archivo .env de la raíz (copiado de .env.example); nunca de este archivo.
 
+include:
+  - docker-compose.monitoreo.yml
+
+# Copias de seguridad (EQ-07): en local van a un volumen; en AWS, a S3 (docker-compose.produccion.yml).
+x-copias: &copias
+  PGBACKREST_STANZA: sigh
+  PGBACKREST_PG1_PATH: /var/lib/postgresql/data
+  PGBACKREST_PG1_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+  PGBACKREST_PG1_DATABASE: ${POSTGRES_DB:-sigh_oltp}
+  PGBACKREST_REPO1_PATH: /var/lib/pgbackrest
+  PGBACKREST_REPO1_RETENTION_FULL: "7"
+  PGBACKREST_START_FAST: "y"
+  PGBACKREST_LOG_LEVEL_CONSOLE: info
+  PGBACKREST_LOG_LEVEL_FILE: "off"
+
 services:
   postgres:
-    image: postgres:17
+    build: ./operacion/postgres
+    image: sigh-postgres
     restart: always
+    # Npgsql abre hasta 100 conexiones: con 150 quedan libres para el ETL, las copias y el administrador.
+    command: ["postgres", "-c", "max_connections=150", "-c", "archive_mode=on", "-c", "archive_timeout=300", "-c", "archive_command=pgbackrest archive-push %p"]
     environment:
+      <<: *copias
       POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
       POSTGRES_DB: ${POSTGRES_DB:-sigh_oltp}
     volumes:
       - datos-postgres:/var/lib/postgresql/data
+      - socket-postgres:/var/run/postgresql
+      - copias-postgres:/var/lib/pgbackrest
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  copias:
+    image: sigh-postgres
+    restart: always
+    user: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *copias
+      PGUSER: ${POSTGRES_USER}
+      PGDATABASE: ${POSTGRES_DB:-sigh_oltp}
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+      - socket-postgres:/var/run/postgresql
+      - copias-postgres:/var/lib/pgbackrest
+    entrypoint: ["copias.sh"]
+
+  redis:
+    image: redis:8-alpine
+    restart: always
+    # Solo caché (ADR-006): sin persistencia y con memoria limitada.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -28,10 +77,19 @@ services:
         condition: service_healthy
     environment:
       ConnectionStrings__SighOltp: ${ConnectionStrings__SighOltp:?Falta ConnectionStrings__SighOltp en .env}
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
+      # Solo lectura (spec 007, FR-003)
+      ConnectionStrings__SighOlap: Host=olap;Database=sigh_olap;Username=sigh_lectura;Password=${LECTURA_PASSWORD:-}
       Jwt__ClaveFirma: ${Jwt__ClaveFirma:?Falta Jwt__ClaveFirma en .env}
       Jwt__Emisor: ${Jwt__Emisor:-sigh-api}
       Jwt__Audiencia: ${Jwt__Audiencia:-sigh-web}
       Cors__OrigenPermitido: ${Cors__OrigenPermitido:-http://localhost:5173}
+      ApiPeru__BaseUrl: ${ApiPeru__BaseUrl:-}
+      ApiPeru__Token: ${ApiPeru__Token:-}
+      WebPush__PublicKey: ${WebPush__PublicKey:-}
+      WebPush__PrivateKey: ${WebPush__PrivateKey:-}
+      WebPush__Subject: ${WebPush__Subject:-}
+      Interno__Token: ${Interno__Token:-}
       AdminInicial__Usuario: ${AdminInicial__Usuario:-}
       AdminInicial__NombreCompleto: ${AdminInicial__NombreCompleto:-}
       AdminInicial__Contrasena: ${AdminInicial__Contrasena:-}
@@ -49,6 +107,7 @@ services:
       context: ./frontend
       args:
         VITE_API_URL: http://localhost:8080
+        VITE_METABASE_URL: http://localhost:3000
     restart: always
     depends_on:
       api:
@@ -56,10 +115,127 @@ services:
     ports:
       - "5173:80"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost/ > /dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ > /dev/null || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5
 
+  # --- Analítica (ADR-004, ADR-005, ADR-011) ---
+  olap:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: sigh_admin
+      POSTGRES_PASSWORD: ${OLAP_ADMIN_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      POSTGRES_DB: sigh_olap
+    volumes:
+      - datos-olap:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sigh_admin -d sigh_olap"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Crea los usuarios y el datamart, y termina. Espera a la API porque ella crea las tablas de sigh_oltp.
+  preparar-bd:
+    image: postgres:17
+    depends_on:
+      api:
+        condition: service_healthy
+      olap:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-sigh_oltp}
+      OLAP_ADMIN_PASSWORD: ${OLAP_ADMIN_PASSWORD}
+      CLAVE_sigh_etl: ${ETL_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      CLAVE_sigh_carga: ${CARGA_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      CLAVE_sigh_alerta: ${ALERTA_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      CLAVE_sigh_lectura: ${LECTURA_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      CLAVE_sigh_metabase: ${METABASE_DB_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+    volumes:
+      - ./analitica/sql:/sql:ro
+      - ./analitica/preparar-bd.sh:/preparar-bd.sh:ro
+    entrypoint: ["sh", "/preparar-bd.sh"]
+
+  etl:
+    build:
+      context: ./analitica
+    image: sigh-analitica
+    restart: always
+    depends_on:
+      preparar-bd:
+        condition: service_completed_successfully
+    environment:
+      ETL_ORIGEN: host=postgres dbname=${POSTGRES_DB:-sigh_oltp} user=sigh_etl password=${ETL_PASSWORD}
+      ETL_DESTINO: host=olap dbname=sigh_olap user=sigh_carga password=${CARGA_PASSWORD}
+    command: ["etl.py", "*/15 * * * *"]
+    healthcheck: { test: ["CMD", "pgrep", "crond"], interval: 30s, timeout: 5s, retries: 3, start_period: 60s }
+
+  # Independiente del resto: puede detenerse sin afectar al sistema (EQ-09).
+  alerta:
+    image: sigh-analitica
+    restart: always
+    depends_on:
+      etl:
+        condition: service_started
+    environment:
+      ALERTA_DATAMART: host=olap dbname=sigh_olap user=sigh_alerta password=${ALERTA_PASSWORD}
+      ALERTA_URL_API: http://api:8080
+      Interno__Token: ${Interno__Token:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+    command: ["alerta.py", "5-59/15 * * * *"]
+    healthcheck: { test: ["CMD", "pgrep", "crond"], interval: 30s, timeout: 5s, retries: 3, start_period: 60s }
+
+  metabase:
+    image: metabase/metabase:v0.64.10
+    restart: always
+    depends_on:
+      preparar-bd:
+        condition: service_completed_successfully
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: olap
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: metabase
+      MB_DB_USER: sigh_metabase
+      MB_DB_PASS: ${METABASE_DB_PASSWORD}
+      MB_SITE_LOCALE: es
+      MB_ANON_TRACKING_ENABLED: "false"
+      JAVA_OPTS: -Xmx768m
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 120s
+
+  # Crea el administrador, la conexión y el tablero de Metabase, y termina.
+  configurar-metabase:
+    image: sigh-analitica
+    depends_on:
+      metabase:
+        condition: service_healthy
+      etl:
+        condition: service_started
+    environment:
+      METABASE_ADMIN_EMAIL: ${METABASE_ADMIN_EMAIL:-admin@sigh.example}
+      METABASE_ADMIN_PASSWORD: ${METABASE_ADMIN_PASSWORD:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
+      CLAVE_sigh_lectura: ${LECTURA_PASSWORD}
+    entrypoint: ["python", "configurar_metabase.py"]
+
+  # Datos ficticios, solo a pedido: docker compose --env-file ../.env --profile demo run --rm semilla-demo
+  semilla-demo:
+    image: sigh-analitica
+    profiles: ["demo"]
+    environment:
+      SEMILLA_DESTINO: host=postgres dbname=${POSTGRES_DB:-sigh_oltp} user=${POSTGRES_USER} password=${POSTGRES_PASSWORD}
+    entrypoint: ["python", "semilla_demo.py"]
+
 volumes:
+  socket-postgres:
+  copias-postgres:
+  datos-olap:
   datos-postgres:

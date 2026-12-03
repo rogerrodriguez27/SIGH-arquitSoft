@@ -21,6 +21,9 @@ public sealed class ControladorPermisosPrueba : ControllerBase
     [HttpGet(CodigoPermiso.ConsultarBitacora), Authorize(Policy = CodigoPermiso.ConsultarBitacora)]
     public IActionResult ConsultarBitacora() => Permitido();
 
+    [HttpGet(CodigoPermiso.GestionarCatalogos), Authorize(Policy = CodigoPermiso.GestionarCatalogos)]
+    public IActionResult GestionarCatalogos() => Permitido();
+
     [HttpGet(CodigoPermiso.RegistrarPacientes), Authorize(Policy = CodigoPermiso.RegistrarPacientes)]
     public IActionResult RegistrarPacientes() => Permitido();
 

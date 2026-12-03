@@ -7,11 +7,23 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
+using Sigh.Admision.Dominio.Contratos;
+using Sigh.Admision.Infraestructura.Identidad;
+using Sigh.Admision.Infraestructura.Persistencia;
 using Sigh.Administracion.Dominio.Contratos;
 using Sigh.Administracion.Dominio.Roles;
 using Sigh.Administracion.Dominio.Usuarios;
 using Sigh.Administracion.Infraestructura.Persistencia;
+using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
+using Sigh.Farmacia.Dominio.Contratos;
+using Sigh.Farmacia.Infraestructura.Persistencia;
+using Sigh.Hce.Dominio.Contratos;
+using Sigh.Hce.Infraestructura.Persistencia;
+using Sigh.Notificaciones.Dominio.Contratos;
+using Sigh.Notificaciones.Infraestructura.Persistencia;
+using Sigh.Reportes.Dominio.Contratos;
+using Sigh.Reportes.Infraestructura.Persistencia;
 
 namespace Sigh.Api.Tests.Soporte;
 
@@ -28,6 +40,16 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioUsuariosEnMemoria Usuarios { get; } = new();
     public RepositorioEventosSeguridadEnMemoria Eventos { get; } = new();
     public RepositorioBitacoraEnMemoria Bitacora { get; } = new();
+    public RepositorioCatalogosEnMemoria Catalogos { get; } = new();
+    public RepositorioHistoriasEnMemoria Historias { get; } = new();
+    public RepositorioIndicacionesEnMemoria Indicaciones { get; } = new();
+    public RepositorioPacientesEnMemoria Pacientes { get; } = new();
+    public RepositorioIngresosEnMemoria Ingresos { get; } = new();
+    public AdaptadorIdentidadSimulado Identidad { get; } = new();
+    public RepositorioInventarioEnMemoria Inventario { get; } = new();
+    public RepositorioNotificacionesEnMemoria Notificaciones { get; } = new();
+    public string TokenInterno { get; } = Guid.NewGuid().ToString("N");
+    public ReportesEnMemoria Reportes { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -42,6 +64,11 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
                 ["Jwt:Audiencia"] = Audiencia,
                 ["ConnectionStrings:SighOltp"] = "Host=localhost;Database=sin_uso_en_pruebas",
                 ["BaseDatos:AplicarMigraciones"] = "false",
+                ["Catalogos:CargaInicial"] = "false",
+                ["Notificaciones:EnviarPush"] = "false",
+                ["Interno:Token"] = TokenInterno,
+                ["Farmacia:RevisarVencimientos"] = "false",
+                ["ConnectionStrings:Redis"] = null,
                 ["AdminInicial:Usuario"] = null,
                 ["AdminInicial:NombreCompleto"] = null,
                 ["AdminInicial:Contrasena"] = null,
@@ -58,6 +85,30 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioEventosSeguridad>(Eventos);
             services.RemoveAll<IRepositorioBitacora>();
             services.AddSingleton<IRepositorioBitacora>(Bitacora);
+            services.RemoveAll<IRepositorioCatalogos>();
+            services.AddSingleton<IRepositorioCatalogos>(Catalogos);
+            services.RemoveAll<IRepositorioHistorias>();
+            services.AddSingleton<IRepositorioHistorias>(Historias);
+            services.RemoveAll<IRepositorioIndicaciones>();
+            services.AddSingleton<IRepositorioIndicaciones>(Indicaciones);
+            services.RemoveAll<IUnidadDeTrabajo>();
+            services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajoPrueba>();
+            services.RemoveAll<IRepositorioPacientes>();
+            services.AddSingleton<IRepositorioPacientes>(Pacientes);
+            services.RemoveAll<IRepositorioIngresos>();
+            services.AddSingleton<IRepositorioIngresos>(Ingresos);
+            services.RemoveAll<IServicioIdentidad>();
+            services.AddSingleton<IServicioIdentidad>(Identidad);
+            services.RemoveAll<IRepositorioInventario>();
+            services.AddSingleton<IRepositorioInventario>(Inventario);
+            services.RemoveAll<IRepositorioNotificaciones>();
+            services.AddSingleton<IRepositorioNotificaciones>(Notificaciones);
+            services.RemoveAll<IRepositorioSuscripciones>();
+            services.AddSingleton<IRepositorioSuscripciones>(Notificaciones);
+            services.RemoveAll<IConsultasDatamart>();
+            services.AddSingleton<IConsultasDatamart>(Reportes);
+            services.RemoveAll<IRepositorioRevisiones>();
+            services.AddSingleton<IRepositorioRevisiones>(Reportes);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }
@@ -84,5 +135,18 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
         var cliente = CreateClient();
         cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         return cliente;
+    }
+}
+
+/// <summary>Unidad de trabajo sin base de datos: solo indica si hay una transacción activa.</summary>
+internal sealed class UnidadDeTrabajoPrueba : IUnidadDeTrabajo
+{
+    public bool TransaccionActiva { get; private set; }
+
+    public async Task EjecutarEnTransaccionAsync(Func<Task> operacion, CancellationToken ct = default)
+    {
+        TransaccionActiva = true;
+        try { await operacion(); }
+        finally { TransaccionActiva = false; }
     }
 }

@@ -1,0 +1,53 @@
+# Capa de producción (spec 008, D4): TLS con Caddy, copias en S3 y ningún otro puerto publicado.
+#   docker compose -f docker-compose.yml -f docker-compose.produccion.yml --env-file ../.env up -d --build
+x-s3: &s3
+  PGBACKREST_REPO1_TYPE: s3
+  PGBACKREST_REPO1_S3_BUCKET: ${S3_BUCKET:?Falta S3_BUCKET en .env}
+  PGBACKREST_REPO1_S3_REGION: ${AWS_REGION:?Falta AWS_REGION en .env}
+  PGBACKREST_REPO1_S3_ENDPOINT: s3.${AWS_REGION}.amazonaws.com
+  PGBACKREST_REPO1_S3_KEY_TYPE: auto          # rol de la instancia: sin claves guardadas (FR-003)
+  PGBACKREST_REPO1_PATH: /sigh
+
+services:
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: always
+    depends_on: [api, web]
+    environment:
+      DOMINIO: ${DOMINIO:?Falta DOMINIO en .env}
+      CORREO_TLS: ${CORREO_TLS:?Falta CORREO_TLS en .env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./operacion/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - datos-caddy:/data
+      - /var/log/sigh:/var/log/caddy
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"], interval: 30s, timeout: 5s, retries: 3 }
+
+  postgres: { environment: { <<: *s3 } }
+  copias: { environment: { <<: *s3 } }
+
+  api:
+    ports: !reset []
+    environment:
+      Cors__OrigenPermitido: https://${DOMINIO}
+
+  web:
+    ports: !reset []
+    build:
+      args:
+        VITE_API_URL: ""                       # mismo origen que la web
+        VITE_METABASE_URL: https://metabase.${DOMINIO}
+
+  metabase:
+    ports: !reset []
+    environment:
+      MB_SITE_URL: https://metabase.${DOMINIO}
+
+  grafana:
+    ports: !reset []
+    environment:
+      GF_SERVER_ROOT_URL: https://grafana.${DOMINIO}
+      GF_SECURITY_COOKIE_SECURE: "true"
+
+volumes:
+  datos-caddy:
