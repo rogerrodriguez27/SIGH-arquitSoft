@@ -53,8 +53,8 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 | `ICatalogoCie10` | Interfaz | Dominio | Contrato para validar códigos CIE-10 |
 | `IBitacoraAuditoria` | Interfaz | Dominio | Puerto de la HCE para registrar accesos a la historia clínica (RN-06); la bitácora pertenece al módulo Administración |
 | `RepositorioHistoriasEfCore` | Repositorio | Infraestructura | Implementa `IRepositorioHistorias` con EF Core y PostgreSQL |
-| `CatalogoCie10EnCache` | Decorador | Infraestructura | Implementa `ICatalogoCie10` consultando primero Redis y luego `CatalogoCie10EfCore` |
-| `CatalogoCie10EfCore` | Repositorio | Infraestructura | Implementa `ICatalogoCie10` consultando PostgreSQL |
+| `CatalogoCie10EnCache` | Decorador | Infraestructura | Implementa `ICatalogoCie10` consultando primero Redis y luego `CatalogoCie10Administracion` |
+| `CatalogoCie10Administracion` | Adaptador | Infraestructura | Implementa `ICatalogoCie10` delegando en el servicio público de catálogos del módulo Administración, dueño de las tablas; la HCE no accede a ellas |
 | `BitacoraAuditoriaAdministracion` | Adaptador | Infraestructura | Implementa `IBitacoraAuditoria` delegando en el servicio público de bitácora del módulo Administración, dueño de las tablas; la HCE no accede a ellas |
 
 > **Dueño de la bitácora:** la HCE conserva el puerto `IBitacoraAuditoria` en su dominio, pero el registro lo hace el módulo Administración a través de su servicio público (FR-018 de `specs/001-admin-auth-rbac/spec.md`), de acuerdo con el nivel 3 (HCE → Administración) y el principio II de la constitución.
@@ -75,7 +75,7 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 | Línea discontinua con triángulo hueco | Realización: implementa una interfaz | `RepositorioHistoriasEfCore` ▷ `IRepositorioHistorias` |
 | Rombo relleno | Composición: la parte no existe sin el todo | `HistoriaClinica` ◆ `Atencion` |
 | Nombre en cursiva con «interfaz» | Interfaz | `ICatalogoCie10` |
-| «decorador» | Envuelve a otra implementación de la misma interfaz | `CatalogoCie10EnCache` «envuelve» `CatalogoCie10EfCore` |
+| «decorador» | Envuelve a otra implementación de la misma interfaz | `CatalogoCie10EnCache` «envuelve» `CatalogoCie10Administracion` |
 | `-` y `+` | Atributo o método privado y público | `- Estado`, `+ Firmar(medicoId)` |
 
 ---
@@ -106,7 +106,7 @@ Mostrar **cómo está organizado el código** de un componente del nivel 3: sus 
 | Elemento del diagrama | Patrón o principio |
 |---|---|
 | `IRepositorioHistorias` y `RepositorioHistoriasEfCore` | Patrón **Repository** |
-| `CatalogoCie10EnCache` envuelve a `CatalogoCie10EfCore` | Patrón **Decorator** |
+| `CatalogoCie10EnCache` envuelve a `CatalogoCie10Administracion` | Patrón **Decorator** |
 | `IHceFachada` / `HceFachada` | Patrón **Facade** |
 | El caso de uso recibe interfaces, no clases concretas | Principio de **inversión de dependencias** (SOLID) |
 | Una clase por responsabilidad (controlador, caso de uso, entidad, repositorio) | Principio de **responsabilidad única** (SOLID) |

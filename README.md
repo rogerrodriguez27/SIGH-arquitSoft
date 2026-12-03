@@ -97,6 +97,7 @@ Las credenciales (token de APIPERU, claves VAPID, etc.) **nunca se suben al repo
 
 ### Especificaciones SDD
 - [001 · Administración: autenticación, usuarios, roles y bitácora](specs/001-admin-auth-rbac/spec.md) ([plan](specs/001-admin-auth-rbac/plan.md), [tareas](specs/001-admin-auth-rbac/tasks.md), [quickstart](specs/001-admin-auth-rbac/quickstart.md))
+- [002 · Catálogos clínicos](specs/002-catalogos/spec.md) ([plan](specs/002-catalogos/plan.md), [tareas](specs/002-catalogos/tasks.md))
 
 ### Otras carpetas
 - `img/`: diagramas exportados (PNG) y sus fuentes editables en `img/fuentes-svg/`.

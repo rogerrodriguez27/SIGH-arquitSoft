@@ -53,7 +53,7 @@ src/
         │   ├── Auditoria/
         │   │   └── BitacoraAuditoriaAdministracion.cs  Adaptador al servicio de bitácora de Administración
         │   ├── Catalogos/
-        │   │   ├── CatalogoCie10EfCore.cs     Consulta del catálogo en PostgreSQL
+        │   │   ├── CatalogoCie10Administracion.cs     Adaptador al servicio de catálogos de Administración
         │   │   └── CatalogoCie10EnCache.cs    Decorador con Redis
         │   └── DependencyInjection.cs         Registro de los adaptadores del módulo
         └── Sigh.Hce.Api/
@@ -80,8 +80,8 @@ src/
 | `RepositorioHistoriasEfCore.cs` | Infraestructura | Guardar y leer historias y atenciones en PostgreSQL | Dominio + EF Core |
 | `RepositorioHistoriasEnMemoria.cs` | Infraestructura | Implementación en memoria para pruebas unitarias | Dominio |
 | `BitacoraAuditoriaAdministracion.cs` | Infraestructura | Implementar `IBitacoraAuditoria` delegando en el servicio público de bitácora del módulo Administración, que registra usuario, fecha, hora y acción de cada acceso | Dominio + servicio público de Administración |
-| `CatalogoCie10EfCore.cs` | Infraestructura | Consultar códigos CIE-10 en PostgreSQL | Dominio + EF Core |
-| `CatalogoCie10EnCache.cs` | Infraestructura | Consultar primero en Redis y luego en PostgreSQL (Decorator) | Dominio + StackExchange.Redis |
+| `CatalogoCie10Administracion.cs` | Infraestructura | Implementar `ICatalogoCie10` delegando en `IServicioCatalogos`, el servicio público del módulo Administración, dueño de los catálogos | Dominio + servicio público de Administración |
+| `CatalogoCie10EnCache.cs` | Infraestructura | Consultar primero en Redis y luego en el servicio de catálogos (Decorator) | Dominio + StackExchange.Redis |
 | `DependencyInjection.cs` | Infraestructura | Registrar qué adaptador implementa cada contrato (`AgregarModuloHce()`) | Todas las capas del módulo |
 | `AtencionesController.cs` | Presentación | Leer la petición HTTP, invocar el caso de uso y responder | Aplicación |
 | `RegistrarAtencionSolicitud.cs` | Presentación | Estructura del cuerpo JSON de la petición | Nada |
@@ -132,7 +132,7 @@ src/
 | Línea discontinua con triángulo hueco | Realización: implementa una interfaz | `RepositorioHistoriasEfCore` ▷ `IRepositorioHistorias` |
 | Rombo relleno | Composición: la parte no existe sin el todo | `HistoriaClinica` ◆ `Atencion` (0..*), `Atencion` ◆ `Diagnostico` (1..*) |
 | Nombre en cursiva + «interfaz» | Interfaz (contrato sin implementación) | `IRepositorioHistorias`, `ICatalogoCie10` |
-| «decorador» | Clase que envuelve a otra implementación de la misma interfaz | `CatalogoCie10EnCache` «envuelve» `CatalogoCie10EfCore` |
+| «decorador» | Clase que envuelve a otra implementación de la misma interfaz | `CatalogoCie10EnCache` «envuelve» `CatalogoCie10Administracion` |
 | `-` / `+` | Privado / público | `- Estado`, `+ Firmar(medicoId)` |
 
 ---
@@ -380,7 +380,7 @@ namespace Sigh.Hce.Infraestructura.Catalogos;
 public sealed class CatalogoCie10EnCache : ICatalogoCie10      // patrón Decorator
 {
     private static readonly TimeSpan Duracion = TimeSpan.FromHours(12);
-    private readonly ICatalogoCie10 _interno;                    // CatalogoCie10EfCore
+    private readonly ICatalogoCie10 _interno;                    // CatalogoCie10Administracion
     private readonly IDatabase _redis;
 
     public CatalogoCie10EnCache(ICatalogoCie10 interno, IConnectionMultiplexer redis)
@@ -472,9 +472,9 @@ public static class DependencyInjection
         services.AddScoped<IRepositorioHistorias, RepositorioHistoriasEfCore>();  // en pruebas: RepositorioHistoriasEnMemoria
         services.AddScoped<IBitacoraAuditoria, BitacoraAuditoriaAdministracion>();  // delega en el servicio de bitácora de Administración
 
-        services.AddScoped<CatalogoCie10EfCore>();
+        services.AddScoped<CatalogoCie10Administracion>();
         services.AddScoped<ICatalogoCie10>(sp => new CatalogoCie10EnCache(       // Decorator: Redis envuelve a EF Core
-            sp.GetRequiredService<CatalogoCie10EfCore>(),
+            sp.GetRequiredService<CatalogoCie10Administracion>(),
             sp.GetRequiredService<IConnectionMultiplexer>()));
 
         return services;

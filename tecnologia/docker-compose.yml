@@ -19,6 +19,17 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:8-alpine
+    restart: always
+    # Solo caché (ADR-006): sin persistencia y con memoria limitada.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   api:
     build:
       context: ./backend
@@ -28,6 +39,7 @@ services:
         condition: service_healthy
     environment:
       ConnectionStrings__SighOltp: ${ConnectionStrings__SighOltp:?Falta ConnectionStrings__SighOltp en .env}
+      ConnectionStrings__Redis: ${ConnectionStrings__Redis:-redis:6379}
       Jwt__ClaveFirma: ${Jwt__ClaveFirma:?Falta Jwt__ClaveFirma en .env}
       Jwt__Emisor: ${Jwt__Emisor:-sigh-api}
       Jwt__Audiencia: ${Jwt__Audiencia:-sigh-web}

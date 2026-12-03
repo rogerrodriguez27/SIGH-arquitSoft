@@ -272,6 +272,7 @@ Las funciones de otros módulos se protegerán con estos permisos cuando se espe
 |---|---|---|---|---|---|---|---|---|
 | Gestionar usuarios, roles y permisos | ✔ | | | | | | | |
 | Consultar bitácora de accesos | ✔ | | | | | | | |
+| Gestionar catálogos (agregado por la spec 002) | ✔ | | | | | | | |
 | Registrar y buscar pacientes, registrar ingreso | | ✔ | ✔ | | | | | |
 | Registrar triaje | | | ✔ | | | | | |
 | Consultar historia clínica completa | | | | ✔ | | | | |

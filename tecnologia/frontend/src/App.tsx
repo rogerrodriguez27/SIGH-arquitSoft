@@ -3,6 +3,7 @@ import { RUTA_CAMBIAR_CONTRASENA, RUTA_INICIAR_SESION, RutaProtegida } from './a
 import { MenuPrincipal } from './components/MenuPrincipal';
 import { Bitacora } from './pages/Bitacora';
 import { CambiarContrasena } from './pages/CambiarContrasena';
+import { Catalogos } from './pages/Catalogos';
 import { IniciarSesion } from './pages/IniciarSesion';
 import { Inicio } from './pages/Inicio';
 import { MatrizPermisos } from './pages/MatrizPermisos';
@@ -44,6 +45,14 @@ export function App() {
           element={
             <RutaProtegida permiso="usuarios.gestionar">
               <MatrizPermisos />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/catalogos"
+          element={
+            <RutaProtegida permiso="catalogos.gestionar">
+              <Catalogos />
             </RutaProtegida>
           }
         />

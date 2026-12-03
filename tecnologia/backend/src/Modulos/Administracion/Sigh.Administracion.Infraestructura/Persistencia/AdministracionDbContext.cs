@@ -2,6 +2,7 @@ using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Sigh.Administracion.Dominio.Bitacora;
+using Sigh.Administracion.Dominio.Catalogos;
 using Sigh.Administracion.Dominio.Seguridad;
 using Sigh.Administracion.Dominio.Usuarios;
 using Sigh.Administracion.Infraestructura.Persistencia.Configuraciones;
@@ -28,6 +29,7 @@ public sealed class AdministracionDbContext : DbContext
 
     public DbSet<EventoSeguridad> EventosSeguridad => Set<EventoSeguridad>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<ElementoCatalogo> ElementosCatalogo => Set<ElementoCatalogo>();
     public DbSet<EntradaBitacora> EntradasBitacora => Set<EntradaBitacora>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -51,13 +53,14 @@ public sealed class AdministracionDbContext : DbContext
         return await base.SaveChangesAsync(cancellationToken);
     }
 
-    /// <summary>Concurrencia optimista: cada usuario modificado sube su columna version.</summary>
+    /// <summary>Concurrencia optimista: cada fila modificada que tenga columna version la sube.</summary>
     private void IncrementarVersiones()
     {
-        foreach (var entrada in ChangeTracker.Entries<Usuario>().Where(e => e.State == EntityState.Modified))
+        foreach (var entrada in ChangeTracker.Entries().Where(e => e.State == EntityState.Modified
+            && e.Metadata.FindProperty(UsuarioConfiguracion.PropiedadVersion) is not null))
         {
-            var version = entrada.Property<int>(UsuarioConfiguracion.PropiedadVersion);
-            version.CurrentValue = version.OriginalValue + 1;
+            var version = entrada.Property(UsuarioConfiguracion.PropiedadVersion);
+            version.CurrentValue = (int)version.OriginalValue! + 1;
         }
     }
 

@@ -7,6 +7,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" />
+    <PackageReference Include="StackExchange.Redis" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
@@ -14,5 +15,8 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Administracion.Integracion.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Catalogos\catalogos-iniciales.txt" />
   </ItemGroup>
 </Project>

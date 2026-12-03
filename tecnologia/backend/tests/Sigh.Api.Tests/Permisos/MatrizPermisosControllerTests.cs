@@ -18,7 +18,7 @@ public sealed class MatrizPermisosControllerTests : IDisposable
     private HttpClient ComoAdministrador() => _fabrica.ClienteConToken(_fabrica.Tokens.ParaRoles(CodigoRol.Administrador));
 
     [Fact]
-    public async Task Devuelve_los_8_roles_y_los_13_permisos_iguales_a_la_matriz_fija()
+    public async Task Devuelve_los_8_roles_y_los_14_permisos_iguales_a_la_matriz_fija()
     {
         var matriz = await ComoAdministrador().GetFromJsonAsync<JsonElement>(Ruta);
 
@@ -27,7 +27,7 @@ public sealed class MatrizPermisosControllerTests : IDisposable
         Assert.All(roles, r => Assert.False(string.IsNullOrWhiteSpace(r.GetProperty("nombre").GetString())));
 
         var permisos = matriz.GetProperty("permisos").EnumerateArray().ToList();
-        Assert.Equal(13, permisos.Count);
+        Assert.Equal(14, permisos.Count);
         foreach (var (codigo, descripcion, rolesEsperados) in MatrizPermisos.Filas())
         {
             var fila = permisos.Single(p => p.GetProperty("codigo").GetString() == codigo);

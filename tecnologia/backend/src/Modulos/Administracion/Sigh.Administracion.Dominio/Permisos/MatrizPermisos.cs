@@ -13,6 +13,7 @@ public static class MatrizPermisos
         {
             [CodigoPermiso.GestionarUsuarios] = [CodigoRol.Administrador],
             [CodigoPermiso.ConsultarBitacora] = [CodigoRol.Administrador],
+            [CodigoPermiso.GestionarCatalogos] = [CodigoRol.Administrador],
             [CodigoPermiso.RegistrarPacientes] = [CodigoRol.PersonalAdmision, CodigoRol.EnfermeroTriaje],
             [CodigoPermiso.RegistrarTriaje] = [CodigoRol.EnfermeroTriaje],
             [CodigoPermiso.ConsultarHce] = [CodigoRol.Medico],

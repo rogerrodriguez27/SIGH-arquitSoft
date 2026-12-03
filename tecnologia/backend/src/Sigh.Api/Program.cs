@@ -5,6 +5,8 @@ using Sigh.Administracion.Aplicacion.AdministradorInicial;
 using Sigh.Administracion.Aplicacion.Autenticacion.CambiarContrasena;
 using Sigh.Administracion.Aplicacion.Autenticacion.IniciarSesion;
 using Sigh.Administracion.Aplicacion.Bitacora.ConsultarBitacora;
+using Sigh.Administracion.Aplicacion.Catalogos.BuscarCatalogo;
+using Sigh.Administracion.Aplicacion.Catalogos.GestionarCatalogos;
 using Sigh.Administracion.Aplicacion.Permisos.ConsultarMatrizPermisos;
 using Sigh.Administracion.Aplicacion.Seguridad.RegistrarAccesoDenegado;
 using Sigh.Administracion.Aplicacion.Usuarios.CambiarRoles;
@@ -40,6 +42,8 @@ builder.Services.AddScoped<ConsultarUsuarioCasoUso>();
 builder.Services.AddScoped<RegistrarAccesoDenegadoCasoUso>();
 builder.Services.AddSingleton<ConsultarMatrizPermisosCasoUso>();
 builder.Services.AddScoped<ConsultarBitacoraCasoUso>();
+builder.Services.AddScoped<BuscarCatalogoCasoUso>();
+builder.Services.AddScoped<GestionarCatalogosCasoUso>();
 // builder.Services.AgregarModuloHce(builder.Configuration);           ... resto de módulos
 
 // Seguridad: JWT sin estado y una política por permiso (ADR-007, DA07)
@@ -87,6 +91,7 @@ if (app.Configuration.GetValue("BaseDatos:AplicarMigraciones", true))
     await app.AplicarMigracionesAsync();
 }
 await app.CrearAdministradorInicialAsync();
+await app.CargarCatalogosInicialesAsync();
 
 await app.RunAsync();
 

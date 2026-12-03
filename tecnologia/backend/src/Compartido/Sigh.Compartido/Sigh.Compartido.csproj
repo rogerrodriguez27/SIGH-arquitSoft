@@ -2,5 +2,7 @@
   <ItemGroup>
     <!-- PrivateAssets="all": Npgsql no llega de forma transitiva al dominio (principio I) -->
     <PackageReference Include="Npgsql" PrivateAssets="all" />
+    <PackageReference Include="StackExchange.Redis" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" PrivateAssets="all" />
   </ItemGroup>
 </Project>

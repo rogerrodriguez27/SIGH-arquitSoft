@@ -28,6 +28,7 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioUsuariosEnMemoria Usuarios { get; } = new();
     public RepositorioEventosSeguridadEnMemoria Eventos { get; } = new();
     public RepositorioBitacoraEnMemoria Bitacora { get; } = new();
+    public RepositorioCatalogosEnMemoria Catalogos { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -42,6 +43,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
                 ["Jwt:Audiencia"] = Audiencia,
                 ["ConnectionStrings:SighOltp"] = "Host=localhost;Database=sin_uso_en_pruebas",
                 ["BaseDatos:AplicarMigraciones"] = "false",
+                ["Catalogos:CargaInicial"] = "false",
+                ["ConnectionStrings:Redis"] = null,
                 ["AdminInicial:Usuario"] = null,
                 ["AdminInicial:NombreCompleto"] = null,
                 ["AdminInicial:Contrasena"] = null,
@@ -58,6 +61,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioEventosSeguridad>(Eventos);
             services.RemoveAll<IRepositorioBitacora>();
             services.AddSingleton<IRepositorioBitacora>(Bitacora);
+            services.RemoveAll<IRepositorioCatalogos>();
+            services.AddSingleton<IRepositorioCatalogos>(Catalogos);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }

@@ -121,7 +121,7 @@ para los **catálogos** (CIE-10, medicamentos, exámenes) cuando llegue esa func
 
 | Aspecto | Decisión propuesta |
 |---|---|
-| Patrón | *Cache-aside* con Decorator: `CatalogoCie10EnCache` envuelve a `CatalogoCie10EfCore`, ambos cumplen `ICatalogoCie10`, y los casos de uso no cambian (OCP, DIP) |
+| Patrón | *Cache-aside* con Decorator: `CatalogoCie10EnCache` envuelve a `CatalogoCie10Administracion`, ambos cumplen `ICatalogoCie10`, y los casos de uso no cambian (OCP, DIP) |
 | Qué se guarda | Solo datos de catálogo, que son públicos, sin datos de pacientes y de cambio poco frecuente |
 | Qué **no** se guarda | Historias clínicas, recetas, resultados, bitácora, usuarios y permisos (privacidad, Ley N.° 29733, y exactitud de la auditoría) |
 | Claves | Con espacio de nombres y versión, por ejemplo `sigh:cie10:v1:{codigo}` |

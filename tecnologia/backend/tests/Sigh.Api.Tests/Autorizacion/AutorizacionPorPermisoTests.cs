@@ -6,7 +6,7 @@ using Sigh.Api.Tests.Soporte;
 namespace Sigh.Api.Tests.Autorizacion;
 
 /// <summary>
-/// SC-001 y EQ-04: para cada uno de los 8 roles y cada uno de los 13 permisos, la API permite solo lo
+/// SC-001 y EQ-04: para cada uno de los 8 roles y cada uno de los 14 permisos, la API permite solo lo
 /// que concede la matriz fija y rechaza el 100 % de lo demás (FR-012, historia 3).
 /// </summary>
 public sealed class AutorizacionPorPermisoTests(FabricaApiPruebasCompartida compartida)
@@ -57,7 +57,7 @@ public sealed class AutorizacionPorPermisoTests(FabricaApiPruebasCompartida comp
     }
 }
 
-/// <summary>Un solo host para las 104 combinaciones, para que la prueba sea rápida.</summary>
+/// <summary>Un solo host para las 112 combinaciones, para que la prueba sea rápida.</summary>
 public sealed class FabricaApiPruebasCompartida : IDisposable
 {
     public FabricaApiPruebas Fabrica { get; } = new();
