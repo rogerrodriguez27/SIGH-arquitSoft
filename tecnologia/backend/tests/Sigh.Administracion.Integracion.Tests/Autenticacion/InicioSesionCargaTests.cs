@@ -18,6 +18,7 @@ namespace Sigh.Administracion.Integracion.Tests.Autenticacion;
 /// SC-007 (EQ-01): con 100 usuarios iniciando sesión a la vez, el 95 % de los inicios responde en 2 s o
 /// menos. Usa los adaptadores reales (PostgreSQL, PasswordHasher y JWT) registrados como en la API.
 /// </summary>
+[Collection(ColeccionRendimiento.Nombre)]
 [Trait("Category", "Integracion")]
 public sealed class InicioSesionCargaTests : IClassFixture<PostgresFixture>
 {

@@ -13,6 +13,7 @@ namespace Sigh.Administracion.Integracion.Tests.Bitacora;
 /// SC-006 (research D8): con al menos 100 000 entradas ficticias, el 95 % de las consultas filtradas de
 /// la bitácora responde en 2 segundos o menos. Usa una base propia para no mezclar con otras pruebas.
 /// </summary>
+[Collection(ColeccionRendimiento.Nombre)]
 [Trait("Category", "Integracion")]
 public sealed class ConsultaBitacoraRendimientoTests : IClassFixture<PostgresFixture>
 {
