@@ -24,11 +24,11 @@ Cómo repetir las pruebas: [tecnologia/pruebas-calidad/README.md](../../tecnolog
 | Escenario | Atributo | ¿Aplica en este sprint? | Herramienta | Medida esperada | Resultado medido | Estado |
 |---|---|---|---|---|---|---|
 | EQ-01 | Rendimiento | Parcial: aún no hay operaciones clínicas; se miden el inicio de sesión y las operaciones protegidas del módulo | k6 + xUnit | p95 ≤ 2 s y < 1 % de errores con 100 usuarios simultáneos | Inicio de sesión: **p95 = 572 ms**. Operaciones: **p95 = 20 ms**. **0 %** de errores | ✅ Cumple |
-| EQ-02 | Escalabilidad | Parcial: con una instancia | k6 | Hasta 200 usuarios, p95 < 3 s y < 1 % de errores | **p95 = 17 ms**, **0 %** de errores, 332 peticiones/s con 200 usuarios | ✅ Cumple (1 instancia). La comparación con 2 instancias está pendiente |
+| EQ-02 | Escalabilidad | Parcial: con una instancia | k6 | Hasta 200 usuarios, p95 < 3 s y < 1 % de errores | **p95 = 17 ms**, **0 %** de errores, 332 peticiones/s con 200 usuarios | ✅ Cumple (1 instancia). La comparación con 2 está en las [evidencias del Sprint 3](05-evidencias-sprint-3.md) |
 | EQ-03 | Disponibilidad | Parcial: reinicio de la API (APIPERU aún no existe) | PowerShell + Docker | Recuperación automática en 60 s o menos | **2,2 s** en los 3 intentos | ✅ Cumple |
 | EQ-04 | Seguridad (confidencialidad) | Sí | k6 + xUnit | 100 % de los intentos no autorizados rechazados y registrados | **54/54** rechazados en el sistema desplegado; **104/104** combinaciones rol × permiso en xUnit; cada 403 queda como `ACCESO_DENEGADO` | ✅ Cumple |
 | EQ-05 | Seguridad (integridad) | No: los registros clínicos firmados llegan con la HCE | — | — | La misma técnica ya protege la bitácora (ver la nota) | ⏳ Pendiente |
-| EQ-06 | Aislamiento de cargas | No: aún no hay datamart ni ETL | — | — | — | ⏳ Pendiente |
+| EQ-06 | Aislamiento de cargas | No: en el Sprint 2 no había datamart ni ETL | — | — | — | Medido en el [Sprint 3](05-evidencias-sprint-3.md) |
 | EQ-07 | Recuperabilidad | No: backups en S3 en el despliegue en AWS | — | — | — | ⏳ Pendiente |
 | EQ-08 | Observabilidad | No: Prometheus y Grafana aún no están desplegados | — | — | — | ⏳ Pendiente |
 | EQ-09 | Mantenibilidad | Parcial: reglas de dependencia | xUnit | Cambios concentrados en su capa o módulo | La prueba de arquitectura verifica la regla de dependencia; los otros módulos solo ven `IServicioBitacora` | ✅ Cumple lo aplicable |
@@ -86,11 +86,8 @@ con 200 usuarios y después baja.
 | Errores | **0 %** |
 | CPU y memoria con 200 usuarios | API: 77 % de CPU y 143 MiB · PostgreSQL: 46 % de CPU y 235 MiB |
 
-**Pendiente:** la comparación con **dos instancias** de la API. La API ya no guarda estado (JWT,
-DA07), así que puede duplicarse, pero hace falta un balanceador de carga que reparta las peticiones,
-y `docs/` todavía no lo define. Según el principio XII, primero debe documentarse en la arquitectura.
-Antes de duplicar la API también hay que ajustar las conexiones (ver
-[02-analisis-base-de-datos-y-cache.md](02-analisis-base-de-datos-y-cache.md#conexiones)).
+**Dos instancias:** se midió en el Sprint 3, con Caddy (el proxy de la arquitectura) repartiendo las
+peticiones. Los resultados están en [05-evidencias-sprint-3.md](05-evidencias-sprint-3.md).
 
 ## EQ-03. Disponibilidad: caída de la API
 

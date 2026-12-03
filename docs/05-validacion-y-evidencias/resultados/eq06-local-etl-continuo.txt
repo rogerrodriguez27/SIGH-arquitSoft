@@ -1,0 +1,37 @@
+Datos ficticios creados: {'pacientes': 150, 'atenciones': 508, 'casos del brote': 18}
+== sin ETL (cargas completadas: 0)
+    checks_failed......: 0.00%   0 out of 9600
+      { fase:medicion }..................: avg=8.56ms  min=877.68µs med=7.66ms max=96.09ms p(90)=14.75ms p(95)=21.51ms
+      { operacion:buscar-paciente }......: avg=2.99ms  min=877.68µs med=1.69ms max=66.07ms p(90)=4.24ms  p(95)=8.36ms 
+      { operacion:consultar-historia }...: avg=14.57ms min=7.15ms   med=10.6ms max=96.09ms p(90)=21.25ms p(95)=40.62ms
+      { operacion:emitir-receta }........: avg=7.81ms  min=5.13ms   med=7.61ms max=15ms    p(90)=9.43ms  p(95)=10.16ms
+      { operacion:registrar-atencion }...: avg=7.1ms   min=4.54ms   med=6.69ms max=16.16ms p(90)=9.25ms  p(95)=10.39ms
+      { fase:medicion }..................: 0.00%  0 out of 9603
+    http_reqs............................: 9904   72.444812/s
+== con ETL (cargas completadas: 615)
+    checks_failed......: 0.00%   0 out of 9542
+      { fase:medicion }..................: avg=9.72ms  min=923.63µs med=7.58ms  max=254.82ms p(90)=13.81ms p(95)=18.43ms
+      { operacion:buscar-paciente }......: avg=3.83ms  min=923.63µs med=1.74ms  max=198.18ms p(90)=3.1ms   p(95)=5.12ms 
+      { operacion:consultar-historia }...: avg=16.49ms min=7.72ms   med=11.39ms max=254.82ms p(90)=18.05ms p(95)=33.76ms
+      { operacion:emitir-receta }........: avg=7.98ms  min=5.46ms   med=7.87ms  max=14.23ms  p(90)=9.42ms  p(95)=9.94ms 
+      { operacion:registrar-atencion }...: avg=6.94ms  min=4.82ms   med=6.87ms  max=13.95ms  p(90)=8.27ms  p(95)=8.92ms 
+      { fase:medicion }..................: 0.00%  0 out of 9545
+    http_reqs............................: 9846   72.129914/s
+== con ETL (cargas completadas: 638)
+    checks_failed......: 0.00%   0 out of 9558
+      { fase:medicion }..................: avg=11.09ms min=920.99µs med=7.46ms  max=166.72ms p(90)=15.26ms p(95)=28.43ms
+      { operacion:buscar-paciente }......: avg=3.04ms  min=920.99µs med=1.76ms  max=34.15ms  p(90)=5.79ms  p(95)=11.14ms
+      { operacion:consultar-historia }...: avg=20.72ms min=8.4ms    med=12.05ms max=166.72ms p(90)=37.91ms p(95)=87.1ms 
+      { operacion:emitir-receta }........: avg=7.52ms  min=5.47ms   med=7.42ms  max=16.64ms  p(90)=8.48ms  p(95)=8.95ms 
+      { operacion:registrar-atencion }...: avg=6.57ms  min=4.71ms   med=6.62ms  max=9.87ms   p(90)=7.5ms   p(95)=7.8ms  
+      { fase:medicion }..................: 0.00%  0 out of 9561
+    http_reqs............................: 9862   71.993111/s
+== sin ETL (cargas completadas: 0)
+    checks_failed......: 0.00%   0 out of 9658
+      { fase:medicion }..................: avg=9.47ms  min=906.63µs med=6.81ms  max=105.23ms p(90)=16ms    p(95)=26.02ms
+      { operacion:buscar-paciente }......: avg=2.68ms  min=906.63µs med=1.6ms   max=49.03ms  p(90)=3.65ms  p(95)=7.82ms 
+      { operacion:consultar-historia }...: avg=17.47ms min=8.51ms   med=12.37ms max=105.23ms p(90)=29.23ms p(95)=53.38ms
+      { operacion:emitir-receta }........: avg=6.79ms  min=4.86ms   med=6.61ms  max=14.16ms  p(90)=7.9ms   p(95)=8.67ms 
+      { operacion:registrar-atencion }...: avg=6.4ms   min=4.32ms   med=6.22ms  max=41.16ms  p(90)=7.62ms  p(95)=8.21ms 
+      { fase:medicion }..................: 0.00%  0 out of 9661
+    http_reqs............................: 9962   73.19083/s

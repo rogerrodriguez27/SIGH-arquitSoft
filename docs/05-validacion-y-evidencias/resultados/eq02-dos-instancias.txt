@@ -1,0 +1,46 @@
+== 1 instancia(s), CPU por instancia: sin límite
+    ✓ 'p(95)<3000' p(95)=10.56ms
+    ✓ 'rate<0.01' rate=0.00%
+    checks_failed......: 0.00%   0 out of 77541
+      { fase:medicion }............: avg=4.6ms  min=35.05µs med=3.99ms max=60.57ms p(90)=8.39ms p(95)=10.56ms
+      { fase:medicion }............: 0.00%  0 out of 77541
+    http_reqs......................: 78142  338.354619/s
+Uso medio con 200 usuarios (CPU, memoria):
+  sighsimulacro-api-1 72% 160.3MiB
+  sighsimulacro-postgres-1 40% 167.5MiB
+  sighsimulacro-proxy-1 36% 87.97MiB
+== 2 instancia(s), CPU por instancia: sin límite
+    ✓ 'p(95)<3000' p(95)=8ms
+    ✓ 'rate<0.01' rate=0.00%
+    checks_failed......: 0.00%   0 out of 77610
+      { fase:medicion }............: avg=4.06ms min=-247522ns med=3.84ms max=53.75ms  p(90)=6.77ms p(95)=8ms   
+      { fase:medicion }............: 0.00%  0 out of 77610
+    http_reqs......................: 78211  336.966321/s
+Uso medio con 200 usuarios (CPU, memoria):
+  sighsimulacro-api-1 45% 123.6MiB
+  sighsimulacro-api-2 45% 123.3MiB
+  sighsimulacro-postgres-1 40% 150.5MiB
+  sighsimulacro-proxy-1 36% 67.5MiB
+== 1 instancia(s), CPU por instancia: 0.5
+    ✓ 'p(95)<3000' p(95)=200.12ms
+    ✓ 'rate<0.01' rate=0.00%
+    checks_failed......: 0.00%   0 out of 72345
+      { fase:medicion }............: avg=58.89ms min=571.11µs med=10.88ms max=1.77s p(90)=110.59ms p(95)=200.12ms
+      { fase:medicion }............: 0.00%  0 out of 72345
+    http_reqs......................: 72946  269.516301/s
+Uso medio con 200 usuarios (CPU, memoria):
+  sighsimulacro-api-1 44% 123.6MiB
+  sighsimulacro-postgres-1 34% 179.3MiB
+  sighsimulacro-proxy-1 30% 72.89MiB
+== 2 instancia(s), CPU por instancia: 0.5
+    ✓ 'p(95)<3000' p(95)=59.54ms
+    ✓ 'rate<0.01' rate=0.00%
+    checks_failed......: 0.00%   0 out of 76302
+      { fase:medicion }............: avg=12.72ms min=536.85µs med=4.21ms max=1.46s p(90)=18.74ms p(95)=59.54ms
+      { fase:medicion }............: 0.00%  0 out of 76302
+    http_reqs......................: 76903  303.984635/s
+Uso medio con 200 usuarios (CPU, memoria):
+  sighsimulacro-api-1 42% 125.9MiB
+  sighsimulacro-api-2 46% 117.6MiB
+  sighsimulacro-postgres-1 42% 296.5MiB
+  sighsimulacro-proxy-1 37% 70.78MiB

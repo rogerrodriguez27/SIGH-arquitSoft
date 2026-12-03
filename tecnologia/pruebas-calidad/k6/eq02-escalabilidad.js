@@ -1,7 +1,6 @@
 // EQ-02 (escalabilidad, AC02): la carga aumenta de forma progresiva hasta 200 usuarios simultáneos.
 // Medida: el 95 % de las respuestas por debajo de 3 s y menos del 1 % de errores técnicos.
-// Se ejecuta con una instancia de la API. La comparación con dos instancias queda pendiente: docs/ aún
-// no define el balanceador de carga que las repartiría (principio XII).
+// operacion/simulacros/escalabilidad.sh la repite con una y con dos instancias de la API detrás de Caddy.
 import { sleep } from 'k6';
 import { crearUsuarioListo, operacionesFrecuentes, prefijoEjecucion, tokenAdministrador } from './lib/comun.js';
 

@@ -18,7 +18,7 @@ Resultados medidos el 02/12/2026 con el sistema completo en Docker Compose (Wind
 | EQ-09 Mantenibilidad | Cambios aislados; alerta desactivable | Con `alerta` detenida, la API responde con normalidad. Identidad real y simulada intercambiables | ✅ | `docker compose stop alerta` |
 | EQ-10 Notificaciones | 100 % en bandeja; 95 % entregado en 10 s; 0 % de fallas clínicas | **813 de 813** en la bandeja; p95 = **1,99 s** hasta tomarlas para enviar; 0 errores clínicos | ✅ Parcial | `carga-clinica.sh` |
 | EQ-11 Credenciales | 0 en el repositorio | Búsqueda automática en cada cambio, en verde | ✅ | CI |
-| EQ-02 Escalabilidad | Comparar 1 y 2 instancias | No medido: `docs/` no define un balanceador | ⏳ Pendiente | — |
+| EQ-02 Escalabilidad | 200 usuarios: p95 < 3 s y < 1 % de errores; mejora al agregar una instancia | Con media CPU por instancia, el p95 baja de **200 a 60 ms** con la segunda; 0 % de errores en todos los casos | ✅ | `escalabilidad.sh` |
 
 Los guiones están en [tecnologia/operacion/simulacros](../../tecnologia/operacion/simulacros). Crean un proyecto Docker
 propio y lo eliminan al terminar. Salida de k6: [resultados/eq01-eq06-eq10-clinico.txt](resultados/eq01-eq06-eq10-clinico.txt).
@@ -42,6 +42,26 @@ sin parar y k6 en la misma máquina**: es un caso más exigente que el uso real.
 procesadores los 100 cálculos hacen cola: todos entran, pero el 95 % tarda hasta 9,4 s. Cumplir 2 s pide más procesadores,
 por encima del presupuesto (RC05), o debilitar el cifrado de las contraseñas, que se descarta. El margen es de solo 0,6 s,
 medido con el ETL y k6 en la misma máquina. Los 2 s de EQ-01 siguen vigentes para las operaciones clínicas, que cumplen.
+
+## EQ-02: una y dos instancias de la API (local, 03/12/2026)
+
+Carga progresiva hasta 200 usuarios simultáneos, con el mismo código y una base nueva en cada caso. Caddy, el proxy de la
+arquitectura, reparte las peticiones entre las instancias. Cada instancia abre hasta 60 conexiones a PostgreSQL.
+
+| CPU por instancia | Instancias | Peticiones | p95 | Errores | CPU de cada API con 200 usuarios |
+|---|---|---|---|---|---|
+| Sin límite | 1 | 77 541 | 10,6 ms | 0 % | 72 % |
+| Sin límite | 2 | 77 610 | 8,0 ms | 0 % | 45 % y 45 % |
+| 0,5 | 1 | 72 345 | 200 ms | 0 % | 44 % |
+| 0,5 | 2 | 76 302 | 60 ms | 0 % | 42 % y 46 % |
+
+- Sin límite, una instancia atiende a los 200 usuarios con holgura, así que la segunda casi no cambia el tiempo: reparte la
+  CPU. El límite de 0,5 se puso a propósito para acercar la API a la saturación y ver el efecto de agregar capacidad.
+- Es una sola pasada por caso y con operaciones de Administración. Las 1000 sesiones del escenario no se midieron.
+- **Producción sigue con una instancia.** El servidor tiene 2 procesadores compartidos con todo el sistema: duplicar la API
+  allí no agrega procesadores, y no se midió. Para hacerlo en un servidor mayor se usa la configuración de `escalabilidad.yml`.
+
+Salida: [resultados/eq02-dos-instancias.txt](resultados/eq02-dos-instancias.txt).
 
 ## Notas
 
