@@ -8,6 +8,7 @@ contra el sistema desplegado. Resultados medidos: [01-evidencias-atributos-calid
 | `k6/eq01-rendimiento.js` | EQ-01, SC-007 | 100 inicios de sesión simultáneos y 100 usuarios trabajando 2 minutos: p95 ≤ 2 s y < 1 % de errores |
 | `k6/eq02-escalabilidad.js` | EQ-02 | Carga progresiva hasta 200 usuarios: p95 < 3 s y < 1 % de errores |
 | `k6/eq04-seguridad.js` | EQ-04, SC-001 | 100 % de los accesos no autorizados (sin sesión, token manipulado, rol sin permiso) rechazados sin exponer información |
+| `k6/eq01-clinico.js` | EQ-01, EQ-06, EQ-10 | Operaciones clínicas de 100 médicos con el ETL en marcha. Se ejecuta con `bash tecnologia/operacion/simulacros/carga-clinica.sh` |
 | `eq03-reinicio-api.ps1` | EQ-03 | La API se recupera sola en 60 s o menos tras una caída |
 | `ejecutar-k6.ps1` | — | Ejecuta una prueba k6 con Docker y guarda los resultados sin credenciales |
 

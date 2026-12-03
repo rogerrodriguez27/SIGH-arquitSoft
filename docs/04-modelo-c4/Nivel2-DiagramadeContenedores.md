@@ -39,7 +39,9 @@ Abrir la caja «SIGH» del nivel 1 y mostrar los **contenedores** que la forman:
 | **Datamart analítico** | PostgreSQL (`sigh_olap`) | Almacena la información agregada para el análisis, separada físicamente de la operación clínica | Hechos y dimensiones (diagnóstico, zona, periodo) y alertas epidemiológicas |
 | **Alerta epidemiológica** | Python + cron | Analiza el datamart para detectar aumentos inusuales de diagnósticos y registra las alertas | Ninguno propio; lee y escribe en el datamart |
 | **Metabase** | Metabase (BI) | Muestra dashboards e indicadores para directivos y epidemiología | Ninguno propio; consulta el datamart |
-| **Monitoreo** | Prometheus + Grafana | Recolecta métricas y logs de los contenedores para detectar fallas | Métricas y logs técnicos |
+| **Monitoreo** | Prometheus + Grafana (con Loki y Alloy para los logs, y blackbox y node-exporter) | Recolecta métricas y logs de los contenedores para detectar fallas | Métricas y logs técnicos |
+| **Copias de seguridad** | pgBackRest | Copia la base transaccional a S3: completa cada día y su WAL de forma continua | Copias cifradas de `sigh_oltp` |
+| **Proxy** | Caddy | Único punto de entrada: TLS automático y reparto entre la web, la API, Metabase y Grafana | Certificados y log de acceso |
 
 ---
 
@@ -61,6 +63,57 @@ Abrir la caja «SIGH» del nivel 1 y mostrar los **contenedores** que la forman:
 | Alerta epidemiológica | Datamart analítico | Lee los datos agregados y registra las alertas | SQL sobre TCP |
 | Metabase | Datamart analítico | Consulta los datos para los dashboards | SQL sobre TCP |
 | Monitoreo | API SIGH y demás contenedores | Recolecta métricas | HTTP |
+| Proxy | Aplicación web, API SIGH, Metabase y Monitoreo | Entrega las peticiones del navegador | HTTP en la red interna de Docker |
+| Copias de seguridad | Base transaccional y AWS S3 | Copia y restaura `sigh_oltp` | Archivos y HTTPS (rol de la instancia) |
+
+---
+
+## Diagrama de despliegue (Sprint 3)
+
+Cómo quedan los contenedores en AWS. La imagen de la sección 2 es la vista lógica; este diagrama es la vista física.
+
+```mermaid
+flowchart TB
+    U["Navegador del personal<br/>(SPA + Service Worker)"]
+    subgraph AWS["AWS"]
+        subgraph EC2["EC2 t3.medium · Ubuntu 24.04 · Security Group 80/443 · Fail2ban"]
+            subgraph D["Docker Compose (red interna)"]
+                CADDY["caddy<br/>TLS y proxy"]
+                WEB["web<br/>nginx + React"]
+                API["api<br/>ASP.NET Core 10"]
+                REDIS[("redis")]
+                OLTP[("postgres<br/>sigh_oltp")]
+                COP["copias<br/>pgBackRest"]
+                ETL["etl<br/>Python + cron"]
+                ALE["alerta<br/>Python + cron"]
+                OLAP[("olap<br/>sigh_olap")]
+                MB["metabase"]
+                MON["prometheus · loki · alloy<br/>blackbox · node-exporter"]
+                GRA["grafana"]
+            end
+        end
+        S3[("S3<br/>copias cifradas")]
+    end
+    PERU["APIPERU"]
+    PUSH["Servicio Web Push"]
+
+    U -->|HTTPS| CADDY
+    CADDY --> WEB & API & MB & GRA
+    API --> OLTP & REDIS
+    API -->|solo lectura| OLAP
+    API -->|HTTPS + token| PERU
+    API -->|HTTPS + VAPID| PUSH
+    PUSH -.-> U
+    ETL -->|lee columnas permitidas| OLTP
+    ETL -->|carga| OLAP
+    ALE --> OLAP
+    ALE -->|endpoint interno| API
+    MB -->|solo lectura| OLAP
+    OLTP --- COP
+    COP -->|rol de la instancia| S3
+    MON -->|métricas y logs| API
+    GRA --> MON
+```
 
 ---
 
@@ -89,6 +142,6 @@ Abrir la caja «SIGH» del nivel 1 y mostrar los **contenedores** que la forman:
 | Metabase y procesos analíticos → Datamart | Usuario de base de datos con permisos limitados al datamart; sin acceso a la base transaccional, excepto el ETL en modo lectura |
 | API → Servicio APIPERU | Token en la variable de entorno `ApiPeru__Token`, nunca en el repositorio ni en el navegador (ADR-012) |
 | API → Servicio Web Push | Mensajes firmados con las claves VAPID (secretos) y sin datos clínicos (RC19) |
-| Acceso externo a la instancia EC2 | AWS WAF en capa básica, Security Groups y Fail2ban como IDS ligero |
+| Acceso externo a la instancia EC2 | Security Groups y Fail2ban como IDS ligero. AWS WAF en capa básica es opcional: exige CloudFront o un balanceador delante de la instancia ([despliegue](../06-despliegue-y-operacion/01-despliegue-aws.md#4-seguridad-del-despliegue)) |
 
 ---

@@ -1,6 +1,7 @@
 // Raíz de composición del monolito modular (docs §6.5).
 using System.Diagnostics;
 using System.Text.Json.Serialization;
+using Prometheus;
 using Sigh.Administracion.Aplicacion.AdministradorInicial;
 using Sigh.Administracion.Aplicacion.Autenticacion.CambiarContrasena;
 using Sigh.Administracion.Aplicacion.Autenticacion.IniciarSesion;
@@ -105,6 +106,7 @@ builder.Services.AgregarDocumentacionOpenApi();
 
 var app = builder.Build();
 
+app.UseHttpMetrics(o => o.ReduceStatusCodeCardinality());              // por ruta, sin identificadores (spec 008)
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseCors(PoliticaCors);
@@ -114,6 +116,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapHealthChecks("/salud").AllowAnonymous();
+app.MapMetrics().AllowAnonymous();                                     // /metrics: solo red interna, el proxy no lo expone
 
 if (app.Configuration.GetValue("BaseDatos:AplicarMigraciones", true))
 {

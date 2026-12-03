@@ -1,0 +1,3 @@
+apiVersion: 1
+providers:
+  - { name: SIGH, type: file, options: { path: /var/lib/grafana/tableros } }

@@ -93,5 +93,5 @@ public sealed class InventarioTests
     [Fact]
     public void El_dominio_solo_referencia_la_biblioteca_base_y_Sigh_Compartido() =>
         Assert.DoesNotContain(typeof(Lote).Assembly.GetReferencedAssemblies(),
-            a => !a.Name!.StartsWith("System", StringComparison.Ordinal) && a.Name is not "Sigh.Compartido");
+            a => !a.Name!.StartsWith("System", StringComparison.Ordinal) && a.Name is not ("Sigh.Compartido" or "netstandard"));
 }

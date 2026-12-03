@@ -42,10 +42,10 @@
 <text x="1606" y="272" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">RepositorioHistoriasEfCore.cs</text>
 <text x="1606" y="300" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">RepositorioHistoriasEnMemoria.cs</text>
 <text x="1582" y="328" font-size="14.5" font-weight="normal" text-anchor="start" fill="#4a5568">Auditoria/</text>
-<text x="1606" y="356" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">BitacoraAuditoriaEfCore.cs</text>
+<text x="1606" y="356" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">BitacoraAuditoriaAdministracion.cs</text>
 <text x="1582" y="384" font-size="14.5" font-weight="normal" text-anchor="start" fill="#4a5568">Catalogos/</text>
-<text x="1606" y="412" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">CatalogoCie10Administracion.cs</text>
-<text x="1606" y="440" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">CatalogoCie10EnCache.cs</text>
+<text x="1606" y="412" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">CatalogosAdministracion.cs</text>
+<text x="1606" y="440" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">CatalogosEnCache.cs</text>
 <text x="1582" y="468" font-size="14.5" font-weight="normal" text-anchor="start" fill="#1d2533">DependencyInjection.cs</text>
 <polyline points="440,348 528,348" fill="none" stroke="#3d4656" stroke-width="2.2" stroke-dasharray="9,6" marker-end="url(#o)"/>
 <text x="484" y="334" font-size="15" font-weight="normal" text-anchor="middle" fill="#5a6578">«referencia»</text>

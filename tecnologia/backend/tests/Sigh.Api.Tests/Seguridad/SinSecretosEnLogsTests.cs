@@ -73,3 +73,20 @@ public sealed class SinSecretosEnLogsTests : IDisposable
         }
     }
 }
+
+/// <summary>/metrics agrupa por ruta: no lleva identificadores de pacientes ni de registros (spec 008, FR-006).</summary>
+public sealed class MetricasSinDatosTests
+{
+    [Fact]
+    public async Task Las_metricas_usan_la_plantilla_de_la_ruta()
+    {
+        using var fabrica = new Soporte.FabricaApiPruebas();
+        var paciente = Guid.NewGuid();
+        await fabrica.ClienteConToken(fabrica.Tokens.ParaRoles(Administracion.Dominio.Roles.CodigoRol.Medico)).GetAsync($"/api/v1/pacientes/{paciente}/historia");
+
+        var metricas = await fabrica.CreateClient().GetStringAsync("/metrics");
+
+        Assert.Contains("http_request_duration_seconds", metricas);
+        Assert.DoesNotContain(paciente.ToString(), metricas);
+    }
+}

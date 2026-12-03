@@ -158,7 +158,7 @@ src/
 | 1 | Cliente web → `AtencionesController` | `POST /api/v1/pacientes/{id}/atenciones` con `evolucion`, `codigosCie10`, `tratamiento` y el token JWT; el middleware valida el rol Médico (RN-03) | Presentación |
 | 2 | `AtencionesController` → `RegistrarAtencionCasoUso` | `EjecutarAsync(comando)`; el `medicoId` se toma del token, no del cuerpo de la petición | Presentación → Aplicación |
 | 3 | `RegistrarAtencionCasoUso` → `IRepositorioHistorias` | `ObtenerPorPacienteAsync(pacienteId)`; consulta la historia en PostgreSQL (RN-01) | Aplicación → Dominio (interfaz) |
-| 4 | `RegistrarAtencionCasoUso` → `ICatalogoCie10` | `ExisteCodigoAsync(codigo)` por cada diagnóstico; busca primero en Redis y, si no está, en PostgreSQL (RN-02) | Aplicación → Dominio (interfaz) |
+| 4 | `RegistrarAtencionCasoUso` → `ICatalogoCie10` | `BuscarAsync(codigo)` por cada diagnóstico; busca primero en Redis y, si no está, en PostgreSQL (RN-02) | Aplicación → Dominio (interfaz) |
 | 5 | `RegistrarAtencionCasoUso` → `HistoriaClinica` | `RegistrarAtencion(...)`; se crea la atención en estado BORRADOR | Aplicación → Dominio |
 | 6 | `RegistrarAtencionCasoUso` → `Atencion` | `Firmar(medicoId)`; pasa a estado FIRMADA y ya no puede modificarse (RN-02, RN-04) | Aplicación → Dominio |
 | 7–8 | `RegistrarAtencionCasoUso` → `IRepositorioHistorias` → PostgreSQL | `GuardarAtencionAsync(atencion)`; `INSERT` de la atención y sus diagnósticos | Aplicación → Infraestructura → BD |
@@ -169,6 +169,10 @@ src/
 
 ## 6. Código de referencia
 
+> **Referencia del Sprint 1.** El código implementado está en `tecnologia/backend/src/Modulos/Hce/` y mejora estos
+> fragmentos: `ICatalogoCie10.BuscarAsync` devuelve el diagnóstico con su descripción vigente, la caché usa
+> `ICacheCompartida` y el guardado va en una transacción con la bitácora.
+>
 > Fragmentos de referencia en C# / .NET para el módulo HCE. Sirven como ejemplo de estilo para las especificaciones SDD; el código definitivo se genera con Claude Code a partir de las especificaciones de cada módulo.
 
 ### 6.1 Dominio · entidades e interfaces

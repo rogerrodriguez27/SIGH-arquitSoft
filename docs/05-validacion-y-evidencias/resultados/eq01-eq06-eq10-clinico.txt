@@ -1,0 +1,47 @@
+Datos ficticios creados: {'pacientes': 150, 'atenciones': 508, 'casos del brote': 18}
+  █ THRESHOLDS 
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+    http_req_duration{fase:medicion}
+    ✓ 'p(95)<2000' p(95)=23.43ms
+    http_req_duration{operacion:buscar-paciente}
+    ✓ 'p(95)<2000' p(95)=9.07ms
+    http_req_duration{operacion:consultar-historia}
+    ✓ 'p(95)<2000' p(95)=35.91ms
+    http_req_duration{operacion:emitir-receta}
+    ✓ 'p(95)<2000' p(95)=11.58ms
+    http_req_duration{operacion:registrar-atencion}
+    ✓ 'p(95)<2000' p(95)=10.94ms
+    http_req_failed{fase:medicion}
+    ✓ 'rate<0.01' rate=0.00%
+  █ TOTAL RESULTS 
+    checks_total.......: 9564    69.071473/s
+    checks_succeeded...: 100.00% 9564 out of 9564
+    checks_failed......: 0.00%   0 out of 9564
+    ✓ buscar → 200
+    ✓ historia → 200
+    ✓ atención → 201
+    ✓ receta → 201
+    HTTP
+    http_req_duration....................: avg=13.92ms min=998.28µs med=7.99ms  max=388.49ms p(90)=18.05ms p(95)=41.68ms
+      { expected_response:true }.........: avg=13.92ms min=998.28µs med=7.99ms  max=388.49ms p(90)=18.05ms p(95)=41.68ms
+      { fase:medicion }..................: avg=12.64ms min=998.28µs med=7.83ms  max=388.49ms p(90)=14.95ms p(95)=23.43ms
+      { operacion:buscar-paciente }......: avg=5.22ms  min=998.28µs med=1.91ms  max=185.85ms p(90)=5.23ms  p(95)=9.07ms 
+      { operacion:consultar-historia }...: avg=20.04ms min=6.5ms    med=10.24ms max=388.49ms p(90)=20.66ms p(95)=35.91ms
+      { operacion:emitir-receta }........: avg=14.04ms min=5.41ms   med=8.17ms  max=323.8ms  p(90)=10.37ms p(95)=11.58ms
+      { operacion:registrar-atencion }...: avg=11.23ms min=4.99ms   med=7.35ms  max=212.56ms p(90)=9.93ms  p(95)=10.94ms
+    http_req_failed......................: 0.00%  0 out of 9868
+      { fase:medicion }..................: 0.00%  0 out of 9567
+    http_reqs............................: 9868   71.266969/s
+    EXECUTION
+    iteration_duration...................: avg=3.03s   min=3s       med=3.01s   max=3.95s    p(90)=3.03s   p(95)=3.06s  
+    iterations...........................: 4000   28.888111/s
+    vus..................................: 30     min=0         max=100
+    vus_max..............................: 100    min=100       max=100
+    NETWORK
+    data_received........................: 93 MB  671 kB/s
+    data_sent............................: 6.9 MB 50 kB/s
+Cargas del ETL completadas durante la prueba: 589
+Conexiones abiertas a sigh_oltp (límite de PostgreSQL: 100): 61
+Avisos | recetas emitidas por k6 | p95 en segundos desde el evento hasta el envío push | sin procesar
+782|782|1.99|0

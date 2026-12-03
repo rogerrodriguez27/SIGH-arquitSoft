@@ -3,21 +3,58 @@
 #   docker compose --env-file ../.env up --build
 # Los valores reales vienen del archivo .env de la raíz (copiado de .env.example); nunca de este archivo.
 
+include:
+  - docker-compose.monitoreo.yml
+
+# Copias de seguridad (EQ-07): en local van a un volumen; en AWS, a S3 (docker-compose.produccion.yml).
+x-copias: &copias
+  PGBACKREST_STANZA: sigh
+  PGBACKREST_PG1_PATH: /var/lib/postgresql/data
+  PGBACKREST_PG1_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
+  PGBACKREST_PG1_DATABASE: ${POSTGRES_DB:-sigh_oltp}
+  PGBACKREST_REPO1_PATH: /var/lib/pgbackrest
+  PGBACKREST_REPO1_RETENTION_FULL: "7"
+  PGBACKREST_START_FAST: "y"
+  PGBACKREST_LOG_LEVEL_CONSOLE: info
+  PGBACKREST_LOG_LEVEL_FILE: "off"
+
 services:
   postgres:
-    image: postgres:17
+    build: ./operacion/postgres
+    image: sigh-postgres
     restart: always
+    command: ["postgres", "-c", "archive_mode=on", "-c", "archive_timeout=300", "-c", "archive_command=pgbackrest archive-push %p"]
     environment:
+      <<: *copias
       POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en .env}
       POSTGRES_DB: ${POSTGRES_DB:-sigh_oltp}
     volumes:
       - datos-postgres:/var/lib/postgresql/data
+      - socket-postgres:/var/run/postgresql
+      - copias-postgres:/var/lib/pgbackrest
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  copias:
+    image: sigh-postgres
+    restart: always
+    user: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *copias
+      PGUSER: ${POSTGRES_USER}
+      PGDATABASE: ${POSTGRES_DB:-sigh_oltp}
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+      - socket-postgres:/var/run/postgresql
+      - copias-postgres:/var/lib/pgbackrest
+    entrypoint: ["copias.sh"]
 
   redis:
     image: redis:8-alpine
@@ -133,6 +170,7 @@ services:
       ETL_ORIGEN: host=postgres dbname=${POSTGRES_DB:-sigh_oltp} user=sigh_etl password=${ETL_PASSWORD}
       ETL_DESTINO: host=olap dbname=sigh_olap user=sigh_carga password=${CARGA_PASSWORD}
     command: ["etl.py", "*/15 * * * *"]
+    healthcheck: { test: ["CMD", "pgrep", "crond"], interval: 30s, timeout: 5s, retries: 3, start_period: 60s }
 
   # Independiente del resto: puede detenerse sin afectar al sistema (EQ-09).
   alerta:
@@ -146,6 +184,7 @@ services:
       ALERTA_URL_API: http://api:8080
       Interno__Token: ${Interno__Token:?Ejecute node tecnologia/scripts/generar-secretos.mjs}
     command: ["alerta.py", "5-59/15 * * * *"]
+    healthcheck: { test: ["CMD", "pgrep", "crond"], interval: 30s, timeout: 5s, retries: 3, start_period: 60s }
 
   metabase:
     image: metabase/metabase:v0.64.10
@@ -195,5 +234,7 @@ services:
     entrypoint: ["python", "semilla_demo.py"]
 
 volumes:
+  socket-postgres:
+  copias-postgres:
   datos-olap:
   datos-postgres:

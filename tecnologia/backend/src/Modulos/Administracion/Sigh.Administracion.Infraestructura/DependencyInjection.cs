@@ -30,10 +30,10 @@ public static class DependencyInjection
         IConfiguration configuracion)
     {
         // Piezas compartidas por todos los módulos (research D3). TryAdd: otro módulo puede registrarlas antes.
-        services.TryAddSingleton(_ => NpgsqlDataSource.Create(
+        services.TryAddSingleton(_ => NpgsqlDataSource.Create(LimitarConexiones(
             configuracion.GetConnectionString(NombreCadenaConexion)
             ?? throw new InvalidOperationException(
-                "Falta la variable de entorno ConnectionStrings__SighOltp.")));
+                "Falta la variable de entorno ConnectionStrings__SighOltp."))));
         services.TryAddScoped<ConexionOltp>();
         services.TryAddScoped<IUnidadDeTrabajo, UnidadDeTrabajoNpgsql>();
         services.TryAddScoped<IPublicadorEventos, PublicadorEventosEnMemoria>();
@@ -62,6 +62,18 @@ public static class DependencyInjection
         services.AddSingleton<IEmisorTokens, EmisorTokensJwt>();
 
         return services;
+    }
+
+    /// <summary>
+    /// PostgreSQL acepta 100 conexiones y Npgsql abre hasta 100: con carga, la API no dejaba entrar al ETL, a las
+    /// copias ni al administrador (spec 008). Si la cadena define otro máximo, se respeta.
+    /// </summary>
+    internal static string LimitarConexiones(string cadena)
+    {
+        var opciones = new NpgsqlConnectionStringBuilder(cadena);
+        if (opciones.MaxPoolSize == 100)
+            opciones.MaxPoolSize = 60;
+        return opciones.ConnectionString;
     }
 
     /// <summary>Redis es opcional y nunca detiene el arranque ni una operación (ADR-006, principio IV).</summary>

@@ -29,7 +29,7 @@ if (!valorDe('WebPush__PublicKey') !== !valorDe('WebPush__PrivateKey')) {
 definir('WebPush__PublicKey', ecdh.getPublicKey().toString('base64url'));
 definir('WebPush__PrivateKey', privada.toString('base64url'));
 for (const nombre of ['Interno__Token', 'OLAP_ADMIN_PASSWORD', 'ETL_PASSWORD', 'CARGA_PASSWORD', 'ALERTA_PASSWORD',
-  'LECTURA_PASSWORD', 'METABASE_DB_PASSWORD', 'METABASE_ADMIN_PASSWORD']) {
+  'LECTURA_PASSWORD', 'METABASE_DB_PASSWORD', 'METABASE_ADMIN_PASSWORD', 'GRAFANA_ADMIN_PASSWORD']) {
   definir(nombre, randomBytes(32).toString('base64url'));
 }
 writeFileSync(archivo, contenido);

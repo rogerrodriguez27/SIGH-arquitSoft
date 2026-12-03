@@ -29,7 +29,7 @@
 <line x1="1442" y1="156" x2="1442" y2="1420" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="7,6"/>
 <rect x="1564" y="92" width="200" height="64" rx="6" fill="#fff" stroke="#3d4656" stroke-width="2"/>
 <text x="1664" y="120" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">:IBitacoraAuditoria</text>
-<text x="1664" y="140" font-size="12" font-weight="normal" font-style="normal" text-anchor="middle" fill="#5a6578">BitacoraAuditoriaEfCore</text>
+<text x="1664" y="140" font-size="12" font-weight="normal" font-style="normal" text-anchor="middle" fill="#5a6578">BitacoraAuditoriaAdministracion</text>
 <line x1="1664" y1="156" x2="1664" y2="1420" stroke="#8a93a3" stroke-width="1.4" stroke-dasharray="7,6"/>
 <rect x="1786" y="92" width="200" height="64" rx="6" fill="#eef1f6" stroke="#5a6578" stroke-width="2"/>
 <text x="1886" y="120" font-size="14.5" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">Redis</text>
@@ -66,7 +66,7 @@
 <text x="600" y="398" font-size="14" font-weight="bold" font-style="normal" text-anchor="middle" fill="#1d2533">loop</text>
 <text x="670" y="400" font-size="13.5" font-weight="bold" font-style="normal" text-anchor="start" fill="#1d2533">[por cada código CIE-10]</text>
 <polyline points="562,420 990,420" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
-<text x="776.0" y="412" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">4. ExisteCodigoAsync(codigo)</text>
+<text x="776.0" y="412" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">4. BuscarAsync(codigo)</text>
 <polyline points="1006,445 1878,445" fill="none" stroke="#3d4656" stroke-width="1.7" marker-end="url(#fill)"/>
 <text x="1442.0" y="437" font-size="13" font-weight="normal" font-style="normal" text-anchor="middle" fill="#1d2533">GET codigo</text>
 <polyline points="1878,475 1006,475" fill="none" stroke="#3d4656" stroke-width="1.7" stroke-dasharray="7,5" marker-end="url(#open)"/>
