@@ -18,9 +18,9 @@ internal sealed class RepositorioCatalogosEfCore(AdministracionDbContext context
     {
         var consulta = contexto.ElementosCatalogo.AsNoTracking()
             .Where(e => e.Tipo == tipo && (incluirInactivos || e.Activo));
-        if (!string.IsNullOrEmpty(busqueda))
+        foreach (var palabra in (busqueda ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
-            var patron = $"%{busqueda.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
+            var patron = $"%{palabra.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_")}%";
             consulta = consulta.Where(e => EF.Functions.Like(e.TextoBusqueda, patron, "\\"));
         }
 
@@ -29,8 +29,9 @@ internal sealed class RepositorioCatalogosEfCore(AdministracionDbContext context
         return new Pagina<ElementoCatalogo>(elementos, pagina, tamano, total);
     }
 
-    public async Task<bool> EstaVacioAsync(CancellationToken ct = default) =>
-        !await contexto.ElementosCatalogo.AnyAsync(ct);
+    public async Task<IReadOnlySet<(TipoCatalogo Tipo, string Codigo)>> ListarClavesAsync(CancellationToken ct = default) =>
+        (await contexto.ElementosCatalogo.AsNoTracking().Select(e => new { e.Tipo, e.Codigo }).ToListAsync(ct))
+            .Select(e => (e.Tipo, e.Codigo)).ToHashSet();
 
     public Task AgregarAsync(IReadOnlyCollection<ElementoCatalogo> elementos, CancellationToken ct = default)
     {

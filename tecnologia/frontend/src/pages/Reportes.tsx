@@ -43,6 +43,8 @@ export function Reportes() {
         <button type="button" onClick={() => intentar(() => exportarCasos(filtro))}>Exportar CSV</button>
       </form>
       {error && <p role="alert" className="error">{error}</p>}
+      {!reporte && !error && <p className="vacio">Elija los filtros y pulse Consultar para ver los casos.</p>}
+      {reporte?.filas.length === 0 && <p className="vacio">No hay casos con esos filtros.</p>}
       {reporte && (
         <>
           <p role="status">

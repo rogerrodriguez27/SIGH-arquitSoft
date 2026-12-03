@@ -62,7 +62,7 @@ export function Inventario() {
           ))}
         </tbody>
       </table>
-      {lista.length === 0 && <p>El inventario está vacío.</p>}
+      {lista.length === 0 && <p className="vacio">El inventario está vacío.</p>}
     </main>
   );
 }

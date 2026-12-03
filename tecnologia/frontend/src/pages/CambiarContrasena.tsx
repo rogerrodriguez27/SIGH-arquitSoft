@@ -34,7 +34,7 @@ export function CambiarContrasena() {
   };
 
   return (
-    <main className="tarjeta">
+    <main className="contenido">
       <h1>Cambiar contraseña</h1>
       {obligatorio && (
         <p role="status" className="aviso">
@@ -42,7 +42,7 @@ export function CambiarContrasena() {
         </p>
       )}
       <p>Al menos 8 caracteres, con letras y números.</p>
-      <form onSubmit={enviar}>
+      <form onSubmit={enviar} className="panel">
         <label>
           Contraseña actual
           <input
@@ -80,9 +80,11 @@ export function CambiarContrasena() {
             {error}
           </p>
         )}
-        <button type="submit" disabled={enviando}>
-          {enviando ? 'Guardando…' : 'Cambiar contraseña'}
-        </button>
+        <div className="acciones">
+          <button type="submit" disabled={enviando}>
+            {enviando ? 'Guardando…' : 'Cambiar contraseña'}
+          </button>
+        </div>
       </form>
     </main>
   );

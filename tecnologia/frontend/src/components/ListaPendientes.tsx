@@ -69,7 +69,7 @@ export function ListaPendientes<T>({ titulo, vacio, accion, listar, consultar, d
           ))}
         </tbody>
       </table>
-      {lista.length === 0 && <p>{vacio}</p>}
+      {lista.length === 0 && <p className="vacio">{vacio}</p>}
     </main>
   );
 }

@@ -69,6 +69,9 @@ export function Pacientes() {
       {error && <p role="alert" className="error">{error}</p>}
       {registrando && <FormularioPaciente alTerminar={mostrar} alCancelar={() => setRegistrando(false)} />}
 
+      {!lista && !registrando && (
+        <p className="vacio">Busque al paciente por su documento, nombres o número de historia. Los resultados aparecerán aquí.</p>
+      )}
       {lista && (
         <table>
           <thead>
@@ -93,7 +96,7 @@ export function Pacientes() {
           </tbody>
         </table>
       )}
-      {lista?.length === 0 && <p>No hay pacientes con esa búsqueda.</p>}
+      {lista?.length === 0 && <p className="vacio">No hay pacientes con esa búsqueda.</p>}
     </main>
   );
 }

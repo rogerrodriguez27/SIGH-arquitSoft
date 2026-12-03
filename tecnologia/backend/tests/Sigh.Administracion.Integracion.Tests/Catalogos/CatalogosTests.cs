@@ -19,25 +19,37 @@ public sealed class CatalogosTests(PostgresFixture bd) : IClassFixture<PostgresF
     {
         var elementos = CargaInicialCatalogos.Leer();
 
-        Assert.True(elementos.Count(e => e.Tipo == TipoCatalogo.Cie10) >= 60);
+        Assert.True(elementos.Count(e => e.Tipo == TipoCatalogo.Cie10) >= 300);
         Assert.True(elementos.Count(e => e.Tipo == TipoCatalogo.Medicamento) >= 30);
         Assert.True(elementos.Count(e => e.Tipo == TipoCatalogo.Examen) >= 25);
         Assert.Equal(elementos.Count, elementos.Select(e => (e.Tipo, e.Codigo)).Distinct().Count());
     }
 
     [Fact]
-    public async Task Carga_una_sola_vez_busca_sin_tildes_y_detecta_conflictos()
+    public async Task Carga_solo_lo_que_falta_busca_sin_tildes_y_detecta_conflictos()
     {
         await using (var contexto = bd.CrearContexto())
             Assert.True(await new CargaInicialCatalogos(new RepositorioCatalogosEfCore(contexto)).EjecutarAsync() > 100);
         await using (var contexto = bd.CrearContexto())
             Assert.Equal(0, await new CargaInicialCatalogos(new RepositorioCatalogosEfCore(contexto)).EjecutarAsync());
 
+        await using (var contexto = bd.CrearContexto())
+        {
+            var repositorio = new RepositorioCatalogosEfCore(contexto);
+            var editado = (await repositorio.ObtenerAsync(TipoCatalogo.Cie10, "A90"))!;
+            editado.Desactivar();
+            await repositorio.ActualizarAsync(editado);
+            contexto.Remove((await repositorio.ObtenerAsync(TipoCatalogo.Cie10, "W54"))!);      // como si fuera un código nuevo
+            await contexto.SaveChangesAsync();
+            Assert.Equal(1, await new CargaInicialCatalogos(repositorio).EjecutarAsync());
+            Assert.False((await repositorio.ObtenerAsync(TipoCatalogo.Cie10, "A90"))!.Activo);
+        }
+
         await using var a = bd.CrearContexto();
         await using var b = bd.CrearContexto();
         var (repoA, repoB) = (new RepositorioCatalogosEfCore(a), new RepositorioCatalogosEfCore(b));
 
-        Assert.Equal(["E10.9", "E11.9"], (await repoA.BuscarAsync(TipoCatalogo.Cie10, "diabetes", false, 1, 20)).Elementos.Select(e => e.Codigo));
+        Assert.Equal(["E10.9", "E11.9"], (await repoA.BuscarAsync(TipoCatalogo.Cie10, "mencion diabetes insulinodependiente", false, 1, 20)).Elementos.Select(e => e.Codigo));
         Assert.Equal(0, (await repoA.BuscarAsync(TipoCatalogo.Cie10, "%", false, 1, 20)).Total);
 
         var copiaA = (await repoA.ObtenerAsync(TipoCatalogo.Cie10, "R51"))!;

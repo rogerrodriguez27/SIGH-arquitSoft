@@ -16,14 +16,16 @@ public sealed class RepositorioCatalogosEnMemoria : IRepositorioCatalogos
     public Task<Pagina<ElementoCatalogo>> BuscarAsync(TipoCatalogo tipo, string? busqueda, bool incluirInactivos,
         int pagina, int tamano, CancellationToken ct = default)
     {
+        var palabras = (busqueda ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries);
         var lista = _elementos.Values
-            .Where(e => e.Tipo == tipo && (incluirInactivos || e.Activo) && e.TextoBusqueda.Contains(busqueda ?? string.Empty))
+            .Where(e => e.Tipo == tipo && (incluirInactivos || e.Activo) && palabras.All(e.TextoBusqueda.Contains))
             .OrderBy(e => e.Codigo, StringComparer.Ordinal).ToList();
         return Task.FromResult(new Pagina<ElementoCatalogo>(
             lista.Skip((pagina - 1) * tamano).Take(tamano).ToList(), pagina, tamano, lista.Count));
     }
 
-    public Task<bool> EstaVacioAsync(CancellationToken ct = default) => Task.FromResult(_elementos.IsEmpty);
+    public Task<IReadOnlySet<(TipoCatalogo Tipo, string Codigo)>> ListarClavesAsync(CancellationToken ct = default) =>
+        Task.FromResult<IReadOnlySet<(TipoCatalogo, string)>>(_elementos.Keys.ToHashSet());
 
     public Task AgregarAsync(IReadOnlyCollection<ElementoCatalogo> elementos, CancellationToken ct = default)
     {
