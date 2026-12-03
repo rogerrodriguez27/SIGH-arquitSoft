@@ -6,7 +6,8 @@
 |---|---|
 | Proveedor | Amazon Web Services (AWS) |
 | Servicios | **EC2** (una instancia con Docker Compose), **EBS** (disco cifrado de 30 GB), **Elastic IP**, **S3** (copias de seguridad), **IAM** (rol de la instancia) y **CloudFormation** (infraestructura como código) |
-| Instancia | `t3.medium` (2 vCPU, 4 GB), Ubuntu 24.04 |
+| Instancia | `m7i-flex.large` (2 vCPU, 8 GB), Ubuntu 24.04. El plan gratuito de AWS no admite `t3.medium` |
+| Administración | Session Manager, desde el navegador y con la identidad de AWS |
 | TLS | Let's Encrypt, con renovación automática de Caddy |
 | Código de la infraestructura | [tecnologia/operacion/aws/sigh.yaml](../../tecnologia/operacion/aws/sigh.yaml) |
 
@@ -33,57 +34,55 @@ Todos son contenedores de una misma red interna. **Solo Caddy publica puertos** 
 
 ### 3.1 Antes de empezar
 
-1. Una cuenta de AWS con un usuario que pueda usar CloudFormation, EC2, S3 e IAM. **No uses la cuenta raíz.**
-2. Un **par de claves** de EC2 en la región elegida.
-3. Tu dirección IP pública, para permitir SSH solo desde ella.
-4. Un dominio, si tienes. Si no, se usa un nombre de [sslip.io](https://sslip.io), que apunta solo a la IP.
+1. Una cuenta de AWS. En el **plan gratuito con créditos**, la cuenta se cierra al acabarse los créditos o a los seis
+   meses; se puede pasar al plan de pago conservándolos
+   ([planes](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)).
+2. Un usuario de IAM con MFA para el trabajo diario; la cuenta raíz solo para la facturación.
+3. Un dominio. Sin dominio, se usa un nombre de [sslip.io](https://sslip.io), que apunta solo a la IP.
+
+No hacen falta claves SSH ni claves de acceso: el servidor se administra desde el navegador con Session Manager.
 
 ### 3.2 Crear la infraestructura
 
-Desde la consola: **CloudFormation → Crear pila → Cargar un archivo** → `tecnologia/operacion/aws/sigh.yaml`. O con la
-CLI de AWS, con tus credenciales ya configuradas:
+En la consola, con la región **Norte de Virginia (us-east-1)**: **CloudFormation → Crear pila → Con recursos nuevos →
+Cargar un archivo de plantilla** → `tecnologia/operacion/aws/sigh.yaml`.
 
-```powershell
-aws cloudformation deploy --stack-name sigh --template-file tecnologia/operacion/aws/sigh.yaml --capabilities CAPABILITY_IAM --parameter-overrides ParClaves=<par> DireccionAdministrador=<tu-ip>/32 Rama=main
-```
-
-```powershell
-aws cloudformation describe-stacks --stack-name sigh --query "Stacks[0].Outputs"
-```
-
-La salida da la **IP**, el **bucket** y la **región**. La instancia instala sola Docker, Fail2ban y el repositorio en
-`/opt/sigh` (unos 5 minutos).
-
-### 3.3 Configurar los secretos en el servidor
-
-```powershell
-ssh -i <par>.pem ubuntu@<IP>
-```
-
-Ya en el servidor:
-
-```bash
-cp /opt/sigh/.env.example /opt/sigh/.env && chmod 600 /opt/sigh/.env && nano /opt/sigh/.env
-```
-
-| Variable | Valor |
+| Campo | Valor |
 |---|---|
-| `DOMINIO` | Tu dominio, o la IP con guiones y `.sslip.io` (por ejemplo `203-0-113-10.sslip.io`) |
-| `CORREO_TLS` | Correo para los avisos de Let's Encrypt |
-| `AWS_REGION`, `S3_BUCKET` | Los de la salida de la pila |
-| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `ConnectionStrings__SighOltp` | Nuevos, distintos a los de tu computadora |
-| `Jwt__ClaveFirma` | Una clave nueva de 32 bytes o más |
-| `AdminInicial__*` | El primer administrador; la contraseña se cambia al entrar |
-| `ApiPeru__Token` | El token de APIPERU |
+| Nombre de la pila | `sigh` |
+| `CorreoPresupuesto` | Correo para los avisos al 50 % y al 90 % del límite mensual |
+| `LimiteMensual` | `80`. Solo avisa; no apaga el servidor |
+| `Rama` | `main`, o la rama que se quiera desplegar |
+| `TipoInstancia` | `m7i-flex.large` |
 
-Las claves VAPID, el token interno y las contraseñas de la analítica y Grafana las genera solo el guion de despliegue.
+Al final, marca que aceptas crear recursos de IAM. En unos 5 minutos la pila queda en `CREATE_COMPLETE` y la pestaña
+**Salidas** muestra la **IP** y la **instancia**. La instancia tarda otros 5 minutos en instalar Docker y el proyecto.
 
-Con dominio propio, crea antes tres registros **A** hacia la IP: `<dominio>`, `metabase.<dominio>` y `grafana.<dominio>`.
+### 3.3 DNS y secretos
+
+1. **DNS** (en Namecheap: *Domain List → Manage → Advanced DNS → Add New Record*). Tres registros **A** hacia la IP:
+
+   | Type | Host | Value |
+   |---|---|---|
+   | A Record | `sigh` | la IP |
+   | A Record | `metabase.sigh` | la IP |
+   | A Record | `grafana.sigh` | la IP |
+
+   El dominio del sistema es entonces `sigh.<tu-dominio>`. Los registros que ya existen no se tocan.
+
+2. **Secretos.** En la consola: **EC2 → Instancias → sigh → Conectar → Session Manager → Conectar**. En la terminal:
+
+   ```bash
+   sudo -iu ubuntu bash /opt/sigh/tecnologia/operacion/aws/configurar-env.sh
+   ```
+
+   Pide el dominio, un correo, el primer administrador y el token de APIPERU. La contraseña y el token no se ven al
+   escribir. Las demás claves se generan en el servidor, en `/opt/sigh/.env`, y no se muestran.
 
 ### 3.4 Desplegar o actualizar
 
 ```bash
-bash /opt/sigh/tecnologia/operacion/aws/desplegar.sh
+sudo -iu ubuntu bash /opt/sigh/tecnologia/operacion/aws/desplegar.sh
 ```
 
 El mismo comando sirve para actualizar: trae la rama, compila y reinicia solo lo que cambió. Las migraciones de la base
@@ -109,8 +108,8 @@ cd /opt/sigh/tecnologia && docker compose -f docker-compose.yml -f docker-compos
 
 ## 4. Seguridad del despliegue
 
-- **Security Group:** 80 y 443 abiertos; 22 solo desde la IP del administrador.
-- **Fail2ban:** bloquea una hora a quien acumula 30 inicios de sesión rechazados en 10 minutos, y los ataques a SSH.
+- **Security Group:** solo 80 y 443. El puerto 22 está cerrado: se entra por Session Manager.
+- **Fail2ban:** bloquea una hora a quien acumula 30 inicios de sesión rechazados en 10 minutos.
 - **Secretos:** solo en `/opt/sigh/.env`. El acceso a S3 usa el rol de la instancia, sin claves.
 - **IMDSv2 obligatorio**, disco cifrado y bucket privado, cifrado y solo con TLS.
 - **AWS WAF:** solo se puede asociar a CloudFront, un balanceador o API Gateway, y cuesta desde US$ 6 al mes

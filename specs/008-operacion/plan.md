@@ -13,7 +13,8 @@
 - **D4. Producción:** `docker-compose.produccion.yml` agrega Caddy (TLS automático, un solo origen para la web y la
   API) y quita los puertos publicados.
 - **D5. Infraestructura:** CloudFormation (`tecnologia/operacion/aws/sigh.yaml`): EC2, IP fija, Security Group, rol y
-  bucket. Presupuesto: 1,85 GB de memoria medidos sin monitoreo; por eso t3.medium (4 GB).
+  bucket. Presupuesto: 1,85 GB de memoria medidos sin monitoreo; con monitoreo, unos 3 GB. Se usa
+  m7i-flex.large (8 GB), admitida en el plan gratuito. Se administra por Session Manager, sin SSH.
 - **D6. AWS WAF:** solo se asocia a CloudFront, un balanceador o API Gateway, y cuesta desde US$ 6 al mes. Queda como
   opción del despliegue, por decidir con el presupuesto (RC05). Fail2ban y Security Groups se aplican siempre.
 

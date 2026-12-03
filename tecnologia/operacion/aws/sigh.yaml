@@ -4,15 +4,17 @@ Description: SIGH - EC2 con Docker Compose, IP fija y bucket de copias (ADR-010,
 Parameters:
   TipoInstancia:
     Type: String
-    Default: t3.medium
-    Description: El sistema necesita unos 2.5 GB de memoria; t3.medium tiene 4 GB
-  DireccionAdministrador:
+    Default: m7i-flex.large
+    AllowedValues: [m7i-flex.large, c7i-flex.large, t3.medium, t3.large]
+    Description: El sistema usa unos 3 GB. m7i-flex.large tiene 8 GB y esta permitida en el plan gratuito de AWS
+  CorreoPresupuesto:
     Type: String
-    AllowedPattern: ^(\d{1,3}\.){3}\d{1,3}/32$
-    Description: IP desde la que se permite SSH, con /32
-  ParClaves:
-    Type: AWS::EC2::KeyPair::KeyName
-    Description: Par de claves de EC2 para SSH
+    AllowedPattern: ^[^@\s]+@[^@\s]+\.[^@\s]+$
+    Description: Correo que recibe el aviso si el gasto del mes se acerca al limite
+  LimiteMensual:
+    Type: Number
+    Default: 80
+    Description: Limite mensual en dolares para los avisos (no detiene el servidor)
   Rama:
     Type: String
     Default: main
@@ -57,6 +59,8 @@ Resources:
           - Effect: Allow
             Principal: { Service: ec2.amazonaws.com }
             Action: sts:AssumeRole
+      # Administracion por Session Manager: sin claves SSH ni puerto 22 abierto.
+      ManagedPolicyArns: [!Sub "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"]
       Policies:
         - PolicyName: copias
           PolicyDocument:
@@ -72,18 +76,16 @@ Resources:
   Cortafuegos:
     Type: AWS::EC2::SecurityGroup
     Properties:
-      GroupDescription: SIGH - web publica y SSH del administrador
+      GroupDescription: SIGH - solo web publica
       SecurityGroupIngress:
         - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0, Description: Redirige a HTTPS }
         - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTPS }
-        - { IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref DireccionAdministrador, Description: SSH }
 
   Servidor:
     Type: AWS::EC2::Instance
     Properties:
       ImageId: !Ref Imagen
       InstanceType: !Ref TipoInstancia
-      KeyName: !Ref ParClaves
       IamInstanceProfile: !Ref Perfil
       SecurityGroupIds: [!GetAtt Cortafuegos.GroupId]
       # IMDSv2 obligatorio; dos saltos para que pgBackRest use el rol desde su contenedor.
@@ -95,6 +97,7 @@ Resources:
       UserData:
         Fn::Base64: !Sub |
           #!/bin/bash
+          printf 'S3_BUCKET=%s\nAWS_REGION=%s\n' ${Copias} ${AWS::Region} > /etc/sigh-pila
           curl -fsSL https://raw.githubusercontent.com/rogerrodriguez27/SIGH-arquitSoft/${Rama}/tecnologia/operacion/aws/instalar-servidor.sh -o /root/instalar.sh
           bash /root/instalar.sh https://github.com/rogerrodriguez27/SIGH-arquitSoft.git ${Rama}
 
@@ -102,7 +105,22 @@ Resources:
     Type: AWS::EC2::EIP
     Properties: { InstanceId: !Ref Servidor, Tags: [{ Key: Name, Value: sigh }] }
 
+  Presupuesto:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref LimiteMensual, Unit: USD }
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }   # mide el gasto real aunque lo paguen los creditos
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref CorreoPresupuesto }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 90 }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref CorreoPresupuesto }]
+
 Outputs:
+  Instancia: { Value: !Ref Servidor }
   Ip: { Value: !Ref IpFija }
   Bucket: { Value: !Ref Copias }
   Region: { Value: !Ref "AWS::Region" }

@@ -21,6 +21,6 @@ ADMIN_USUARIO=k6admin ADMIN_CONTRASENA="$final" docker run --rm --network "${COM
     -e API=http://api:8080 -e ADMIN_USUARIO -e ADMIN_CONTRASENA grafana/k6:latest run --quiet --no-color /scripts/eq01-clinico.js 2>&1 | grep -v '^$' || true
 echo "Cargas del ETL completadas durante la prueba: $(dc exec -T etl cat /tmp/cargas)"
 sleep 8
-echo "Conexiones abiertas a sigh_oltp (límite de PostgreSQL: 100): $(dc exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()"')"
+echo "Conexiones abiertas a sigh_oltp (límite de PostgreSQL: 150): $(dc exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()"')"
 echo "Avisos | recetas emitidas por k6 | p95 en segundos desde el evento hasta el envío push | sin procesar"
 dc exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT count(*), (SELECT count(*) FROM hce.recetas WHERE estado = '"'Pendiente'"'), round(percentile_cont(0.95) WITHIN GROUP (ORDER BY extract(epoch FROM push_procesada_en - creada_en))::numeric, 2), count(*) FILTER (WHERE push_procesada_en IS NULL) FROM notificaciones.notificaciones WHERE tipo = '"'RecetaEmitida'"'"'

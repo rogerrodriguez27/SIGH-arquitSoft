@@ -23,7 +23,8 @@ services:
     build: ./operacion/postgres
     image: sigh-postgres
     restart: always
-    command: ["postgres", "-c", "archive_mode=on", "-c", "archive_timeout=300", "-c", "archive_command=pgbackrest archive-push %p"]
+    # Npgsql abre hasta 100 conexiones: con 150 quedan libres para el ETL, las copias y el administrador.
+    command: ["postgres", "-c", "max_connections=150", "-c", "archive_mode=on", "-c", "archive_timeout=300", "-c", "archive_command=pgbackrest archive-push %p"]
     environment:
       <<: *copias
       POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en .env}

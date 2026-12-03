@@ -76,7 +76,7 @@ Cómo quedan los contenedores en AWS. La imagen de la sección 2 es la vista ló
 flowchart TB
     U["Navegador del personal<br/>(SPA + Service Worker)"]
     subgraph AWS["AWS"]
-        subgraph EC2["EC2 t3.medium · Ubuntu 24.04 · Security Group 80/443 · Fail2ban"]
+        subgraph EC2["EC2 m7i-flex.large · Ubuntu 24.04 · Security Group 80/443 · Fail2ban"]
             subgraph D["Docker Compose (red interna)"]
                 CADDY["caddy<br/>TLS y proxy"]
                 WEB["web<br/>nginx + React"]
