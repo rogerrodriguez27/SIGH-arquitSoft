@@ -47,7 +47,7 @@ cifrado de las contraseñas, que se descarta. El ingreso escalonado, que es lo h
 **SC-007 en GitHub Actions.** La prueba de 100 inicios de sesión simultáneos falla en los servidores de GitHub (4 CPU
 compartidas), también en `main` sin ningún cambio: 1425 ms el 26/11 y 2726 ms el 02/12. En local, `main` y la versión con
 catálogos miden lo mismo. El tiempo lo domina PBKDF2, que es lento a propósito. No se cambió el límite ni se quitó la
-prueba: desde el 03/12 corre en un trabajo propio de la CI, informativo, que muestra su resultado y no bloquea la fusión. **Consecuencia para AWS:** con 2 vCPU no se espera cumplir esos
+prueba, así que la CI del backend está en rojo por ella. **Consecuencia para AWS:** con 2 vCPU no se espera cumplir esos
 2 s si 100 personas entran en el mismo instante; las operaciones normales no se ven afectadas.
 
 **EQ-10, qué falta.** Se midió hasta que el aviso se toma para enviarlo. La entrega a un navegador real necesita HTTPS y

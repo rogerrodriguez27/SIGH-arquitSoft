@@ -43,7 +43,6 @@ jobs:
       - name: Ejecutar todas las pruebas con cobertura
         run: >
           dotnet test --no-build -c Release
-          --filter "Informativa!=SC-007"
           --settings cobertura.runsettings
           --collect "XPlat Code Coverage"
           --logger "trx;LogFilePrefix=resultados"
@@ -67,25 +66,6 @@ jobs:
           path: |
             tecnologia/backend/cobertura/
             tecnologia/backend/TestResults/**/*.trx
-
-  # SC-007 (100 inicios de sesión simultáneos en 2 s) no se cumple en los servidores de GitHub ni en la EC2 de 2 vCPU:
-  # ver docs/05-validacion-y-evidencias/05-evidencias-sprint-3.md. Se ejecuta y se muestra su resultado, sin bloquear.
-  sc-007:
-    name: SC-007 – inicio de sesión masivo (informativo)
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    defaults:
-      run:
-        working-directory: tecnologia/backend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: 10.0.x
-      - run: >
-          dotnet test tests/Sigh.Administracion.Integracion.Tests -c Release
-          --filter "Informativa=SC-007"
-          --logger "console;verbosity=detailed"
 
   frontend:
     name: Frontend (React) – pruebas, cobertura y build

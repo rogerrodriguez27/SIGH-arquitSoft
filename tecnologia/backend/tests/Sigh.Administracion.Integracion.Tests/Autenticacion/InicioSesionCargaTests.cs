@@ -75,9 +75,7 @@ public sealed class InicioSesionCargaTests : IClassFixture<PostgresFixture>
         Assert.All(sesiones, Assert.NotNull);
     }
 
-    // La CI la ejecuta en un trabajo aparte que no bloquea: el resultado depende de los procesadores del servidor.
     [Fact]
-    [Trait("Informativa", "SC-007")]
     public async Task Cien_inicios_de_sesion_simultaneos_responden_en_2_segundos_o_menos_en_el_95_por_ciento()
     {
         await using var servicios = ConstruirServicios();
