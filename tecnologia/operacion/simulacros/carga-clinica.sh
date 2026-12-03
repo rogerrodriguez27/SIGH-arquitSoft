@@ -1,6 +1,7 @@
 #!/bin/bash
 # EQ-01, EQ-06 y EQ-10: carga clínica con el ETL en marcha y avisos por cada receta, en un proyecto aislado.
 #   bash tecnologia/operacion/simulacros/carga-clinica.sh
+# Con PRUEBA=eq01-rendimiento mide los 100 inicios de sesión simultáneos (SC-007).
 # Las credenciales son aleatorias y solo existen durante la prueba.
 . "$(dirname "$0")/comun.sh"
 export MSYS_NO_PATHCONV=1
@@ -18,7 +19,7 @@ dc --profile demo run --rm semilla-demo | tail -1
 dc exec -T etl sh -c 'fin=$(($(date +%s) + 400)); n=0; while [ $(date +%s) -lt $fin ]; do python etl.py >/dev/null && n=$((n+1)); echo $n > /tmp/cargas; done' >/dev/null 2>&1 &
 scripts="$(pwd -W 2>/dev/null || pwd)/pruebas-calidad/k6"
 ADMIN_USUARIO=k6admin ADMIN_CONTRASENA="$final" docker run --rm --network "${COMPOSE_PROJECT_NAME}_default" -v "$scripts:/scripts:ro" \
-    -e API=http://api:8080 -e ADMIN_USUARIO -e ADMIN_CONTRASENA grafana/k6:latest run --quiet --no-color /scripts/eq01-clinico.js 2>&1 | grep -v '^$' || true
+    -e API=http://api:8080 -e ADMIN_USUARIO -e ADMIN_CONTRASENA grafana/k6:latest run --quiet --no-color "/scripts/${PRUEBA:-eq01-clinico}.js" 2>&1 | grep -v '^$' || true
 echo "Cargas del ETL completadas durante la prueba: $(dc exec -T etl cat /tmp/cargas)"
 sleep 8
 echo "Conexiones abiertas a sigh_oltp (límite de PostgreSQL: 150): $(dc exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atc "SELECT count(*) FROM pg_stat_activity WHERE datname = current_database()"')"
