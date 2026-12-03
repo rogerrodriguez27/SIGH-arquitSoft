@@ -24,12 +24,14 @@ using Sigh.Api.Autorizacion;
 using Sigh.Api.Configuracion;
 using Sigh.Api.Middlewares;
 using Sigh.Api.Salud;
+using Sigh.Farmacia.Infraestructura;
 using Sigh.Hce.Aplicacion.Atenciones;
 using Sigh.Hce.Aplicacion.Auditoria;
 using Sigh.Hce.Aplicacion.ConsultarHistoria;
 using Sigh.Hce.Aplicacion.Indicaciones;
 using Sigh.Hce.Aplicacion.RegistrarAtencion;
 using Sigh.Hce.Infraestructura;
+using Sigh.Laboratorio.Aplicacion;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -60,6 +62,8 @@ builder.Services.AddScoped<SolicitarExamenesCasoUso>();
 builder.Services.AddScoped<ConsultarHistoriaCasoUso>();
 builder.Services.AddScoped<RegistrarRechazoCasoUso>();
 builder.Services.AgregarModuloAdmision(builder.Configuration);         // módulo Admisión y Triaje, con APIPERU
+builder.Services.AgregarModuloFarmacia(builder.Configuration);         // módulo Farmacia
+builder.Services.AddScoped<OrdenesCasoUso>();                          // módulo Laboratorio: no tiene adaptadores propios
 
 // Seguridad: JWT sin estado y una política por permiso (ADR-007, DA07)
 builder.Services.AgregarAutenticacionJwt(builder.Configuration);
@@ -84,6 +88,8 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(Sigh.Administracion.Api.Controladores.AutenticacionController).Assembly)
     .AddApplicationPart(typeof(Sigh.Hce.Api.Controladores.HistoriasController).Assembly)
     .AddApplicationPart(typeof(Sigh.Admision.Api.Controladores.PacientesController).Assembly)
+    .AddApplicationPart(typeof(Sigh.Farmacia.Api.Controladores.RecetasController).Assembly)
+    .AddApplicationPart(typeof(Sigh.Laboratorio.Api.Controladores.LaboratorioController).Assembly)
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
 builder.Services.AddHealthChecks().AddCheck<VerificacionBaseDatos>("base-datos");

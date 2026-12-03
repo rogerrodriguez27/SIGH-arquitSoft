@@ -1,4 +1,5 @@
 using Sigh.Compartido.Cache;
+using Sigh.Compartido.Eventos;
 using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
 using Sigh.Hce.Aplicacion.Fachada;
@@ -64,6 +65,7 @@ internal sealed class EscenarioHce
     public RepositorioIndicacionesEnMemoria Indicaciones { get; } = new();
     public CatalogosFalsos Catalogos { get; } = new();
     public BitacoraFalsa Bitacora { get; }
+    public EventosFalsos Eventos { get; } = new();
     public IReloj Reloj { get; } = new RelojSistema();
     public Guid PacienteId { get; } = Guid.NewGuid();
     public HceFachada Fachada { get; }
@@ -81,11 +83,11 @@ internal sealed class EscenarioHce
         RegistrarAtencion.EjecutarAsync(new(PacienteId, Medico, "Tos y fiebre", ["J18.9"], "Reposo"));
 
     public Task<Guid> RecetaAsync(Guid atencionId, Profesional? medico = null, string codigo = "MED-001") =>
-        new Indicaciones.EmitirRecetaCasoUso(Historias, Indicaciones, Catalogos, Bitacora, Unidad, Reloj)
+        new Indicaciones.EmitirRecetaCasoUso(Historias, Indicaciones, Catalogos, Bitacora, Unidad, Eventos, Reloj)
             .EjecutarAsync(atencionId, medico ?? Medico, [new(codigo, "1 tableta", "Cada 8 horas", 3, 9)]);
 
     public Task<Guid> OrdenAsync(Guid atencionId, string codigo = "LAB-001") =>
-        new Indicaciones.SolicitarExamenesCasoUso(Historias, Indicaciones, Catalogos, Bitacora, Unidad, Reloj)
+        new Indicaciones.SolicitarExamenesCasoUso(Historias, Indicaciones, Catalogos, Bitacora, Unidad, Eventos, Reloj)
             .EjecutarAsync(atencionId, Medico, [codigo]);
 }
 
@@ -104,6 +106,17 @@ internal sealed class CacheEnMemoria : ICacheCompartida
     public Task EliminarAsync(string clave)
     {
         Datos.Remove(clave);
+        return Task.CompletedTask;
+    }
+}
+
+internal sealed class EventosFalsos : IPublicadorEventos
+{
+    public List<IEventoDominio> Publicados { get; } = [];
+
+    public Task PublicarAsync<T>(T evento, CancellationToken ct = default) where T : IEventoDominio
+    {
+        Publicados.Add(evento);
         return Task.CompletedTask;
     }
 }

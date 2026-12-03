@@ -8,8 +8,11 @@ import { ColaAtencion } from './pages/ColaAtencion';
 import { HistoriaClinica } from './pages/HistoriaClinica';
 import { IniciarSesion } from './pages/IniciarSesion';
 import { Inicio } from './pages/Inicio';
+import { Inventario } from './pages/Inventario';
+import { Laboratorio } from './pages/Laboratorio';
 import { MatrizPermisos } from './pages/MatrizPermisos';
 import { Pacientes } from './pages/Pacientes';
+import { Recetas } from './pages/Recetas';
 import { Triaje } from './pages/Triaje';
 import { Usuarios } from './pages/Usuarios';
 
@@ -89,6 +92,30 @@ export function App() {
           element={
             <RutaProtegida permiso="hce.consultar">
               <HistoriaClinica />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/recetas"
+          element={
+            <RutaProtegida permiso="farmacia.dispensar">
+              <Recetas />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/inventario"
+          element={
+            <RutaProtegida permiso="farmacia.inventario">
+              <Inventario />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/laboratorio"
+          element={
+            <RutaProtegida permiso="laboratorio.resultados">
+              <Laboratorio />
             </RutaProtegida>
           }
         />

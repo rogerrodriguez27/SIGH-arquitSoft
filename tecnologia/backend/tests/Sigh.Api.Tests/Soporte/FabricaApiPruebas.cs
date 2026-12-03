@@ -16,6 +16,8 @@ using Sigh.Administracion.Dominio.Usuarios;
 using Sigh.Administracion.Infraestructura.Persistencia;
 using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
+using Sigh.Farmacia.Dominio.Contratos;
+using Sigh.Farmacia.Infraestructura.Persistencia;
 using Sigh.Hce.Dominio.Contratos;
 using Sigh.Hce.Infraestructura.Persistencia;
 
@@ -40,6 +42,7 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
     public RepositorioPacientesEnMemoria Pacientes { get; } = new();
     public RepositorioIngresosEnMemoria Ingresos { get; } = new();
     public AdaptadorIdentidadSimulado Identidad { get; } = new();
+    public RepositorioInventarioEnMemoria Inventario { get; } = new();
     public RegistroLogsPrueba Logs { get; } = new();
     public TokensPrueba Tokens => new(ClaveFirma, Emisor, Audiencia);
 
@@ -55,6 +58,7 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
                 ["ConnectionStrings:SighOltp"] = "Host=localhost;Database=sin_uso_en_pruebas",
                 ["BaseDatos:AplicarMigraciones"] = "false",
                 ["Catalogos:CargaInicial"] = "false",
+                ["Farmacia:RevisarVencimientos"] = "false",
                 ["ConnectionStrings:Redis"] = null,
                 ["AdminInicial:Usuario"] = null,
                 ["AdminInicial:NombreCompleto"] = null,
@@ -86,6 +90,8 @@ public sealed class FabricaApiPruebas : WebApplicationFactory<Program>
             services.AddSingleton<IRepositorioIngresos>(Ingresos);
             services.RemoveAll<IServicioIdentidad>();
             services.AddSingleton<IServicioIdentidad>(Identidad);
+            services.RemoveAll<IRepositorioInventario>();
+            services.AddSingleton<IRepositorioInventario>(Inventario);
             services.AddControllers().AddApplicationPart(typeof(FabricaApiPruebas).Assembly);
         });
     }

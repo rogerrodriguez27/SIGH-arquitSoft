@@ -1,6 +1,8 @@
 using Sigh.Compartido.Errores;
+using Sigh.Compartido.Eventos;
 using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
+using Sigh.Hce.Aplicacion.Fachada;
 using Sigh.Hce.Dominio.Contratos;
 using Sigh.Hce.Dominio.Entidades;
 
@@ -10,7 +12,8 @@ public sealed record ItemRecetaComando(string CodigoMedicamento, string Dosis, s
 
 /// <summary>Emite una receta electrónica desde una atención firmada del médico (HU06, RF10).</summary>
 public sealed class EmitirRecetaCasoUso(IRepositorioHistorias historias, IRepositorioIndicaciones indicaciones,
-    ICatalogoMedicamentos medicamentos, IBitacoraAuditoria bitacora, IUnidadDeTrabajo unidad, IReloj reloj)
+    ICatalogoMedicamentos medicamentos, IBitacoraAuditoria bitacora, IUnidadDeTrabajo unidad, IPublicadorEventos eventos,
+    IReloj reloj)
 {
     public async Task<Guid> EjecutarAsync(Guid atencionId, Profesional medico, IReadOnlyList<ItemRecetaComando> items,
         CancellationToken ct = default)
@@ -32,6 +35,7 @@ public sealed class EmitirRecetaCasoUso(IRepositorioHistorias historias, IReposi
             await indicaciones.AgregarAsync(receta, ct);
             await bitacora.RegistrarAccesoAsync(medico.Id, AccionesHce.RolMedico, AccionesHce.EmitirReceta,
                 atencion.HistoriaClinicaId, ct: ct);
+            await eventos.PublicarAsync(new RecetaEmitida(receta.Id), ct);
         }, ct);
         return receta.Id;
     }

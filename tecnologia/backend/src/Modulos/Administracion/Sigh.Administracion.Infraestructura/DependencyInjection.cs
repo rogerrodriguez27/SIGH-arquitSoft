@@ -13,6 +13,7 @@ using Sigh.Administracion.Infraestructura.Catalogos;
 using Sigh.Administracion.Infraestructura.Persistencia;
 using Sigh.Administracion.Infraestructura.Seguridad;
 using Sigh.Compartido.Cache;
+using Sigh.Compartido.Eventos;
 using Sigh.Compartido.Persistencia;
 using Sigh.Compartido.Tiempo;
 using StackExchange.Redis;
@@ -34,6 +35,7 @@ public static class DependencyInjection
                 "Falta la variable de entorno ConnectionStrings__SighOltp.")));
         services.TryAddScoped<ConexionOltp>();
         services.TryAddScoped<IUnidadDeTrabajo, UnidadDeTrabajoNpgsql>();
+        services.TryAddScoped<IPublicadorEventos, PublicadorEventosEnMemoria>();
         services.TryAddSingleton<IReloj, RelojSistema>();
         AgregarCache(services, configuracion);
 

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Sigh.Farmacia.Dominio\Sigh.Farmacia.Dominio.csproj" />
+    <!-- Solo se usan sus fachadas, Hce.Aplicacion.Fachada y Admision.Aplicacion.Publico, (principio II) -->
+    <ProjectReference Include="..\..\Hce\Sigh.Hce.Aplicacion\Sigh.Hce.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\Admision\Sigh.Admision.Aplicacion\Sigh.Admision.Aplicacion.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Sigh.Farmacia.Tests" />
+    <InternalsVisibleTo Include="Sigh.Farmacia.Integracion.Tests" />
+    <InternalsVisibleTo Include="Sigh.Farmacia.Infraestructura" />
+  </ItemGroup>
+</Project>

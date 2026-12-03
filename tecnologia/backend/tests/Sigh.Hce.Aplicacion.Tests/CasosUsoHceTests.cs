@@ -50,8 +50,9 @@ public sealed class CasosUsoHceTests
         var primera = await _e.AtencionAsync();
         await Task.Delay(5);
         var segunda = await _e.AtencionAsync();
-        await _e.RecetaAsync(segunda);
-        await _e.OrdenAsync(segunda);
+        var receta = await _e.RecetaAsync(segunda);
+        var orden = await _e.OrdenAsync(segunda);
+        Assert.Equal([new RecetaEmitida(receta), new OrdenLaboratorioEmitida(orden)], _e.Eventos.Publicados);
         await new AgregarNotaCorreccionCasoUso(_e.Historias, _e.Bitacora, _e.Unidad, _e.Reloj).EjecutarAsync(segunda, EscenarioHce.Medico, "Corrección");
         await new AgregarAntecedenteCasoUso(_e.Historias, _e.Bitacora, _e.Unidad, _e.Reloj).EjecutarAsync(_e.PacienteId, EscenarioHce.Medico, "Asma");
 

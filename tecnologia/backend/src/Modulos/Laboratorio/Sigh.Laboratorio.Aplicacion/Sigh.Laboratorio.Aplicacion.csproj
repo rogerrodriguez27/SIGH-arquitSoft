@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <!-- Solo se usan sus fachadas (principio II) -->
+    <ProjectReference Include="..\..\Hce\Sigh.Hce.Aplicacion\Sigh.Hce.Aplicacion.csproj" />
+    <ProjectReference Include="..\..\Admision\Sigh.Admision.Aplicacion\Sigh.Admision.Aplicacion.csproj" />
+  </ItemGroup>
+</Project>

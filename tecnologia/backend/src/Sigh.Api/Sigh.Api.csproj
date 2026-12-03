@@ -15,6 +15,9 @@
     <ProjectReference Include="..\Modulos\Hce\Sigh.Hce.Api\Sigh.Hce.Api.csproj" />
     <ProjectReference Include="..\Modulos\Admision\Sigh.Admision.Infraestructura\Sigh.Admision.Infraestructura.csproj" />
     <ProjectReference Include="..\Modulos\Admision\Sigh.Admision.Api\Sigh.Admision.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Farmacia\Sigh.Farmacia.Infraestructura\Sigh.Farmacia.Infraestructura.csproj" />
+    <ProjectReference Include="..\Modulos\Farmacia\Sigh.Farmacia.Api\Sigh.Farmacia.Api.csproj" />
+    <ProjectReference Include="..\Modulos\Laboratorio\Sigh.Laboratorio.Api\Sigh.Laboratorio.Api.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Sigh.Api.Tests" />
